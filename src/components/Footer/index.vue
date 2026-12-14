@@ -238,7 +238,7 @@
         <div class="text-center footer-meta md:contents">
           <p class="text-gray-500 text-sm footer-source md:col-start-1 md:row-start-1">
             Source code available at
-            <a class="underline hover:text-white"
+            <a class="underline hover:text-indigo-800"
               href="https://github.com/samyaroy/FolioForge-vue-portfolio-website/tree/V1_template" target="_blank">
               GitHub Repo
             </a>
