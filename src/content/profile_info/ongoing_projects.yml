@@ -1,0 +1,10 @@
+ongoing_projects:
+  - id: sample-ongoing
+    title: Neighborhood Map Prototype
+    type: Personal Project
+    description: Prototyping a map that explains trends in a synthetic dataset.
+    tech_stack: TypeScript, GeoJSON
+    collaborators:
+      - name: Casey Rivera
+        email: casey@example.com
+    time_period: "May 2025 - Present"

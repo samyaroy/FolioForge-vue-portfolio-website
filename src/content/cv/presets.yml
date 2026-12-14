@@ -1,0 +1,42 @@
+presets:
+  - id: sample-resume
+    name: Example Resume
+    filename: Alex-Morgan-Resume
+    template: resume-v1
+    pages: 1
+    sections:
+      - kind: summary
+        items: [sample-summary]
+      - kind: education
+        items: [home/education#sample-degree]
+      - kind: experience
+        items:
+          - ref: home/experience#sample-analyst
+            bullets: [sample-dashboard-bullet, sample-review-bullet]
+      - kind: projects
+        items:
+          - projects-publications/research#sample-research
+          - ref: projects-publications/technical#sample-dashboard
+            style: compact
+      - kind: skills
+        items: [sample-skills]
+      - kind: interests
+        items: [sample-interest]
+  - id: sample-academic
+    name: Example Academic CV
+    filename: Alex-Morgan-Academic
+    template: resume-v1
+    template_options:
+      bullet_size: small
+      body_size: normalsize
+    prefer: [academic, technical]
+    pages: 1
+    sections:
+      - kind: summary
+        items: [sample-summary]
+      - kind: experience
+        items:
+          - home/experience#sample-analyst
+          - home/experience#sample-assistant
+      - kind: skills
+        items: [sample-skills]

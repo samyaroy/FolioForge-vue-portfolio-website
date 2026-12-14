@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-beta/
 dist-ssr
 *.local
 
@@ -22,3 +23,32 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#SEO tools
+# google*.html
+src/components/Footer/Index.vue
+
+.github/mcp.json
+
+.env
+
+.codex
+.claude
+.vscode
+.idea
+.DS_Store
+.copilot
+*/.codex
+*/.claude
+*/.vscode
+*/.idea
+*/.DS_Store
+*/.copilot
+# rollup-plugin-visualizer output (npm run analyze)
+bundle-report.html
+
+# wrangler dev / deploy --dry-run output (services/*)
+.wrangler
+
+# Originals replaced by scripts/fit-gallery-images.mjs
+.gallery-image-backups/

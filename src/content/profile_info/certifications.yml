@@ -1,0 +1,16 @@
+certifications:
+  - id: sample-certificate
+    title: Introduction to Data Visualization
+    issuer:
+      institution: Example University
+      platform: Example Academy
+    instructor: Dr. Jordan Lee
+    date: October 2024
+    duration: 4 weeks
+    cred_link: https://example.com/certificate
+more_certifications:
+  - title: Practical SQL
+    issuer:
+      platform: Example Academy
+    date: November 2024
+    cred_link: https://example.com/sql-certificate

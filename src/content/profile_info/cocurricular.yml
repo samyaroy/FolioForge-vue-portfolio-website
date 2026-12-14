@@ -1,0 +1,28 @@
+co_curriculars:
+  - title: leadership_roles
+    entries:
+      - affiliation:
+          - role: Club Lead
+            organization:
+              name: Example Data Club
+              web_link: https://example.com/data-club
+            institute: Example University
+            time_period: "2024 - 2025"
+            enabled: true
+          - role: Workshop Organizer
+            organization:
+              name: Example Data Club
+            time_period: Spring 2025
+            cred_link:
+              - label: Volunteer certificate
+                url: https://example.com/volunteer-certificate
+            enabled: true
+        description: Organized monthly sessions for students to share data projects.
+  - title: volunteering_roles
+    entries:
+      - role: Workshop Volunteer
+        organization: Example Data Festival
+        time_period: April 2025
+        gallery: sample-gallery
+        enabled: true
+        description: Helped participants set up notebooks and work through exercises.

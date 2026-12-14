@@ -1,0 +1,35 @@
+profile:
+  name: Alex Morgan
+  about: I build small web tools and use data to answer practical questions. This portfolio contains fictional examples you can replace with your work.
+  heading: Data Analyst and Web Developer
+  footer: Data Analysis | Research | Web Development
+  cv: https://example.com/resume.pdf
+  betaVersionUrl: https://beta.example.com
+  heroImage: /profile-icon.png
+  heroImageAlt: Alex Morgan template avatar
+
+media:
+  logosBaseUrl: ""
+  iconsBaseUrl: ""
+  koiGif: /profile-icon.png
+  koiStill: /profile-icon.png
+
+credlyBadgesApi: ""
+
+contacts:
+  gmail: alex@example.com
+  email: alex@example.edu
+  phone: "+1 202-555-0142"
+  location: Example City
+
+socials:
+  github: https://example.com/github
+  github2: https://example.com/student-github
+  gitlab: https://example.com/gitlab
+  kaggle: https://example.com/kaggle
+  linkedin: https://example.com/linkedin
+  google_scholar: https://example.com/scholar
+  researchgate: https://example.com/research
+  orcid_id: https://example.com/orcid
+  credly: https://example.com/badges
+  blog: https://blog.example.com

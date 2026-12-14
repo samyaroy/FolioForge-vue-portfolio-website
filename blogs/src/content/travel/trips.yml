@@ -1,0 +1,22 @@
+trips:
+  - id: sample-weekend-trip
+    title: A Sample Weekend Trip
+    date: "2025-04-15"
+    location: Gujarat, India
+    places:
+      - name: Ahmedabad
+        lat: 23.0225
+        lng: 72.5714
+      - name: Gandhinagar
+        lat: 23.2156
+        lng: 72.6369
+        mode: bus
+    summary: A fictional itinerary for a weekend exploring two nearby cities.
+    coverImage: /hero.jpg
+    tags: [Weekend]
+    narrative:
+      - Started with a visit to a neighborhood market and spent the afternoon exploring a public park.
+    stats:
+      - label: Stops
+        value: "2"
+    gallery: [/hero.jpg]

@@ -1,0 +1,44 @@
+courses_taught:
+  - semester: Spring 2025
+    courses:
+      - title: Introduction to Data Analysis
+        institution: Example University
+        role: Teaching Assistant
+        collaborators: [Dr. Jordan Lee]
+        students: 24
+projects_mentored:
+  - semester: Summer 2025
+    role: Project Mentor
+    programme: Example Data Lab
+    time_period: "June - July 2025"
+    institution:
+      name: Example University
+      location: Example City
+    projects:
+      - title: Open Data Timeline
+        description: Guided students through building a public dataset timeline.
+        students:
+          - name: Taylor Quinn
+        cred_link:
+          report: https://example.com/student-report
+  - semester: Fall 2025
+    role: Project Mentor
+    programme: Example Data Lab
+    time_period: "September - November 2025"
+    institution:
+      name: Example University
+    projects:
+      - title: Community Data Catalog
+        description: Helped a student team organize and document sample datasets.
+        students:
+          - name: Jamie Park
+other_teachings:
+  - title: SQL Practice Sessions
+    institution:
+      name: Example Data Club
+      location: Remote
+    role: Instructor
+    duration: Winter 2025
+    audience: Beginner analysts
+    students: 12 students
+    description: Led weekly practice sessions on writing and reviewing SQL queries.

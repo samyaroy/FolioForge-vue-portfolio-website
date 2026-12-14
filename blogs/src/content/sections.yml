@@ -1,0 +1,123 @@
+# Per-page section copy: titles and page labels.
+# Loaded through src/content/sections.ts, which applies the types.
+# Page subtitle/description lines live in src/content/descriptions.yml.
+
+blogs:
+  title: Writing
+  # Large heading shown above the hero image on the blog home page.
+  heroHeading: "Notes on data, code, and learning"
+  # Heading of the year-grouped post index beside the post list.
+  allPostsTitle: All posts
+  # Under the post index (flag: showPublishedElsewhere): articles that ran in
+  # magazines and newsletters, read from the portfolio's publications.yml.
+  publishedElsewhereTitle: Published elsewhere
+  newTabLabel: (opens in a new tab)
+  # Tag filter above the post list (flag: showPostTagFilter), styled like the
+  # portfolio's Career Unlocks filter.
+  tagFilterTitle: Filter posts
+  tagFilterOpen: Open post filters
+  tagFilterClear: Clear
+
+recommended:
+  title: Recommended articles
+  emptyLabel: Nothing recommended here yet.
+  # Home carousel: its heading (the full page keeps `title`), the link through
+  # to the full page, and the arrow buttons' screen-reader labels.
+  homeTitle: "Recommended reading"
+  allLabel: View all
+  carouselPrevious: Previous recommendations
+  carouselNext: Next recommendations
+  # Category chips above the shelves on /recommended. Entries without a known
+  # category share a last shelf under otherCategoryLabel.
+  filterLabel: Filter by category
+  allCategoriesLabel: All
+  otherCategoryLabel: More
+  # Shelf heading count.
+  countOne: 1 article
+  countMany: "{count} articles"
+  # Cards link out through their title and publication; the carousel's cards
+  # also carry this link beside the reading time.
+  readShortLabel: Read it
+  readingTime: min read
+  # Screen-reader suffix on every outbound link.
+  newTabLabel: (opens in a new tab)
+  # Closing line under the full list.
+  disclaimer: Every link here leaves this site. None of it is my writing.
+
+readings:
+  title: Readings
+  tag: readings
+  cardLabel: Reading
+  emptyLabel: No readings here yet.
+  reviewLabel: "Read review ->"
+  # Labels inside the review modal opened from a reading card.
+  noteLabel: My review
+  reviewEmptyLabel: Review coming soon.
+  linkLabel: More about this book
+
+movies:
+  title: Movies
+  tag: movies
+  cardLabel: Movie
+  emptyLabel: Nothing worth binge-watching here yet.
+  filteredEmptyLabel: No films match the selected tags.
+  tagFilterTitle: Filter movies
+  tagFilterOpen: Open movie filters
+  tagFilterClear: Clear
+  reviewLabel: "Read review ->"
+  # Labels inside the review modal opened from a movie card.
+  watchedLabel: "watched"
+  noteLabel: My review
+  reviewEmptyLabel: Review coming soon.
+  linkLabel: More about this film
+
+hobbies:
+  title: Hobbies
+  tag: hobbies
+
+gallery:
+  title: Gallery
+  tag: gallery
+
+travel:
+  title: Travel
+  tag: travel
+  mapTitle: States & cities visited
+  mapAttribution: "* Map boundaries use india-maps-data GeoJSON; city coordinates are resolved with the Open-Meteo Geocoding API and rendered with ECharts."
+  detailsLabel: "See details ->"
+  backToTravel: "← Back to Travel"
+  routeMapTitle: Travel route
+  placeFactsTitle: About the place
+  routeMapAttribution: "* Map boundaries use india-maps-data GeoJSON; coordinates are resolved with the Open-Meteo Geocoding API; road and walking routes use OSRM; rail routes use RailRadar; rendered with ECharts."
+
+post:
+  backToBlogs: Back to Home
+  share: Share
+  # Kicker above the title. Tags stand in for it when the post has any.
+  kicker: Writing
+  # Suffix on the estimated reading time in the byline: "3 min read".
+  readingTime: min read
+  # Footer hand-off to the neighbouring post: the older one where there is one,
+  # the newer one at the bottom of the archive.
+  nextLabel: Next up
+  previousLabel: Previously
+
+privacy:
+  title: Privacy Policy
+  lastUpdatedLabel: Last updated
+  lastUpdated: January 2025
+
+# /sitemap (flag: showSitemap). Each group lists the routes the app serves; a
+# group is left out when its section is switched off or has no entries.
+sitemap:
+  title: Sitemap
+  homeLabel: Home
+  pagesTitle: Pages
+  postsTitle: Posts
+  tripsTitle: Trips
+  movieReviewsTitle: Movie reviews
+  readingReviewsTitle: Reading reviews
+  # Machine-readable files: the RSS feed and the XML sitemap for crawlers.
+  feedsTitle: Feeds
+  rssLabel: RSS feed
+  xmlSitemapLabel: XML sitemap

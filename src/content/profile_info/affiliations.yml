@@ -1,0 +1,21 @@
+affiliations:
+  - organization: Example University
+    department: Department of Data Science
+    period: "2024 - Present"
+    location: Example City
+collaborators:
+  - name: Dr. Jordan Lee
+    type: mentor
+    role: Research supervisor
+    affiliation: Example University
+    projects: [Survey Methods Study]
+  - name: Casey Rivera
+    type: peer
+    role: Project collaborator
+    affiliation: Example Analytics
+    projects: [Community Survey Dashboard]
+memberships:
+  - organization: Example Data Society
+    role: Student Member
+    period: "2024 - Present"
+    location: Example City

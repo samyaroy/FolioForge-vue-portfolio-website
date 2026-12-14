@@ -1,0 +1,40 @@
+subjects:
+  - title: Data Analysis
+    materials:
+      - title: An Introduction to Sample Datasets
+        meta: Course
+        instructor: Dr. Jordan Lee
+        distributor: Example University
+        link: https://example.com/course
+external:
+  - group: Research Labs
+    links:
+      - label: Example Data Lab
+        url: https://example.com/data-lab
+        speciality: Data visualization
+explore:
+  - group: Lectures and Discussions
+    links:
+      - label: How to Explain Uncertainty
+        url: https://example.com/lecture
+        description: A sample lecture on explaining estimates.
+subscribe:
+  - group: Newsletters
+    id: newsletters
+    icon: mdi-email-outline
+    links:
+      - label: Example Data Notes
+        url: https://example.com/newsletter
+        cadence: Monthly
+  - group: Research Venues
+    id: research-venues
+    icon: mdi-book-open-outline
+    links:
+      - label: Example Methods Journal
+        url: https://example.com/journal
+  - group: Seminar Series
+    id: seminars
+    icon: mdi-video-outline
+    links:
+      - label: Example Data Seminars
+        url: https://example.com/seminars

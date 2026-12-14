@@ -1,0 +1,17 @@
+awards:
+  - id: sample-award
+    title: Outstanding Capstone Award
+    year: 2025
+    organization: Example University
+    category: Academic
+    prize: First place
+    description: Recognized for a sample dashboard built in the capstone course.
+    enabled: true
+achievements:
+  - id: sample-achievement
+    title: Completed the Community Data Challenge
+    year: 2025
+    category: Research
+    organization: Example Data Club
+    description: Presented an analysis of a synthetic neighborhood survey.
+    enabled: true

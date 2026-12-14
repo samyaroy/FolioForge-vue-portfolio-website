@@ -1,0 +1,38 @@
+projects:
+  research_projects:
+    - id: sample-research
+      title: "Survey Methods Study: Comparing Two Sampling Plans"
+      type: Research Project
+      description: Compared two sampling strategies on simulated survey data.
+      affiliation: Example University
+      tech_stack: Python, pandas
+      time_period: "January - April 2025"
+      cred_link:
+        report: https://example.com/study
+        github: https://example.com/study-repository
+    - title: Sample Data Dictionary
+      description: An example of documenting a dataset's column definitions.
+  technical_projects:
+    - id: sample-dashboard
+      title: Community Survey Dashboard
+      type: Technical Project
+      description: Visualized trends in a fictional community survey.
+      tech_stack: Vue, TypeScript
+      time_period: "March - May 2025"
+      cred_link:
+        website: https://example.com/dashboard
+  minor_projects:
+    - id: sample-checklist
+      title: Study Checklist
+      type: Minor Project
+      description: A small study planner with a weekly checklist.
+      tech_stack: JavaScript, CSS
+      cred_link:
+        github: https://example.com/study-checklist
+  other_projects:
+    - id: sample-notebook
+      title: Data Cleaning Notebook
+      description: A documented walkthrough for cleaning a sample dataset.
+      tech_stack: Python, Jupyter
+      cred_link:
+        github: https://example.com/notebook

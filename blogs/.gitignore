@@ -1,0 +1,17 @@
+# Logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+.DS_Store
+
+# Local secrets for wrangler / sync scripts
+.dev.vars
+.env
+
+# WebP trip covers made by scripts/fit-trip-covers.mjs, kept for review
+.trip-covers/

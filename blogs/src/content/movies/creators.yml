@@ -1,0 +1,6 @@
+kicker: Film recommendations
+title: Example creators
+items:
+  - id: example-film-club
+    name: Example Film Club
+    url: https://example.com/film-club

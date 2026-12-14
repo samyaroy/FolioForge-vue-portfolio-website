@@ -1,0 +1,10 @@
+items:
+  - id: sample-blog-gallery
+    type: gallery
+    images: [/hero.jpg]
+    alt: Sample landscape illustration
+    caption: A sample cover image for the template gallery.
+    location: Example City
+    date: "2025-04-15"
+    tags: [Featured]
+    featured: true

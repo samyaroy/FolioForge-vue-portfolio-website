@@ -1,0 +1,10 @@
+items:
+  - id: sample-gallery
+    title: Presenting the Community Survey Dashboard
+    event: Example Data Festival
+    location: Example University
+    caption: A sample gallery entry for a project presentation.
+    date: "2025-04-12"
+    images: [/profile-icon.png]
+    tags: [Event]
+    featured: true

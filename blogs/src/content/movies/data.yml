@@ -1,0 +1,10 @@
+items:
+  - id: sample-movie
+    title: The Last Tram
+    director: Casey Rivera
+    genre: Drama
+    tags: [drama]
+    year: 2025
+    description: A fictional film about a night shift on a city tram.
+    review: The quiet scenes make the city feel as important as its passengers.
+    link: https://example.com/film

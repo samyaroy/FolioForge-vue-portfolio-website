@@ -1,0 +1,7 @@
+tiles:
+  - label: Reading
+    icon: mdi-book-open-page-variant
+  - label: Drawing
+    icon: mdi-palette-outline
+  - label: Hiking
+    icon: mdi-hiking

@@ -1,0 +1,11 @@
+# Auxiliary tracking manifest for Cloudflare gallery assets.
+# FULLY GENERATED from gallery.yml by scripts/sync-gallery-image-manifest.js — do not edit.
+# To change a description, set `manifestDescription` on the item in gallery.yml
+# (falls back to the item title when absent).
+
+categories:
+  - category: Event
+    images:
+      - id: sample-gallery
+        date: 2025-04-12
+        description: Presenting the Community Survey Dashboard

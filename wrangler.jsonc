@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "folioforge-vue-portfolio-website",
+  "compatibility_date": "2026-03-21",
+  // Serve only from the custom domain. The workers.dev and preview URLs were
+  // extra public copies of the site. Set here rather than in the dashboard,
+  // because wrangler deploy re-enables workers.dev when the config is silent.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "beta.samyabrata.codeium.xyz", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    // Every real route is prerendered to its own dist/<route>.html (see
+    // scripts/seo-build.ts), so history-mode routes resolve on direct
+    // load from a static file and only genuinely unknown paths fall through.
+    // Those get dist/404.html with a real 404 status — the SPA still boots and
+    // renders the in-app NotFound view, but crawlers are no longer told that
+    // every misspelled URL is a valid page (the "soft 404" that
+    // single-page-application handling produces).
+    "not_found_handling": "404-page",
+    // Serve /contact from contact.html directly and redirect /contact/ to it,
+    // matching the canonical and sitemap URLs, both of which are written
+    // without a trailing slash. Cloudflare Pages does not read this block; the
+    // flat contact.html layout is what keeps it redirect-free there too.
+    "html_handling": "drop-trailing-slash"
+  }
+}

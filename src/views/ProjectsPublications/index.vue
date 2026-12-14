@@ -1,0 +1,116 @@
+<template>
+  <div class="min-h-screen bg-slate-50">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Page Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+          :class="{ 'mb-4': showPageDescription }">
+          Project & Publication
+        </h1>
+        <p v-if="showPageDescription" class="content-justify text-base sm:text-lg text-gray-600 max-w-4xl mx-auto">
+          {{ pageDescription }}
+        </p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div v-if="tabs.length" class="flex justify-center mb-8">
+        <TabBar v-model="activeTab" :tabs="tabs" />
+      </div>
+      <div v-else class="text-center text-gray-500 mb-8">
+        No sections are enabled right now.
+      </div>
+
+      <!-- Tab Content -->
+      <TabPanels class="max-w-[1280px] mx-auto" :tabs="tabs" :active="activeTab">
+        <PublicationsTab
+          v-if="showPublicationsTab && activeTab === 'publications'"
+          :publications="publications"
+        />
+        <ProjectsTab
+          v-if="showProjectsTab && activeTab === 'projects'"
+          :projects="projects"
+        />
+        <ArticlesTab
+          v-if="showArticlesTab && activeTab === 'articles'"
+          :articles="articles"
+        />
+        <PostersTab
+          v-if="showPostersTab && activeTab === 'posters'"
+          :posters="posters"
+        />
+      </TabPanels>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import TabBar from '@/components/ui/TabBar.vue'
+import TabPanels from '@/components/ui/TabPanels.vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { PROJECT_ANCHOR_PARAM, PROJECT_TAB } from '@/config/projectAnchors'
+import { focusLinkedCard } from '@/utils/focusLinkedCard'
+import PublicationsTab from './components/PublicationsTab.vue'
+import ProjectsTab from './components/ProjectTab/index.vue'
+import ArticlesTab from './components/ArticlesTab/index.vue'
+import PostersTab from './components/PostersTab.vue'
+import config from '@/content/profile_info'
+import descriptions from '@/content/profile_info/description.yml'
+import { isFeatureEnabled, isPageDescriptionEnabled } from '@/config/featureFlags'
+
+// A YAML section that exists but holds only comments parses to `null`, and a
+// prop `default: () => []` does not cover `null` — only `undefined`. Coerce here
+// so an emptied-out section renders the empty state instead of throwing.
+const toArray = (value) => (Array.isArray(value) ? value : [])
+
+const projects = config.projects || []
+const publications = toArray(config.publications)
+const articles = toArray(config.articles)
+const posters = toArray(config.posters)
+const pageDescription = descriptions.projectsPublications
+
+const showProjectsTab = isFeatureEnabled('showProjectsPublications.showProjects', { mode: 'any' })
+const showArticlesTab = isFeatureEnabled('showProjectsPublications.showArticles', { mode: 'any' })
+const showPublicationsTab = isFeatureEnabled('showProjectsPublications.showPublications')
+const showPostersTab = isFeatureEnabled('showProjectsPublications.showPosters')
+const showPageDescription = isPageDescriptionEnabled('projectsPublications')
+
+const tabDefinitions = [
+  { id: 'projects', name: 'Projects', enabled: showProjectsTab },
+  { id: 'articles', name: 'Articles', enabled: showArticlesTab },
+  { id: 'publications', name: 'Publications', enabled: showPublicationsTab },
+  { id: 'posters', name: 'Posters', enabled: showPostersTab },
+]
+
+const tabs = computed(() => tabDefinitions.filter(tab => tab.enabled))
+const enabledTabIds = computed(() => tabs.value.map(tab => tab.id))
+
+const route = useRoute()
+const activeTab = ref(tabs.value[0]?.id || null)
+
+watch(tabs, (nextTabs) => {
+  if (!nextTabs.some(tab => tab.id === activeTab.value)) {
+    activeTab.value = nextTabs[0]?.id || null
+  }
+}, { immediate: true })
+
+// Set active tab based on query parameter
+onMounted(() => {
+  if (route.query.tab && enabledTabIds.value.includes(route.query.tab)) {
+    activeTab.value = route.query.tab
+  }
+  focusRequestedProject()
+})
+
+// A link from elsewhere — an internship naming the project it produced — opens
+// the Projects tab and brings that project into view. The card is found by the
+// slug of its title, so neither side has to store an id.
+watch(() => route.query[PROJECT_ANCHOR_PARAM], focusRequestedProject)
+
+function focusRequestedProject() {
+  const slug = route.query[PROJECT_ANCHOR_PARAM]
+  if (!slug || typeof slug !== 'string') return
+  if (enabledTabIds.value.includes(PROJECT_TAB)) activeTab.value = PROJECT_TAB
+  focusLinkedCard(slug)
+}
+</script>

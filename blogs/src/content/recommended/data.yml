@@ -1,0 +1,16 @@
+categories:
+  - id: research
+    label: Research
+    blurb: Examples of practical guides to doing and explaining research.
+    icon: mdi-book-open-outline
+items:
+  - id: sample-recommendation
+    title: How to Keep a Research Log
+    author: Taylor Quinn
+    source: example.com
+    publisher: Example Methods Journal
+    category: research
+    published: "2025-04-10"
+    url: https://example.com/research-log
+    readingMinutes: 8
+    subtitle: A sample recommendation for anyone starting a research project.

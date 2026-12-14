@@ -1,0 +1,28 @@
+invited_talks:
+  - title: Explaining Uncertainty with Charts
+    event: Example Data Festival
+    organizer:
+      - name: Example University
+        department: Data Science
+    location: Example City
+    date: April 2025
+    link: https://example.com/talk
+hosted_events:
+  - title: Community Dashboard Demo
+    event_type: Project Showcase
+    institution:
+      - name: Example University
+    date: April 2025
+    mode: In person
+    gallery: sample-gallery
+other_hosted_events:
+  - title: Student Data Roundtable
+    event_type: Guest Session
+    guest_speakers:
+      - name: Dr. Jordan Lee
+        designation: Research Lead
+        institution: Example University
+    institution:
+      - name: Example Data Club
+    date: May 2025
+    mode: Online

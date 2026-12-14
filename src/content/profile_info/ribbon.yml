@@ -1,0 +1,4 @@
+ribbon:
+  - message: "Explore the [[example projects|https://example.com/projects]] in this portfolio."
+    icon: mdi-information
+    enabled: true

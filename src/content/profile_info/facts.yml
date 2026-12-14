@@ -1,0 +1,4 @@
+facts:
+  - title: The portfolio uses YAML content
+    description: Update the example records to make the template your own.
+    icon: mdi-file-document-outline

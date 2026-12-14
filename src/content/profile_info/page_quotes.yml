@@ -1,0 +1,19 @@
+page_quotes:
+  default:
+    - text: Good ideas get clearer when you write them down.
+      author: Alex Morgan
+  Home:
+    - text: Start with a question you can answer.
+      author: Alex Morgan
+  ProjectsPublications: []
+  Teachings: []
+  OngoingProjects: []
+  Affilications: []
+  InternshipCertification: []
+  Workshops: []
+  Cocurricular: []
+  ProfessionalAcitivity: []
+  Gallery: []
+  Resources: []
+  Contact: []
+  PrivacyPolicy: []

@@ -1,0 +1,47 @@
+attended_fdps:
+  - title: Designing a Data Science Workshop
+    institution:
+      - name: Example University
+    date: January 2025
+    duration: 2 days
+    mode: Online
+attended_workshops:
+  - title: Building Accessible Charts
+    special: true
+    institution:
+      - name: Example Data Society
+    date: February 2025
+    duration: 1 day
+    mode: Online
+    cred_link: https://example.com/workshop
+attended_webinars_n_others:
+  - title: Documenting Research Code
+    type: webinar
+    speaker: [Dr. Jordan Lee]
+    host:
+      - name: Example University
+    date: March 2025
+    mode: Online
+    link: https://example.com/webinar
+attended_other_workshops:
+  - title: Writing Useful Code Reviews
+    institution:
+      - name: Example Data Club
+    date: March 2025
+    mode: Online
+attended_bootcamps:
+  - title: Applied SQL Bootcamp
+    institution:
+      - name: Example Academy
+    date: April 2025
+    duration: 5 days
+    location: Remote
+attended_conferences:
+  - title: Example Data Festival
+    organizer:
+      - name: Example Data Club
+    location: Example City
+    institution:
+      - name: Example University
+    date: April 2025
+    gallery: sample-gallery

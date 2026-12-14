@@ -1,0 +1,19 @@
+experience:
+  - id: sample-analyst
+    job_role: Data Analyst
+    type: Employment
+    company: Example Analytics
+    location: Remote
+    time_period: "2025 - Present"
+    projects:
+      - title: Community survey dashboard
+    description:
+      - Built an interactive dashboard from a fictional survey dataset.
+  - id: sample-assistant
+    job_role: Research Assistant
+    type: Internship
+    company: Example Analytics
+    location: Remote
+    time_period: "June 2024 - August 2024"
+    description:
+      - Checked a synthetic survey dataset for missing responses.

@@ -1,0 +1,13 @@
+competitions:
+  - title: Community Data Challenge
+    type: Team
+    event: Example Data Festival
+    host: Example University
+    date: April 2025
+    result: First place
+    category: Data Analysis
+    team_name: The Sample Team
+    collaborators:
+      - name: Casey Rivera
+    link: https://example.com/competition
+    gallery: sample-gallery

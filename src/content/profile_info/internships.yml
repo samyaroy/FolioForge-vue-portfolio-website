@@ -1,0 +1,14 @@
+internships:
+  - id: sample-internship
+    role: Data Science Intern
+    company: Example Analytics
+    guide:
+      name: Dr. Jordan Lee
+      designation: Research Lead
+    location: Remote
+    time_period: "June - August 2024"
+    description: Cleaned a sample dataset and documented the analysis steps.
+    type: Training Internship
+    cred_link: https://example.com/internship-certificate
+    project:
+      title: Survey Methods Study

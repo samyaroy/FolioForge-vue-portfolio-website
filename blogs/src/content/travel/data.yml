@@ -1,0 +1,59 @@
+# Personal visit data for the travel map. Loaded through data.ts, which
+# applies the types, flattens cities out of their states, and derives
+# per-state city counts.
+#
+# State names MUST match the `st_nm` property in the CDN GeoJSON
+# (udit-001/india-maps-data). Edit the list below to keep the map up to
+# date; everything else is derived automatically.
+#
+# states entries:
+#   state    — display/GeoJSON state name
+#   purpose  — academic | travel | both
+#   home     — true marks your home state (hatched pattern overlay on the map)
+#   cities   — cities visited in that state; each entry:
+#     name       — city name
+#     visits     — number of visits
+#     stayed     — true for places where you lived/stayed (college, work, etc.)
+#     stayReason — optional label for why you stayed
+#     home       — true marks your home city (drawn with a distinct marker)
+#     lat        — explicit coordinates; when both are set, geocoding is
+#     lng          skipped for this city (use for small places the geocoder
+#                  misses, e.g. Nongriat)
+
+legendLabels:
+  citiesSuffix: cities
+  academic: Academic
+  travel: Travel
+  both: Both
+  homeState: Home state
+  cityVisited: City visited
+  stayed: Stayed / lived
+  stayedTooltip: Stayed / lived here
+  homeCity: Home city
+  homeCityCenter: Home city center
+
+# Labels for the at-a-glance band above the trip list. Its numbers are
+# derived from the states below and from trips.yml.
+overviewLabels:
+  states: States & UTs
+  statesOf: of
+  cities: Cities
+  trips: Trips logged
+  photos: Photos
+  gettingAround: Getting around
+  legs: legs
+  mostVisited: Most visited
+  visits: visits
+  mostExplored: Most explored
+  citiesSuffix: cities
+  since: On the road since
+  mapHint: Hover a trip to light up where it went
+
+states:
+  - state: Gujarat
+    purpose: travel
+    cities:
+      - name: Ahmedabad
+        visits: 1
+      - name: Gandhinagar
+        visits: 1

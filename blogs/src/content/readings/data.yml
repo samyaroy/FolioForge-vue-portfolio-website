@@ -1,0 +1,8 @@
+items:
+  - id: sample-reading
+    title: A Notebook for Curious People
+    author: Jordan Lee
+    genre: Nonfiction
+    description: A fictional book on paying attention and recording observations.
+    review: The short prompts are easy to try on a walk or a commute.
+    link: https://example.com/book

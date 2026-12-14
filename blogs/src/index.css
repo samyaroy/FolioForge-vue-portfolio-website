@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* Theme tokens. The first block mirrors the main site's tailwind.config.js —
+   keep the two in sync so utilities like text-primary match across apps. */
+@theme {
+  --font-sans: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  --color-base_black: #0e141b;
+  --color-base_black-700: #1565c0;
+  --color-primary: #1980e6;
+  --color-primary-700: #0d47a1;
+  --color-secondary: #0e141b;
+  --color-accent: #10b981;
+  --grid-template-columns-20: repeat(20, minmax(0, 1fr));
+
+  /* Blog-local palette (previously :root custom properties). */
+  --color-primary-hover: #1565c0;
+  --color-ink: #0e141b;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-header-border: #e7edf3;
+}
+
+/* Element defaults only — all component styling lives in Tailwind utility
+   classes in the TSX files. */
+@layer base {
+  html {
+    color-scheme: light;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background-color: var(--color-page);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-page);
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+/* "Read on" affordances that end in an arrow — here, the post footer's link to
+   the neighbouring post and its back link. Mirrors the main site's
+   src/style.css so the same control behaves the same in both apps: the arrow
+   sits still for most of the cycle and then double-nudges, and hover hands over
+   to a steady offset (a hover transform and the animation would otherwise both
+   drive `transform`, and the animation always wins). */
+@keyframes arrow-jiggle {
+  0%,
+  55%,
+  100% {
+    transform: translateX(0);
+  }
+
+  65% {
+    transform: translateX(3px);
+  }
+
+  75% {
+    transform: translateX(0);
+  }
+
+  85% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes arrow-jiggle-back {
+  0%,
+  55%,
+  100% {
+    transform: translateX(0);
+  }
+
+  65% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(0);
+  }
+
+  85% {
+    transform: translateX(-3px);
+  }
+}
+
+.arrow-jiggle {
+  animation: arrow-jiggle 2.4s ease-in-out infinite;
+}
+
+.arrow-jiggle-back {
+  animation: arrow-jiggle-back 2.4s ease-in-out infinite;
+}
+
+a:hover .arrow-jiggle,
+.group:hover .arrow-jiggle {
+  animation: none;
+  transform: translateX(3px);
+  transition: transform 200ms ease;
+}
+
+a:hover .arrow-jiggle-back,
+.group:hover .arrow-jiggle-back {
+  animation: none;
+  transform: translateX(-3px);
+  transition: transform 200ms ease;
+}
+
+/* Motion here is decorative — the arrow glyph already carries the meaning. */
+@media (prefers-reduced-motion: reduce) {
+  .arrow-jiggle,
+  .arrow-jiggle-back,
+  a:hover .arrow-jiggle,
+  .group:hover .arrow-jiggle,
+  a:hover .arrow-jiggle-back,
+  .group:hover .arrow-jiggle-back {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* The falling-snow package creates its canvas outside React, so it can't take a
+   print:hidden utility. A fixed element repeats on every printed sheet. */
+@media print {
+  canvas[data-falling-snow] {
+    display: none;
+  }
+}
+
+/* Caret blink for the Typewriter component. */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Conveyor for the trip-details gallery belt: the track holds the tile
+   sequence twice and slides by one copy's width — 50% of the track plus
+   half the 1rem flex gap — so the loop wraps seamlessly. */
+@keyframes gallery-marquee {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+/* Shared-element transitions between the travel page and a trip's details
+   page: the "Travel" title morphs into the back button, and the map card
+   morphs into the route-map image. The names are assigned via
+   [view-transition-name:...] utilities in the TSX; navigation is opted in
+   with the Link viewTransition prop. Browsers without the View Transitions
+   API just navigate instantly. */
+::view-transition-group(travel-title),
+::view-transition-group(travel-map) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

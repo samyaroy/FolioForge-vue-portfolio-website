@@ -1,0 +1,32 @@
+entries:
+  - ref: home/education#sample-degree
+    coursework: Statistics, data visualization, and databases
+  - ref: projects-publications/research#sample-research
+    tech: Python, pandas
+  - ref: projects-publications/technical#sample-dashboard
+    short_title: Survey Dashboard
+    short_context: Example Analytics
+  - id: sample-cv-project
+    title: Sample Reporting Tool
+bullets:
+  - id: sample-dashboard-bullet
+    ref: home/experience#sample-analyst
+    text: Built an interactive dashboard for a simulated community survey.
+  - id: sample-review-bullet
+    ref: home/experience#sample-analyst
+    text: Reviewed a sample dataset for missing responses.
+  - id: sample-reporting-bullet
+    ref: sample-cv-project
+    text: Exported a summary of fictional survey responses.
+summaries:
+  - id: sample-summary
+    text: Data analyst with experience in statistical modeling and web development.
+    academic: Research assistant with experience in survey design and statistical modeling.
+skills:
+  - id: sample-skills
+    label: Languages
+    text: Python, SQL, TypeScript
+    technical: Python, SQL, JavaScript
+interests:
+  - id: sample-interest
+    text: Making quantitative findings easier to understand

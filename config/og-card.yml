@@ -1,0 +1,25 @@
+size:
+  width: 1200
+  height: 630
+quality: 80
+theme:
+  background: "#0e141b"
+  accent: "#1980e6"
+  heading: "#ffffff"
+  muted: "#94a3b8"
+  eyebrow: "#5b7fa6"
+cards:
+  - output: public/og-image.jpg
+    eyebrow: example.com
+    heading: Alex Morgan
+    lines:
+      - Data analysis and web development
+      - Sample portfolio
+    avatar: public/profile-icon.png
+  - output: blogs/public/og-image.jpg
+    eyebrow: blog.example.com
+    heading: Sample Blog
+    lines:
+      - Notes on data, code, and learning
+      - FolioForge template
+    avatar: blogs/public/profile-icon.png

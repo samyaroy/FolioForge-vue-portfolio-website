@@ -1,0 +1,8 @@
+Institute:
+  - Name: Example University
+    Aliases: [Example U]
+    Website: https://example.com/university
+Person:
+  - Name: Dr. Jordan Lee
+    Aliases: [Jordan Lee]
+    Link: https://example.com/jordan

@@ -1,0 +1,38 @@
+articles:
+  - id: sample-general-article
+    title: How to Read a Survey Chart
+    publication:
+      name: Example Data Newsletter
+      host: Example Data Society
+    field: Data Visualization
+    date: March 2025
+    link: https://example.com/survey-chart
+    type: general
+    article_type: Newsletter
+  - id: sample-journal-article
+    title: Testing a Simple Sampling Plan
+    publication:
+      name: Example Methods Journal
+      host: Example University
+    field: Statistics
+    date: April 2025
+    link: https://example.com/sample-article
+    type: journal
+    article_type: Journal Article
+publications:
+  - id: sample-publication
+    title: A Walkthrough of Reproducible Survey Analysis
+    authors: Alex Morgan and Casey Rivera
+    journal: Example Methods Journal
+    year: 2025
+    tags: [Statistics]
+    link: https://example.com/publication
+posters:
+  - id: sample-poster
+    title: Visualizing Survey Uncertainty
+    event: Example Data Festival
+    authors: Alex Morgan
+    date: April 2025
+    description: A sample poster comparing uncertainty across three estimates.
+    cred_link: https://example.com/poster
+    tags: [Data Visualization]

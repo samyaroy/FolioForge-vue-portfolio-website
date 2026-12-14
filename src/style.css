@@ -3,7 +3,11 @@
 @tailwind utilities;
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Apple devices get San Francisco, the system font, with nothing to download.
+     Everyone else gets Inter, its closest open-licence match, self-hosted from
+     src/main.ts. A browser downloads a web font only when it renders with it,
+     so Apple visitors never fetch Inter. */
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -33,6 +37,109 @@ body {
   min-height: 100vh;
 }
 
+/* Justification is an editorial nicety that only works when the measure is wide
+   enough to absorb the extra word spacing. On a phone column it produces rivers
+   and stretched lines, so the helper falls back to ragged-right below `sm`. */
+.content-justify {
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .content-justify {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+}
+
+/* "See more" affordances that end in a right arrow -- usually bottom-right of a
+   card or section (see other certifications, load more, view more certificates,
+   Visit). The arrow sits still for most of the cycle and then double-nudges, so
+   it reads as a jiggle that draws the eye without becoming the constant motion
+   the rest of the site avoids.
+
+   Pair the class with the arrow itself, not the label. Hover hands over to a
+   steady offset: a hover transform and the animation would otherwise both drive
+   `transform` on one element, and the animation always wins. */
+@keyframes arrow-jiggle {
+  0%,
+  55%,
+  100% {
+    transform: translateX(0);
+  }
+
+  65% {
+    transform: translateX(3px);
+  }
+
+  75% {
+    transform: translateX(0);
+  }
+
+  85% {
+    transform: translateX(3px);
+  }
+}
+
+/* Mirrored for the paired "back" control, which points the other way. */
+@keyframes arrow-jiggle-back {
+  0%,
+  55%,
+  100% {
+    transform: translateX(0);
+  }
+
+  65% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(0);
+  }
+
+  85% {
+    transform: translateX(-3px);
+  }
+}
+
+.arrow-jiggle {
+  animation: arrow-jiggle 2.4s ease-in-out infinite;
+}
+
+.arrow-jiggle-back {
+  animation: arrow-jiggle-back 2.4s ease-in-out infinite;
+}
+
+a:hover .arrow-jiggle,
+button:hover .arrow-jiggle,
+.group:hover .arrow-jiggle {
+  animation: none;
+  transform: translateX(3px);
+  transition: transform 200ms ease;
+}
+
+a:hover .arrow-jiggle-back,
+button:hover .arrow-jiggle-back,
+.group:hover .arrow-jiggle-back {
+  animation: none;
+  transform: translateX(-3px);
+  transition: transform 200ms ease;
+}
+
+/* Motion here is decorative -- the arrow glyph already carries the meaning. */
+@media (prefers-reduced-motion: reduce) {
+  .arrow-jiggle,
+  .arrow-jiggle-back,
+  a:hover .arrow-jiggle,
+  button:hover .arrow-jiggle,
+  .group:hover .arrow-jiggle,
+  a:hover .arrow-jiggle-back,
+  button:hover .arrow-jiggle-back,
+  .group:hover .arrow-jiggle-back {
+    animation: none;
+    transform: none;
+  }
+}
+
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
@@ -52,9 +159,11 @@ button {
 button:hover {
   border-color: #646cff;
 }
+/* No focus ring on buttons anywhere on the site, whether clicked or reached
+   by keyboard. */
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: none;
 }
 
 .card {
@@ -79,4 +188,75 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+/* shadcn-vue theme tokens. These only feed the `background`/`card`/`muted`/etc.
+   utilities that shadcn-vue components use — the site's own primary/secondary/
+   accent colours are literals in tailwind.config.js and do not read from here.
+
+   Deliberately NOT included from shadcn-vue's init: a `* { @apply border-border }`
+   reset and `body { @apply bg-background text-foreground }`, both of which
+   restyled every existing element in the app. */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+/* A brief ring on the card a deep link asked for, so it is obvious which one
+   the page scrolled to. Added and removed by src/utils/focusLinkedCard.ts. */
+.card-linked {
+  outline: 2px solid #1980e6;
+  outline-offset: 3px;
+  transition: outline-color 400ms ease;
 }
