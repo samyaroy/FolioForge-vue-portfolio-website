@@ -14,6 +14,5 @@ ribbon:
     icon: mdi-information
   - message: "Join the [[RoSE Network|RoSE Network]] to explore statistics in an inclusive community of multidisciplinary researchers and practitioners (primarily based in the UK)"
     icon: mdi-bullhorn-outline
-    enabled: false
   - message: "If you’re looking for training internships, visit these: [[IDEAS-TIH Internships|https://www.ideas-tih.org/tihinternship]] or [[IIT Ropar VLED Internship|https://samagama.in/]] (for UG/PG students from STEM fields)"
     icon: mdi-bullhorn-outline
