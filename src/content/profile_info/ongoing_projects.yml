@@ -18,16 +18,6 @@ ongoing_projects:
     tech_stack: Psychometrics, Attitude Measurement, Likert Scale, Thurstone Scale
     time_period: Sep 2026 - Jan 2027
 
-  - title: 'Homingo Hack Days: AI Automation Hackathon'
-    enabled: false
-    description: Building an AI automation for Homingo's online hackathon, in the Automation track. The build runs from 21 Nov to 6 Dec.
-    type: Hackathon
-    affiliation: Hackathon (Edition 01, Automation Track), `Homingo`
-    tech_stack: AI Agents, Automation, LLM Apps
-    time_period: Nov 2026 - Dec 2026
-    cred_link:
-      website: https://hackathon.homingo.co.in/
-
   - title: 'Comparative Evaluation of Robust Statistical Regression and Machine Learning Approaches to Regression on Noisy dataset'
     enabled: false
     description: Investigating the performance of robust statistical regression techniques versus machine learning regression algorithms on datasets with significant noise and outliers to determine the most effective approach for accurate predictions.
