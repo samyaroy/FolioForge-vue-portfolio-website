@@ -336,7 +336,7 @@ education:
           type: CC/PCC
           credit: 6
           faculty:
-            - name: Mr. Ardhendu Banerjee
+            - name: Prof. Ardhendu Banerjee
         - course_code:
           course_name: Mathematics II
           type: DSE/PEC
@@ -356,6 +356,7 @@ education:
           course_name: Mentored Seminar I
           type: SEC/PSE/CLE
           credit: 1
+          topic: "Seminar title"
 
       semester_3:
         - course_code: [ 1090012106, 1090012226 ]
@@ -369,7 +370,7 @@ education:
           type: CC/PCC
           credit: 6
           faculty:
-            - name: Mr. Ardhendu Banerjee
+            - name: Prof. Ardhendu Banerjee
         - course_code: 2090012102
           course_name: Mathematical Analysis
           type: DSE/PEC
@@ -452,7 +453,7 @@ education:
           credit: 6
           faculty:
             - name: Prof. Argha Bhattacharya
-            - name: Mrs. Modhumita Das
+            - name: Ms. Modhumita Das
         - course_code: 5090014404
           course_name: Mentored Seminar IV
           type: SEC/PSE/CLE

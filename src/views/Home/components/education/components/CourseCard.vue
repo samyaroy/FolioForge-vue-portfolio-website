@@ -37,6 +37,13 @@
           <v-icon v-if="course.type && course.course_code" size="6" class="mx-1">mdi-circle</v-icon>
           <span v-if="course.course_code">{{ formatCourseCode(course.course_code) }}</span>
         </p>
+        <p v-if="course.topic" class="text-[#4e7397] text-xs mt-1 flex items-start gap-1">
+          <v-icon size="12" class="mt-0.5 shrink-0">mdi-presentation</v-icon>
+          <span class="min-w-0">
+          <span class="font-semibold">Topic:</span>
+            {{ course.topic }}
+          </span>
+        </p>
         <p v-if="courseTimePeriodLabel" class="text-[#4e7397] text-xs mt-0.5 flex items-center gap-1">
           <v-icon size="12" class="shrink-0">mdi-calendar</v-icon>
           <span>{{ courseTimePeriodLabel }}</span>

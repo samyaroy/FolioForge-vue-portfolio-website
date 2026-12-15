@@ -254,6 +254,12 @@ explore:
         url: https://seeing-theory.brown.edu/
         description: "Interactive visualisations of probability and statistics"
         speciality: "Statistics"
+      
+      - label: "Finding your rhythm with R"
+        url: https://tada.science/posts/2026-12-14-finding-your-rhythm-with-r/
+        description: "Visualising temporal patterns of activity across projects using the rhythm package in R."
+        speciality: "Data Visualisation"
+        incharge: "Romain François"
 
   - group: "Random Rabbit Holes"
     links:

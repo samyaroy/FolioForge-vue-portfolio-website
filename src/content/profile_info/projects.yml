@@ -100,13 +100,13 @@ projects:
 
   minor_projects:
     - id: mentor-connect
-      title: Mentor Connect — Student Mentoring and Career Support Platform
+      title: Mentor Connect — Student Mentoring and Career Support Platform for IITM BS Students
       description: A platform where IITM BS students can find alumni mentors, book sessions and get career advice.
       type: Minor Project
-      role: Backend Developer
+      role: Backend Developer — System Architecture & Design
       affiliation: Course Project, Software Engineering (BSCS3001), BS in Data Science and Applications, `Indian Institute of Technology Madras`
       logo: [ 'IITM' ]
-      tech_stack: FastAPI, Python, PostgreSQL, React.js, TypeScript, shadcn/ui
+      tech_stack: SaaS, FastAPI, Python, PostgreSQL, React.js, TypeScript, shadcn/ui
       collaborators:
         - name: Anubrata De
           github: https://github.com/anubrata-de
