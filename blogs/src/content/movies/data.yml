@@ -34,6 +34,7 @@ items:
     description: "A radio journalist caring for his young nephew discovers how much adults and children can learn from listening to each other."
     review: ""
     link: https://www.imdb.com/title/tt10986222/
+    image: https://media.samyabrata.codeium.xyz/movies/cmon-cmon.jpeg
 
   - id: the-cabinet-of-dr-caligari
     title: The Cabinet of Dr. Caligari
@@ -44,5 +45,5 @@ items:
     year: 1920
     description: "A landmark of silent cinema, with distorted sets and stark shadows turning a mystery about a hypnotist and a sleepwalker into a fever dream."
     review: ""
-    image: /posters/the-cabinet-of-dr-caligari.jpg
+    image: https://media.samyabrata.codeium.xyz/movies/the-cabinet-of-dr-caligari.jpg
     link: https://youtu.be/zV00ylxcwXw?si=PYNzSWAipulmEI-6
