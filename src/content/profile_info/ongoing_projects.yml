@@ -2,6 +2,7 @@ ongoing_projects:
 
   - title: 'A Point of No Probability: The Savage–Dickey Paradox'
     description: Looking at the Savage–Dickey ratio, a handy shortcut for Bayes factors, and why its answer can change depending on how you condition on an event of probability zero.
+    enabled: false
     type: Literature Review Article
     tech_stack: Bayesian Inference, Bayes Factors, Probability Theory, Statistical Paradoxes
     collaborators:
@@ -12,6 +13,7 @@ ongoing_projects:
     time_period: Nov 2026
 
   - title: 'Likert and Thurstone Scales: Psychometric Methods of Attitude Measurement'
+    enabled: false
     description: A seminar on two classic ways of measuring attitudes, Likert's summated ratings and Thurstone's equal-appearing intervals, and how they compare.
     type: Course Seminar
     affiliation: Student Seminar I (STS415), MSc in Statistics, `University of Calcutta`
