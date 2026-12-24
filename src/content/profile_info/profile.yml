@@ -9,7 +9,7 @@ profile:
   betaVersionUrl: https://beta.samyabrata.codeium.xyz # beta deployment (V1 branch); drives the footer link on stable and the header badge on beta
   # Home hero portrait. Accepts a full URL (hosted image) or a path served
   # from public/.
-  heroImage: https://media.samyabrata.codeium.xyz/SamyabrataRoy2.jpg
+  heroImage: https://media.samyabrata.codeium.xyz/SamyabrataRoy2.webp
   heroImageAlt: Samyabrata Roy
 
 # Where institute logos and service icons are served from. Both were shipped
