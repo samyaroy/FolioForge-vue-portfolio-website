@@ -60,7 +60,8 @@
 </template>
 
 <script setup>
-import { computed, useTemplateRef } from 'vue'
+import { computed, useTemplateRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import CourseCard from './CourseCard.vue'
 import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
 
@@ -81,6 +82,11 @@ const isOpen = computed({
   get: () => props.modelValue,
   set: (val) => emit('update:modelValue', val)
 })
+
+// A course can link to its project on another page; close on the way out so
+// the dialog and its scroll lock don't outlive the navigation.
+const route = useRoute()
+watch(() => route.fullPath, () => { isOpen.value = false })
 
 const sections = computed(() => {
   if (Array.isArray(props.cirriculum)) {
