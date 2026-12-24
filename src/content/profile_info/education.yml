@@ -53,6 +53,7 @@ education:
           course_name: Student Seminar I
           type: SEC/PSE/CLE
           credit: 2
+          topic: "Likert and Thurstone Scales: Psychometric Methods of Attitude Measurement"
 
   - id: bs-iitm
     type: University
@@ -168,10 +169,17 @@ education:
           course_name: Modern Application Development I - Project
           type: Project
           credit: 2
+          # `title` finds the card in projects.yml; `label` is the text shown.
+          project:
+            title: Quiz Pilot (V1 & V2)
+            label: Quiz Pilot V1
         - course_code: BSCS2006P
           course_name: Modern Application Development II - Project
           type: Project
           credit: 2
+          project:
+            title: Quiz Pilot (V1 & V2)
+            label: Quiz Pilot V2
 
       diploma_in_data_science:
         - course_code: BSMS2001
@@ -218,16 +226,19 @@ education:
           course_name: Machine Learning Practice - Project
           type: Project
           credit: 2
+          project: Political Comment Classification using Reddit Data (US Election 2024)
         - course_code: BSDA2001P
           course_name: Deep Learning and Generative AI - Project
           type: Project
           credit: 2
+          project: 'Messy Mashup: Robust Music Genre Classification under Noisy Mashup Conditions'
 
       degree(BSc & BS):
         - course_code: BSCS3001
           course_name: Software Engineering
           type: CC
           credit: 4
+          project: Mentor Connect — Student Mentoring and Career Support Platform for IITM BS Students
           faculty:
             - name: Prof. Sridhar Iyer
               link: https://www.cse.iitb.ac.in/~sri/
@@ -240,6 +251,12 @@ education:
           faculty:
             - name: "Prof. Meenakshi D'Souza"
               link: https://www.iiitb.ac.in/faculty/meenakshi-dsouza
+        - course_code: BSCS3004
+          course_name: Deep Learning
+          type: CC
+          credit: 4
+          faculty:
+            - name: Prof. Mitesh M. Khapra
         - course_code: BSCS3003
           course_name: "AI: Search Methods for Problem Solving"
           type: CC
@@ -247,16 +264,11 @@ education:
           faculty:
             - name: Prof. Deepak Khemani
               link: https://plaksha.edu.in/faculty-details/dr-deepak-khemani
-        - course_code: BSCS3004
-          course_name: Deep Learning
-          type: CC
-          credit: 4
-          faculty:
-            - name: Prof. Mitesh M. Khapra
         - course_code: BSGN3001
           course_name: Strategies for Professional Growth
           type: CC
           credit: 4
+          topic: "Beyond Quick Fixes: Exploring Technical Debt & Developers' Fatigue through Systems Thinking"
         - course_code: BSMA3014
           course_name: Statistical Computing
           type: EC
@@ -356,7 +368,7 @@ education:
           course_name: Mentored Seminar I
           type: SEC/PSE/CLE
           credit: 1
-          topic: "Seminar title"
+          topic: "Derivation of Binomial, Poisson, Negative Binomial, Geometric and Hypergeometric Distributions from Bernoullian Trials"
 
       semester_3:
         - course_code: [ 1090012106, 1090012226 ]
@@ -377,10 +389,6 @@ education:
           credit: 6
           faculty:
             - name: Dr. Sayani Maity Roy
-        - course_code: 5090012402
-          course_name: Mentored Seminar II
-          type: SEC/PSE/CLE
-          credit: 1
         - course_code: 4090012103
           course_name: Environmental Science I
           type: AECC/HSM/PAECC
@@ -396,6 +404,11 @@ education:
           faculty:
             - name: Dr. Subhadeep Naskar
               link: https://www.researchgate.net/profile/Subhadeep-Naskar
+        - course_code: 5090012402
+          course_name: Mentored Seminar II
+          type: SEC/PSE/CLE
+          credit: 1
+          topic: "Migration Patterns in West Bengal"
 
       semester_4:
         - course_code: [ 1090013107, 1090013207 ]
@@ -414,10 +427,6 @@ education:
           course_name: Genetics
           type: DSE/PEC
           credit: 6
-        - course_code: 5090013403
-          course_name: Mentored Seminar III
-          type: SEC/PSE/CLE
-          credit: 1
         - course_code: 4090013102
           course_name: Environmental Science II
           type: AECC/HSM/PAECC
@@ -433,6 +442,11 @@ education:
           course_name: Introduction to Banking
           type: GE/OE
           credit: 4
+        - course_code: 5090013403
+          course_name: Mentored Seminar III
+          type: SEC/PSE/CLE
+          credit: 1
+          topic: "Impact of COVID-19 Vaccinations (Covishield) on the Indian Population: A Comparative Analysis of Diabetic and Non-Diabetic Patients (≥ 45 Y/O)"
 
       semester_5:
         - course_code: [ 1090014101, 1090014202 ]
@@ -454,10 +468,6 @@ education:
           faculty:
             - name: Prof. Argha Bhattacharya
             - name: Ms. Modhumita Das
-        - course_code: 5090014404
-          course_name: Mentored Seminar IV
-          type: SEC/PSE/CLE
-          credit: 1
         - course_code: 6090014101
           course_name: Foreign Language III - Spanish
           type: USC/MUS
@@ -466,6 +476,11 @@ education:
           course_name: Introduction to Public Finance
           type: GE/OE
           credit: 4
+        - course_code: 5090014404
+          course_name: Mentored Seminar IV
+          type: SEC/PSE/CLE
+          credit: 1
+          topic: "Anomaly Detection and Process Control in Watch Manufacturing: A Time Series and SQC-Based Study"
 
       semester_6:
         - course_code: [ 1090015101, 1090015202 ]
@@ -486,6 +501,8 @@ education:
           course_name: Project
           type: CC/PCC
           credit: 6
+          # The project's title exactly as in projects.yml; the card links to it there.
+          project: 'Predicting Wine Quality: A Comparison of Linear Regression Techniques on a Multicollinear and Outlier-Affected Dataset'
         - course_code: 6090015101
           course_name: Foreign Language IV - Spanish
           type: USC/MUS
