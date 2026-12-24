@@ -4,11 +4,20 @@
       <div class="container mx-auto">
         <div class="flex flex-col gap-6 px-0 sm:px-4 py-10 md:gap-8 lg:flex-row">
           <!-- Profile Image Section -->
+          <!-- The box holds its size from the start, so nothing moves when the
+               portrait arrives: it pulses while the image downloads, and the
+               portrait fades in over it once it has. -->
           <div
-            class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg md:h-auto md:min-w-[400px] lg:w-full flex items-center justify-center -mt-4"
-            :style="heroImageStyle"
+            class="relative w-full overflow-hidden aspect-video rounded-lg md:h-auto md:min-w-[400px] lg:w-full -mt-4"
+            :class="heroState === 'loading' ? 'bg-slate-200 animate-pulse' : ''"
             role="img"
-            :aria-label="heroImageAlt"></div>
+            :aria-label="heroImageAlt"
+            :aria-busy="heroState === 'loading' || undefined">
+            <div
+              class="absolute inset-0 bg-center bg-no-repeat bg-cover transition-opacity duration-500 ease-out motion-reduce:transition-none"
+              :class="heroState === 'loaded' ? 'opacity-100' : 'opacity-0'"
+              :style="heroImageStyle"></div>
+          </div>
 
           <!-- Content Section -->
           <div class="flex flex-col gap-6 md:min-w-[400px] md:gap-8 lg:justify-center">
@@ -75,15 +84,9 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { ref } from 'vue'
 import config from "@/content/profile_info"
 import SmartLink from "@/components/SmartLink.vue"
-
-// Home holds its skeleton until the hero portrait resolves. The portrait is a
-// CSS background rather than an <img>, so there is no load event to bind to --
-// preloading the same URL gives us one, and the browser serves the background
-// from cache rather than fetching twice.
-const emit = defineEmits(['hero-media-loaded'])
 
 const { profile, contacts, socials } = config
 
@@ -115,33 +118,23 @@ const openGmailDraft = () => {
   window.open(gmailUrl, '_blank')
 }
 
-// Fires once, on success or failure -- a hero that 404s must still release the
-// skeleton or the whole page would sit in its loading state forever. With no
-// portrait configured there is nothing to wait for.
-let hasEmittedHeroMediaLoaded = false
+// 'loading' | 'loaded' | 'failed'. The portrait is a CSS background rather
+// than an <img>, so it has no load event; loading the same URL through an
+// Image gives one, and the background is then served from the browser cache
+// (on Home it is already in flight from the <link rel="preload"> that
+// vite.config.ts stamps into the page head). A portrait that fails stops the
+// pulse and leaves the box empty rather than pulsing forever.
+// Started in setup rather than onMounted so a portrait already in the cache
+// (a repeat visit) is known before the first render, and shows with no fade.
+const heroState = ref(profile.heroImage ? 'loading' : 'failed')
 
-function notifyHeroMediaLoaded() {
-  if (hasEmittedHeroMediaLoaded) return
-
-  hasEmittedHeroMediaLoaded = true
-  emit('hero-media-loaded')
-}
-
-onMounted(() => {
-  if (!profile.heroImage) {
-    notifyHeroMediaLoaded()
-    return
-  }
-
+if (profile.heroImage) {
   const heroImage = new Image()
-  heroImage.onload = notifyHeroMediaLoaded
-  heroImage.onerror = notifyHeroMediaLoaded
+  heroImage.onload = () => { heroState.value = 'loaded' }
+  heroImage.onerror = () => { heroState.value = 'failed' }
   heroImage.src = profile.heroImage
-
-  if (heroImage.complete) {
-    notifyHeroMediaLoaded()
-  }
-})
+  if (heroImage.complete && heroImage.naturalWidth) heroState.value = 'loaded'
+}
 </script>
 
 <style scoped>

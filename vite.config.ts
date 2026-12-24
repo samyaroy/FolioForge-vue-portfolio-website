@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Plugin, type Rollup } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 import yaml from '@modyfi/vite-plugin-yaml'
@@ -21,6 +21,7 @@ import {
   buildSitemap,
   writeSeoOutput,
   type SeoPage,
+  type SeoPreload,
   type SeoPrerenderOptions,
 } from './scripts/seo-build'
 
@@ -42,7 +43,7 @@ const publicRoutes = routeMetadata.filter(
 )
 
 interface Profile {
-  profile?: { name?: string; about?: string; footer?: string; betaVersionUrl?: string }
+  profile?: { name?: string; about?: string; footer?: string; betaVersionUrl?: string; heroImage?: string }
   socials?: Record<string, string>
 }
 
@@ -127,7 +128,7 @@ function jsonLdFor(route: (typeof routeMetadata)[number]): unknown[] {
   ]
 }
 
-const pages: SeoPage[] = publicRoutes.map((route) => ({
+const pages: SeoPage[] = publicRoutes.map((route): SeoPage => ({
   path: route.path,
   title: pageTitle(route.title),
   socialTitle: route.title ?? SITE_NAME,
@@ -136,20 +137,75 @@ const pages: SeoPage[] = publicRoutes.map((route) => ({
   imageSize: { width: 1200, height: 630 },
   imageAlt: `${SITE_NAME} — portfolio`,
   jsonLd: jsonLdFor(route),
+  // The hero portrait is Home's largest element and HeroSection only asks for
+  // it once the app has booted. Preloading it from the page head starts the
+  // download alongside the entry script instead.
+  preloads:
+    route.path === '/' && profile.profile?.heroImage
+      ? [{ rel: 'preload', as: 'image', href: profile.profile.heroImage, fetchPriority: 'high' }]
+      : undefined,
 }))
+
+// Every view is a lazy chunk, so a first visit to a page used to fetch its
+// chunk only after the entry script had run and the router asked for it.
+// Naming each prerendered page's own chunk (plus the shared chunks and CSS it
+// pulls in) in that page's head fetches them in parallel with the entry. The
+// entry chunk itself is skipped: its <script> tag is already in the shell.
+const ROUTE_VIEW_MODULES: Record<string, string> = {
+  '/': '/src/views/Home/index.vue',
+}
+
+function routeChunkPreloads(bundle: Rollup.OutputBundle, moduleSuffix: string): SeoPreload[] {
+  const chunks = Object.values(bundle).filter(
+    (item): item is Rollup.OutputChunk => item.type === 'chunk',
+  )
+  const view = chunks.find((chunk) => chunk.facadeModuleId?.endsWith(moduleSuffix))
+  if (!view) return []
+
+  const byFile = new Map(chunks.map((chunk) => [chunk.fileName, chunk]))
+  const scripts = new Set<string>()
+  const styles = new Set<string>()
+  const visit = (chunk: Rollup.OutputChunk) => {
+    if (chunk.isEntry || scripts.has(chunk.fileName)) return
+    scripts.add(chunk.fileName)
+    chunk.viteMetadata?.importedCss.forEach((css) => styles.add(css))
+    chunk.imports.forEach((file) => {
+      const imported = byFile.get(file)
+      if (imported) visit(imported)
+    })
+  }
+  visit(view)
+
+  return [
+    ...[...styles].map((file): SeoPreload => ({ rel: 'preload', as: 'style', href: `/${file}` })),
+    ...[...scripts].map((file): SeoPreload => ({ rel: 'modulepreload', href: `/${file}` })),
+  ]
+}
 
 // Thin wrapper so the shared implementation never has to import Vite's types;
 // see scripts/seo-build.ts.
 function seoPrerender(options: SeoPrerenderOptions): Plugin {
   let outDir = 'dist'
+  const chunkPreloads = new Map<string, SeoPreload[]>()
   return {
     name: 'seo-prerender',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
     },
+    generateBundle(_output, bundle) {
+      for (const [routePath, moduleSuffix] of Object.entries(ROUTE_VIEW_MODULES)) {
+        chunkPreloads.set(routePath, routeChunkPreloads(bundle, moduleSuffix))
+      }
+    },
     closeBundle() {
-      writeSeoOutput(outDir, options)
+      writeSeoOutput(outDir, {
+        ...options,
+        pages: options.pages.map((page) => {
+          const extra = chunkPreloads.get(page.path)
+          return extra?.length ? { ...page, preloads: [...(page.preloads ?? []), ...extra] } : page
+        }),
+      })
     },
   }
 }

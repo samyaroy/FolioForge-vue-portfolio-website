@@ -2,10 +2,6 @@
 import { registerBones } from 'boneyard-js/vue'
 import { configureBoneyard } from 'boneyard-js/vue'
 
-import _home_hero from './home-hero.bones.json'
-import _home_research_interests from './home-research-interests.bones.json'
-import _home_experience from './home-experience.bones.json'
-import _home_education from './home-education.bones.json'
 import _page_shell from './page-shell.bones.json'
 import _gallery_card_new_role_101 from './gallery-card-new_role-101.bones.json'
 import _gallery_card_intern_project_02 from './gallery-card-intern-project-02.bones.json'
@@ -39,10 +35,6 @@ import _gallery_card_guest_event_01 from './gallery-card-guest_event-01.bones.js
 configureBoneyard({"color":"#e2e8f0","darkColor":"#1e293b","animate":"shimmer","transition":300})
 
 registerBones({
-  "home-hero": _home_hero,
-  "home-research-interests": _home_research_interests,
-  "home-experience": _home_experience,
-  "home-education": _home_education,
   "page-shell": _page_shell,
   "gallery-card-new_role-101": _gallery_card_new_role_101,
   "gallery-card-intern-project-02": _gallery_card_intern_project_02,

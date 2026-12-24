@@ -46,12 +46,23 @@ export interface SeoPage {
   /** Keeps the page out of search results; used for the 404 shell. */
   noindex?: boolean
   /**
+   * Files this page will need, fetched while the entry script still loads
+   * instead of after it runs: its own lazy route chunk, say, or the image at
+   * the top of the page. Only the page that needs them carries them, so no
+   * other route pays for the download.
+   */
+  preloads?: SeoPreload[]
+  /**
    * ISO date this page's content last changed. Omitted unless the date is
    * real: Google discards a sitemap's lastmod wholesale once it catches the
    * field tracking deploys rather than edits.
    */
   lastmod?: string
 }
+
+export type SeoPreload =
+  | { rel: 'modulepreload'; href: string }
+  | { rel: 'preload'; as: 'image' | 'style'; href: string; fetchPriority?: 'high' }
 
 export interface SeoPrerenderOptions {
   siteName: string
@@ -169,6 +180,19 @@ function headFor(page: SeoPage, options: SeoPrerenderOptions): string {
     )
   }
 
+  for (const preload of page.preloads ?? []) {
+    const href = escapeAttribute(preload.href)
+    if (preload.rel === 'modulepreload') {
+      tags.push(`<link rel="modulepreload" crossorigin href="${href}" data-seo-preload />`)
+    } else {
+      const priority = preload.fetchPriority ? ` fetchpriority="${preload.fetchPriority}"` : ''
+      // Same-origin styles go through the stylesheet loader, which Vite
+      // inserts with `crossorigin`; the preload must match it to be reused.
+      const cors = preload.as === 'style' ? ' crossorigin' : ''
+      tags.push(`<link rel="preload" as="${preload.as}"${cors}${priority} href="${href}" data-seo-preload />`)
+    }
+  }
+
   for (const data of page.jsonLd ?? []) {
     tags.push(
       `<script type="application/ld+json">${serializeJsonLd(data)}</script>`,
@@ -187,6 +211,9 @@ function stripManagedTags(html: string): string {
     .replace(/[ \t]*<title>[\s\S]*?<\/title>\s*\n?/gi, '')
     .replace(/[ \t]*<meta\s+name="description"[^>]*>\s*\n?/gi, '')
     .replace(/[ \t]*<link\s+rel="canonical"[^>]*>\s*\n?/gi, '')
+    // Only this plugin's own preloads: Vite writes modulepreload links of its
+    // own into the shell, and those must survive.
+    .replace(/[ \t]*<link\s[^>]*data-seo-preload[^>]*>\s*\n?/gi, '')
     .replace(
       /[ \t]*<link\s+rel="alternate"\s+type="application\/rss\+xml"[^>]*>\s*\n?/gi,
       '',
