@@ -299,6 +299,31 @@ const ICONS = {
         },
     },
 
+    // Lucide's cooking-pot, for an empty page ("nothing cooking"): on hover the
+    // lid lifts off its right edge for a peek inside, and settles back after.
+    'cooking-pot': {
+        svgStyle: { overflow: 'visible' },
+        nodes: [
+            { tag: 'path', attrs: { d: 'M2 12h20' } },
+            { tag: 'path', attrs: { d: 'M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8' } },
+            {
+                tag: 'g',
+                class: 'pot-lid',
+                children: [
+                    { d: 'm4 8 16-4' },
+                    { d: 'm8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8' },
+                ],
+            },
+        ],
+        start(animate) {
+            // Pivot near the lid's right tip, (20,4), as a share of its box.
+            animate('.pot-lid', { rotate: -18, y: -2.5, originX: 1, originY: 0.3 }, { duration: 0.3, ease: 'easeOut' })
+        },
+        stop(animate) {
+            animate('.pot-lid', { rotate: 0, y: 0, originX: 1, originY: 0.3 }, { duration: 0.25, ease: 'easeIn' })
+        },
+    },
+
     // Lucide draws the top disc as <ellipse>; written as the equivalent path so
     // it goes through the same `motion.path` the rest of the registry uses.
     'database-zap': {
