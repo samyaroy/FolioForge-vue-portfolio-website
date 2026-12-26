@@ -32,6 +32,7 @@
 #                     lat/lng centre of the map
 #                     radius  km from the centre to the sides (default 7, up
 #                             to 20); smaller zooms in
+#                     labels  spots to name on it: [{ name, lat, lng }]
 #                   Pushing to V1 draws it on GitHub (.github/workflows/
 #                   city-maps.yml); until it is ready the route is shown
 #   gallery       — photo URLs for the details page gallery grid
@@ -282,7 +283,16 @@ trips:
       - { name: Chandigarh, mode: flight, via: Delhi }
       - { name: Ropar, mode: car, note: IIT Ropar campus }
     mapView: city
-    cityMap: { place: Rupnagar, region: Punjab, lat: 30.9688, lng: 76.5261, radius: 5 }
+    # Centred between the town and the main campus, 5 km to its west, so a
+    # phone shows both.
+    cityMap:
+      place: Rupnagar
+      region: Punjab
+      lat: 30.9688
+      lng: 76.503
+      radius: 6
+      labels:
+        - { name: IIT Ropar, lat: 30.9656, lng: 76.4706 }
     summary: QAZ
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr.webp
     tags: [Bootcamp]
@@ -351,6 +361,17 @@ trips:
     places:
       - Kolkata
       - { name: New Delhi, mode: train, train: 12301 }
+    mapView: city
+    # Tall enough to hold both IIT Delhi and Old Delhi, 12 km apart.
+    cityMap:
+      place: Delhi
+      region: India
+      lat: 28.5913
+      lng: 77.213
+      radius: 14.5
+      labels:
+        - { name: Old Delhi, lat: 28.6562, lng: 77.23 }
+        - { name: IIT Delhi, lat: 28.545, lng: 77.1926 }
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi.webp
     tags: [Dummy, Test]
     narrative:

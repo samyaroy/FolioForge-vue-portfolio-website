@@ -8,6 +8,7 @@ import {
 } from '../../../../content/travel/trips'
 import { CARD_ART_BACKDROP_CLASS } from '../../../../lib/ui'
 import { TripRoute } from '../../components/TripRoute'
+import { CityMapFigure } from './CityMapFigure'
 
 const TripRouteMap = lazy(() =>
   import('../../components/TripRouteMap').then((module) => ({
@@ -67,11 +68,11 @@ export function TripMapPane({ trip, onLoadingChange }: TripMapPaneProps) {
         {cityMap || showRoute ? (
           <div ref={mapRef} className="relative">
             {cityMap ? (
-              <img
+              <CityMapFigure
                 src={cityMap}
                 alt={`City map for ${trip.title}`}
+                map={trip.cityMap}
                 onError={() => setFailedMap(cityMap)}
-                className="h-105 w-full rounded-lg bg-surface-soft object-cover"
               />
             ) : (
               <Suspense

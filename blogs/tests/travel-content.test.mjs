@@ -73,3 +73,18 @@ test('a city map gets a new file name only when its settings change', async () =
   assert.notEqual(cityMapKey('a', map), cityMapKey('a', { ...map, radius: 9 }))
   assert.notEqual(cityMapKey('a', map), cityMapKey('b', map))
 })
+
+test('city map labels land on their spot and never redraw the map', async () => {
+  const { cityMapKey, cityMapLabels } = await import('../src/lib/cityMaps.ts')
+  const map = { place: 'Rupnagar', lat: 31, lng: 76.5, radius: 6 }
+  const labels = [
+    { name: 'Centre', lat: 31, lng: 76.5 },
+    { name: 'North-west', lat: 31.02, lng: 76.47 },
+    { name: 'Outside', lat: 31, lng: 77 },
+  ]
+  const [centre, northWest, ...rest] = cityMapLabels({ ...map, labels })
+  assert.deepEqual(centre, { name: 'Centre', x: 0.5, y: 0.5 })
+  assert.ok(northWest.x < 0.5 && northWest.y < 0.5)
+  assert.equal(rest.length, 0)
+  assert.equal(cityMapKey('a', map), cityMapKey('a', { ...map, labels }))
+})
