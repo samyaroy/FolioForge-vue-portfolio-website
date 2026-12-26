@@ -10,7 +10,8 @@ admin's CV builder. See `admin/docs/cv_architecture.md` §8.
 
 - Copyright (c) SwiftLab, 2018-2022
 - Licence: GNU Affero General Public License v3, in `LICENSE.txt` beside this file
-- Source: https://github.com/SwiftLaTeX/SwiftLaTeX/tree/v20022022
+- Source: https://github.com/SwiftLaTeX/SwiftLaTeX/tree/v20022022, with an
+  unchanged copy at https://github.com/samyaroy/SwiftLaTeX/tree/v20022022
 - Release: `20-02-2022.zip`, sha256
   `cf5535ffe9cdf42f7c4522e96bba4d33db10c418a7ceb24e5d80504be7de7150`
 
@@ -19,10 +20,26 @@ Do not edit the engine: the AGPL asks more of whoever serves a modified copy.
 
 ## The TeX files
 
-`tex/` holds files from TeX Live 2024, each under its own licence, which its
-header or its package on https://ctan.org gives: the LaTeX Project Public
-License for most packages, the SIL Open Font License for the AMS Computer
-Modern fonts, and the GPL with a font exception for cm-super (`sf*.pfb`).
+`tex/` holds files from TeX Live 2024, each under its own licence. The full
+texts are in `licenses/`, and each package's source is at
+`https://ctan.org/pkg/<package>`.
+
+| Licence | Packages | Text |
+| --- | --- | --- |
+| LaTeX Project Public License | latex, latex-fonts (`lasy*`), tools, graphics, graphics-def, l3backend, babel, babel-english, hyperref, url, etoolbox, fancyhdr, setspace, preprint (`fullpage.sty`), iftex, atbegshi, atveryend, auxhook, bigintcalc, bitset, gettitlestring, hycolor, infwarerr, intcalc, kvdefinekeys, kvoptions, kvsetkeys, ltxcmds, pdfescape, pdftexcmds, refcount, rerunfilecheck, uniquecounter | `LPPL-1.3c.txt` |
+| SIL Open Font License 1.1 | amsfonts (`cm*.pfb`) | `OFL-amsfonts.txt` |
+| SIL Open Font License 1.1 | marvosym (`marvosym.sty`) | `OFL-marvosym.txt` |
+| GNU GPL, version 2 or later, with a font exception | cm-super (`sf*.pfb`, `cm-super-ts1.enc`) | `GPL-2.0.txt`; the exception is in `cm-super-README.txt` |
+| GNU GPL | pdftex (`glyphtounicode`), ConTeXt (`supp-pdf.mkii`) | `GPL-2.0.txt` |
+| MIT | enumitem, titlesec | at the end of each file |
+| ec fonts notice | ec (`tc*`) | `ec-copyrite.txt` |
+| Knuth's terms: copy freely, rename if changed | cm (`cm*` metrics) | https://ctan.org/license/knuth |
+| Public domain (CC0) | graphics-cfg (`color.cfg`) | at the top of the file |
+
+The ec notice asks that its files be passed on together. Only the font metrics
+TeX Live generates from them are here; the complete set is at
+https://ctan.org/pkg/ec.
+
 Copies are unmodified except for two generated files:
 
 - `tex/pdftex/10/swiftlatexpdftex.fmt.gz`: the LaTeX format, built by this

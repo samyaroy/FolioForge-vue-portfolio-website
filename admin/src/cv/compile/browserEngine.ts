@@ -103,7 +103,7 @@ async function compile(tex: string, signal: AbortSignal) {
 
 export const browserEngine: CvCompiler = {
   label: 'SwiftLaTeX pdfTeX in this browser',
-  source: { license: 'AGPL-3.0', licenseUrl: `${ENGINE_BASE}LICENSE.txt`, url: 'https://github.com/SwiftLaTeX/SwiftLaTeX/tree/v20022022' },
+  source: { license: 'AGPL-3.0', licenseUrl: `${ENGINE_BASE}LICENSE.txt`, url: 'https://github.com/samyaroy/SwiftLaTeX/tree/v20022022' },
   slowStart: 'The first compile downloads the TeX engine, about 8 MB, so it takes longer than the ones after it.',
   compile(tex, signal) {
     const next = queue.then(() => compile(tex, signal))

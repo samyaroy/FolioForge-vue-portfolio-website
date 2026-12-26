@@ -9,6 +9,14 @@ Copyright (c) 2025 Samyabrata Roy
 You are free to use this codebase as a template for your own portfolio website.
 You may use, copy, modify, merge, publish, and distribute the code.
 
+## Third-Party Software
+
+The folder `admin/public/cv-engine/` is not covered by the MIT License above.
+It holds third-party software under its own licenses: the SwiftLaTeX pdfTeX
+engine, Copyright (c) SwiftLab, 2018-2022, under the GNU Affero General Public
+License v3, and TeX packages and fonts under the licenses listed in the
+README.md beside them. The full license texts are in the same folder.
+
 ## Content License (All Rights Reserved)
 
 All personal content and assets are Copyright © 2025 Samyabrata Roy. All Rights Reserved.

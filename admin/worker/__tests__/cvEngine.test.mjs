@@ -87,5 +87,7 @@ test('every vendored file matches the manifest, and nothing else is there', asyn
     assert.doesNotMatch(name, /\.html?$/i)
     assert.ok((await stat(path.join(FOLDER, name))).size < 25 * 1024 * 1024, `${name} is over Cloudflare's asset limit`)
   }
-  assert.ok(manifest.has('LICENSE.txt'))
+  for (const licence of ['LICENSE.txt', 'licenses/GPL-2.0.txt', 'licenses/LPPL-1.3c.txt', 'licenses/OFL-amsfonts.txt', 'licenses/OFL-marvosym.txt', 'licenses/ec-copyrite.txt', 'licenses/cm-super-README.txt']) {
+    assert.ok(manifest.has(licence), licence)
+  }
 })
