@@ -103,7 +103,7 @@ export const entryFields = {
   cvSkills: ['id', 'label', 'text'],
   cvInterests: ['id', 'text'],
   galleryItems: ['id', 'title', 'type', 'event', 'location', 'date', 'caption', 'tags', 'featured', { key: 'images', images: 'gallery' }, 'manifestDescription', 'externalUrl'],
-  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'instructor', 'distributor', 'logo', 'link', 'paid'] }],
+  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'level', 'instructor', 'distributor', 'logo', 'link', 'paid'] }],
   worthExploring: ['group', 'links'],
   worthSubscribing: ['group', 'id', 'icon', { key: 'links', list: ['label', 'url', 'cadence', 'speciality', 'incharge'] }],
 

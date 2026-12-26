@@ -49,6 +49,11 @@
 # Paid material: add `paid: true` to a material that is not available for free
 # (a book to buy, a paid course). Its card shows a rupee badge in place of
 # "Visit"; a `link`, if it has one, still opens (say, to where to buy it).
+#
+# Level: add `level: beginner` or `level: advanced` to a material, in any
+# subject, to list it under a "Beginner Friendly" or "Advanced" heading.
+# Materials without a level come first, under no heading; a subject where none
+# has a level shows one plain list.
 
 subjects:
   - title: "Linear Algebra"
@@ -75,21 +80,32 @@ subjects:
     materials:
       - title: "Fundamentals of statistics Vol.1"
         meta: "Book"
+        level: beginner
         instructor: "A. M. Goon, M. K. Gupta and B. Dasgupta"
         link: http://ia601509.us.archive.org/2/items/in.ernet.dli.2015.463316/2015.463316.Fundamental-Of.pdf
 
       - title: "A First Course in Probability"
         meta: "Book"
+        level: beginner
         instructor: "Sheldon M. Ross"
         distributor: "Pearson"
         paid: true
 
       - title: Probability and Statistics
         meta: "Course"
+        level: beginner
         instructor: "Prof. Somesh Kumar"
         distributor: "IIT Kharagpur, NPTEL"
         logo: NPTEL
         link: https://nptel.ac.in/courses/111105090
+
+      - title: "A Probability Path"
+        meta: "Book"
+        level: advanced
+        instructor: "Sidney I. Resnick"
+        distributor: "Birkhäuser"
+        paid: true
+        link: https://doi.org/10.1007/978-0-8176-8409-9
 
   - title: "Stochastic Processes"
     materials:
@@ -131,8 +147,8 @@ subjects:
     materials:
       - title: "Statistical Inference"
         meta: "Book"
-        instructor: "Geoge Casella and Roger L. Berger"
-        distributor: "CENEGAGE Learning"
+        instructor: "George Casella and Roger L. Berger"
+        distributor: "Cengage Learning"
         paid: true
 
       - title: "An Introduction to Probability and Statistics"
@@ -162,13 +178,12 @@ subjects:
 
   - title: "Multivariate Analysis"
     materials:
-      - title: "Multivariate Analysis: Interactive Learning"
-        description: "Interactive examples of multivariate analysis in real life"
-        meta: "Tutorial"
-        instructor: "Prof. (Dr.) T. M. Jacob"
-        distributor: "Professor, Department of Statistics, Rajagiri College of Social Sciences (Autonomous), Kalamassery, Cochin, Kerala, India"
-        logo: mdi-lightbulb-on-outline
-        link: https://tmjacob.github.io/multivariate-analysis-in-real-life/
+      - title: "An Introduction to Multivariate Statistical Analysis"
+        meta: "Book"
+        level: advanced
+        instructor: "T. W. Anderson"
+        distributor: "Wiley"
+        paid: true
 
   - title: "Machine Learning"
     materials:
@@ -271,6 +286,11 @@ explore:
         speciality: "Data Visualisation"
         incharge: "Romain François"
 
+      - label: "Multivariate Analysis: Interactive Learning"
+        url: https://tmjacob.github.io/multivariate-analysis-in-real-life/
+        description: "Interactive examples of multivariate analysis in real life, from the Department of Statistics, Rajagiri College of Social Sciences (Autonomous), Kalamassery, Cochin, Kerala, India."
+        incharge: "Prof. (Dr.) T. M. Jacob"
+
   - group: "Random Rabbit Holes"
     links:
       - label: "Distill"
@@ -279,7 +299,7 @@ explore:
 
   - group: "Exercises to Build Intuition"
     links:
-      - label: "OceanVesre"
+      - label: "OceanVerse"
         url: https://sudarshansudarshan.github.io/aicamp/oceanverse/
         description: "A series of challenging mathematical/computer programming problems to build intuition in linear algebra, probability, statistics, and machine learning by `Prof. Sudarshan Iyengar` and his team."
         speciality: "Foundation of ML"

@@ -1,8 +1,10 @@
 <template>
-  <!-- The title's link is stretched over the whole card, rather than the card
-       being the link, so the instructor's name can carry a link of its own. -->
-  <div
-    class="group relative flex flex-wrap items-stretch gap-x-4 gap-y-2 border-b border-slate-200 pb-4 no-underline last:border-b-0"
+  <component
+    :is="material.url ? 'a' : 'div'"
+    :href="material.url || undefined"
+    :target="material.url ? '_blank' : undefined"
+    :rel="material.url ? 'noopener noreferrer' : undefined"
+    class="group flex flex-wrap items-stretch gap-x-4 gap-y-2 border-b border-slate-200 pb-4 no-underline last:border-b-0"
   >
     <div class="flex w-12 shrink-0 justify-center pt-1">
       <div class="flex size-10 items-center justify-center overflow-hidden rounded-full bg-[#1980e6]/10 text-[#1980e6]">
@@ -25,14 +27,7 @@
           class="font-semibold text-[#0e141b]"
           :class="material.url ? 'group-hover:text-[#1980e6]' : ''"
         >
-          <a
-            v-if="material.url"
-            :href="material.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-inherit no-underline hover:text-[#1980e6] after:absolute after:inset-0 after:content-['']"
-          >{{ material.title }}</a>
-          <template v-else>{{ material.title }}</template>
+          {{ material.title }}
         </h3>
       </div>
       <p v-if="material.description" class="content-justify mt-2 text-sm leading-6 text-gray-600">
@@ -42,9 +37,7 @@
         v-if="material.instructor || material.distributor"
         class="mt-2 text-xs leading-5 text-gray-500"
       >
-        <span v-if="material.instructor" class="[&_a]:relative [&_a]:z-10">
-          <SmartLink :text="material.instructor" type="Person" />
-        </span>
+        <span v-if="material.instructor">{{ material.instructor }}</span>
         <span v-if="material.instructor && material.distributor"> · </span>
         <span v-if="material.distributor">{{ material.distributor }}</span>
       </p>
@@ -70,13 +63,12 @@
         </v-icon>
       </span>
     </div>
-  </div>
+  </component>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
 import LogoImage from '@/components/ui/LogoImage.vue'
-import SmartLink from '@/components/SmartLink.vue'
 import { logoName, logoUrl } from '@/config/mediaAssets'
 
 const props = defineProps({
