@@ -5,6 +5,9 @@
 // written back to trips.yml.
 import { MEDIA_BASE } from './tripCovers.ts'
 
+/** A spot named on the map, e.g. a campus. */
+export type CityMapLabel = { name: string; lat: number; lng: number }
+
 export type CityMap = {
   /** City name, printed large. */
   place: string
@@ -15,6 +18,9 @@ export type CityMap = {
   lng: number
   /** Kilometres from the centre to the left and right edges. */
   radius?: number
+  /** Spots to name. Written over the image by the page, so changing them
+      does not redraw the map. */
+  labels?: CityMapLabel[]
 }
 
 /**
@@ -36,7 +42,9 @@ export const CITY_MAP_STYLE = {
 const FOLDER = 'mapposters/'
 
 /** The settings with their defaults, or undefined when they cannot be drawn. */
-export function normalizeCityMap(map: CityMap | undefined): Required<CityMap> | undefined {
+export function normalizeCityMap(
+  map: CityMap | undefined,
+): Required<Omit<CityMap, 'labels'>> | undefined {
   if (!map || typeof map.place !== 'string' || !map.place.trim()) return undefined
   const { lat, lng, radius = CITY_MAP_STYLE.defaultRadius } = map
   if (![lat, lng, radius].every((value) => typeof value === 'number' && Number.isFinite(value))) return undefined
@@ -70,4 +78,25 @@ export function cityMapKey(tripId: string, map: CityMap | undefined): string | u
 export function cityMapUrl(tripId: string, map: CityMap | undefined): string | undefined {
   const key = cityMapKey(tripId, map)
   return key && `${MEDIA_BASE}/${key}`
+}
+
+const KM_PER_DEGREE = 111.32
+
+/**
+ * Where each label falls on the image, as fractions of its width and height
+ * from the top left. Labels outside the map are left out.
+ */
+export function cityMapLabels(map: CityMap | undefined): { name: string; x: number; y: number }[] {
+  const settings = normalizeCityMap(map)
+  if (!settings || !Array.isArray(map?.labels)) return []
+  const halfHeight = settings.radius * (CITY_MAP_STYLE.heightInches / CITY_MAP_STYLE.widthInches)
+  const kmPerLng = KM_PER_DEGREE * Math.cos((settings.lat * Math.PI) / 180)
+  return map.labels
+    .filter((label) => label?.name && Number.isFinite(label.lat) && Number.isFinite(label.lng))
+    .map(({ name, lat, lng }) => ({
+      name,
+      x: 0.5 + ((lng - settings.lng) * kmPerLng) / (2 * settings.radius),
+      y: 0.5 - ((lat - settings.lat) * KM_PER_DEGREE) / (2 * halfHeight),
+    }))
+    .filter(({ x, y }) => x >= 0 && x <= 1 && y >= 0 && y <= 1)
 }
