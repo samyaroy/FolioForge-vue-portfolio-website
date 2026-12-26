@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { isFeatureEnabled } from '../../config/featureFlags'
 import {
   FACTS_NAV_LABEL,
@@ -46,15 +46,19 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 flex items-center justify-between border-b border-header-border bg-surface px-10 py-4 whitespace-nowrap">
-        <div
-          className="inline-flex items-center gap-4 text-lg leading-tight font-bold tracking-[-0.015em] whitespace-nowrap text-ink"
-          aria-label={SITE_PROFILE.name}
+        {/* Hover (or a tap, on a phone) turns the name blue and grows the icon
+            inside a ring; pressing shrinks both a little. */}
+        <Link
+          to="/"
+          className="group inline-flex origin-left items-center gap-4 rounded-sm text-lg leading-tight font-bold tracking-[-0.015em] whitespace-nowrap text-ink transition duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-95 active:text-primary motion-reduce:transform-none"
+          aria-label={`${SITE_PROFILE.name}, home`}
+          onClick={() => setDrawerOpen(false)}
         >
-          <span className="inline-flex size-4 flex-none overflow-hidden rounded-full bg-surface-soft">
+          <span className="inline-flex size-4 flex-none overflow-hidden rounded-full bg-surface-soft ring-primary/40 transition duration-200 group-hover:scale-150 group-hover:ring-2 group-active:scale-150 group-active:ring-2 motion-reduce:transform-none">
             <img className="size-full object-cover" src={SITE_PROFILE.profileIconPath} alt="" />
           </span>
           <span>{SITE_PROFILE.name}</span>
-        </div>
+        </Link>
 
         <div className="flex flex-1 items-center justify-end gap-8">
           <nav
