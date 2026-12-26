@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, CircleUserRound, GitBranch, Menu, Rocket, Search, X } from 'lucide-react'
+import { ArrowRight, CircleUserRound, GitBranch, Menu, PanelLeftClose, PanelLeftOpen, Rocket, Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { Button, IconButton, TextField } from '@/components/form'
 import { searchableNavigationItems } from '@/config/navigation'
@@ -10,9 +10,11 @@ import { cn } from '@/lib/utils'
 
 type TopbarProps = {
   onOpenNavigation: () => void
+  isSidebarCollapsed: boolean
+  onToggleSidebar: () => void
 }
 
-export function Topbar({ onOpenNavigation }: TopbarProps) {
+export function Topbar({ onOpenNavigation, isSidebarCollapsed, onToggleSidebar }: TopbarProps) {
   const navigate = useNavigate()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -44,6 +46,17 @@ export function Topbar({ onOpenNavigation }: TopbarProps) {
       <div className="topbar-leading">
         <IconButton variant="bare" size="none" className="icon-button menu-button" label="Open navigation" onClick={onOpenNavigation}>
           <Menu aria-hidden="true" />
+        </IconButton>
+        <IconButton
+          variant="bare"
+          size="none"
+          className="icon-button sidebar-toggle"
+          label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!isSidebarCollapsed}
+          aria-controls="admin-sidebar"
+          onClick={onToggleSidebar}
+        >
+          {isSidebarCollapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
         </IconButton>
         <Button variant="bare" size="none" className="search-trigger" onClick={() => setIsSearchOpen(true)}>
           <Search aria-hidden="true" />
