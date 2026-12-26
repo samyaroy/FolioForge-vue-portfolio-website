@@ -261,6 +261,11 @@ explore:
         speciality: "Data Visualisation"
         incharge: "Romain François"
 
+      - label: "Multivariate Analysis: Interactive Learning"
+        url: https://tmjacob.github.io/multivariate-analysis-in-real-life/
+        description: "Interactive examples of multivariate analysis in real life"
+        incharge: "Prof. (Dr.) T. M. Jacob"
+
   - group: "Random Rabbit Holes"
     links:
       - label: "Distill"
