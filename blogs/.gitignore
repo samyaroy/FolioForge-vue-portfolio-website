@@ -15,3 +15,6 @@ dist-ssr
 
 # WebP trip covers made by scripts/fit-trip-covers.mjs, kept for review
 .trip-covers/
+
+# City maps drawn by scripts/sync-city-maps.mjs, kept for review
+.city-maps/

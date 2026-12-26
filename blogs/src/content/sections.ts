@@ -72,6 +72,10 @@ interface SectionsContent {
     backToTravel: string
     routeMapTitle: string
     routeMapAttribution: string
+    cityMapTitle: string
+    cityMapAttribution: string
+    cityMapTool: string
+    cityMapToolUrl: string
     placeFactsTitle: string
   }
   post: {

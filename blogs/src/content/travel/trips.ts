@@ -1,6 +1,7 @@
 import { withoutDisabledEntries } from '../../../../src/config/entryStatus'
 // Typed accessors for individual trips on the travel page. The trip data
 // itself lives in trips.yml; edit that file to add or update trips.
+import { cityMapUrl, type CityMap } from '../../lib/cityMaps.ts'
 import raw from './trips.yml'
 
 export type TripStat = {
@@ -63,6 +64,11 @@ export type Trip = {
   placeFacts?: string[]
   /** Image for the details page "Route map" card; falls back to coverImage. */
   routeMapImage?: string
+  /** What the details page map card shows: the animated travel route (the
+      default) or the map of the city in cityMap. */
+  mapView?: 'route' | 'city'
+  /** The city drawn for mapView: city; without one, the route is shown. */
+  cityMap?: CityMap
   /** Photo URLs for the details page gallery grid. */
   gallery?: string[]
   /** People who took the gallery photos. */
@@ -90,4 +96,14 @@ export function tripStops(trip: Trip): TripStop[] {
   return (trip.places ?? []).map((place) =>
     typeof place === 'string' ? { name: place } : place,
   )
+}
+
+/** Address of the city map a trip shows in place of its travel route, if it chose one. */
+export function tripCityMap(trip: Trip): string | undefined {
+  return trip.mapView === 'city' ? cityMapUrl(trip.id, trip.cityMap) : undefined
+}
+
+/** Whether the details page draws the animated travel route. */
+export function showsTravelRoute(trip: Trip): boolean {
+  return !tripCityMap(trip) && tripStops(trip).length >= 2
 }

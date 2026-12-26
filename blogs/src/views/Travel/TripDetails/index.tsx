@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { TRAVEL_SECTION } from '../../../content/sections'
-import { getTrip, tripStops } from '../../../content/travel/trips'
+import { getTrip, showsTravelRoute } from '../../../content/travel/trips'
 import { usePageTitle } from '../../../lib/usePageTitle'
 import { NotFoundPage } from '../../NotFound'
 import { TripDetailsPane } from './components/TripDetailsPane'
@@ -13,7 +13,7 @@ export function TripDetailsPage() {
   const { tripId } = useParams<{ tripId: string }>()
   const trip = tripId ? getTrip(tripId) : undefined
   const [routeLoading, setRouteLoading] = useState(
-    trip ? tripStops(trip).length >= 2 : false,
+    trip ? showsTravelRoute(trip) : false,
   )
 
   usePageTitle(trip?.title)

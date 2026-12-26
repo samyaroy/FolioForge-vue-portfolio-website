@@ -25,6 +25,12 @@ import {
 import { INTRO_TITLE_CLASS, POST_LIST_CLASS } from '../../lib/ui'
 import { geocodeCities, type GeoCity } from './components/geocode'
 import { INDIA_MAP_NAME, loadIndiaMap } from './components/indiaMap'
+import {
+  graticuleSeries,
+  neighbourSeries,
+  placeNameSeries,
+  WATER_COLOR,
+} from './components/neighbours'
 
 const LEGEND_ROW_CLASS = 'inline-flex items-center gap-[0.35rem] whitespace-nowrap'
 const LEGEND_HATCH_CLASS =
@@ -167,12 +173,16 @@ function tooltipFormatter(params: unknown): string {
 // the pane's aspect ratio matches India's so the map fills the width.
 const MAP_LAYOUT = { left: 8, right: 8, top: 8, bottom: 8 }
 
+// Everything that never changes -- sea, neighbours, India's outline -- sits on
+// its own canvas under the states, so hovering one does not redraw it.
+const BACKDROP_ZLEVEL = -1
+
 function buildOption(
   cities: GeoCity[],
   allStates: string[],
 ): echarts.EChartsCoreOption {
   return {
-    backgroundColor: '#ffffff',
+    backgroundColor: WATER_COLOR,
     tooltip: {
       trigger: 'item',
       confine: true,
@@ -223,18 +233,36 @@ function buildOption(
         // stroke, no fill. Only its outer edge shows past the choropleth above.
         map: INDIA_MAP_NAME,
         nameProperty: 'st_nm',
-        z: 1,
+        z: 2,
+        zlevel: BACKDROP_ZLEVEL,
         silent: true,
         ...MAP_LAYOUT,
         aspectScale: 0.9,
         itemStyle: {
           areaColor: 'transparent',
-          borderColor: '#0f172a',
-          borderWidth: 3,
+          borderColor: '#1a3a5c',
+          borderWidth: 2.6,
         },
       },
+      // Pale bands around the outline, like the shallows on an old chart.
+      ...[
+        { borderWidth: 9, borderColor: '#eaf2fa' },
+        { borderWidth: 18, borderColor: '#dde9f5' },
+      ].map((band, i) => ({
+        map: INDIA_MAP_NAME,
+        nameProperty: 'st_nm',
+        z: 1 - i,
+        zlevel: BACKDROP_ZLEVEL,
+        silent: true,
+        ...MAP_LAYOUT,
+        aspectScale: 0.9,
+        itemStyle: { areaColor: 'transparent', borderJoin: 'round', ...band },
+      })),
     ],
     series: [
+      graticuleSeries(BACKDROP_ZLEVEL),
+      neighbourSeries(BACKDROP_ZLEVEL, '#b4bdc9'),
+      placeNameSeries(BACKDROP_ZLEVEL),
       {
         // Purpose hatching lives on this map series (geo.regions can't render
         // decals). It spans every state so that, as the topmost interactive
@@ -596,8 +624,8 @@ export function TravelPage() {
 
           {/* India's own proportions at full width, so the map is never
               squeezed to fit the viewport. */}
-          <div className="relative aspect-[100/115] w-full overflow-hidden bg-white">
-            <div className="size-full bg-white" ref={containerRef} />
+          <div className="relative aspect-[100/115] w-full overflow-hidden rounded-lg bg-[#d0e0f0]">
+            <div className="size-full" ref={containerRef} />
 
             {/* Purpose hatching key, over the empty Arabian Sea corner. */}
             <div className="absolute bottom-3 left-3 z-2 flex flex-col gap-1 rounded-lg border border-border bg-[rgba(255,255,255,0.85)] px-2.5 py-2 text-[0.72rem] text-muted backdrop-blur-[2px]">
