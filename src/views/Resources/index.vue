@@ -250,6 +250,7 @@ function normalizeMaterial(material) {
     title: material.title || 'Untitled resource',
     description: material.description || '',
     meta: material.meta || '',
+    level: String(material.level || '').trim().toLowerCase(),
     instructor: material.instructor || '',
     distributor: material.distributor || '',
     logo: material.logo || '',

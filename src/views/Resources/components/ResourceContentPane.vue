@@ -11,11 +11,20 @@
           {{ subject.description }}
         </p>
 
-        <ul v-if="materials.length" class="flex flex-col gap-4">
-          <li v-for="(material, index) in materials" :key="`${material.title}-${index}`">
-            <ResourceMaterialCard :material="material" />
-          </li>
-        </ul>
+        <div v-if="materials.length" class="flex flex-col gap-8">
+          <section v-for="group in materialGroups" :key="group.id" :aria-label="group.title || undefined">
+            <!-- Same look as the year dividers on the conferences page. -->
+            <div v-if="group.title" class="mb-6 flex items-center gap-4">
+              <h2 class="text-lg font-semibold text-gray-400">{{ group.title }}</h2>
+              <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+            <ul class="flex flex-col gap-4">
+              <li v-for="(material, index) in group.materials" :key="`${material.title}-${index}`">
+                <ResourceMaterialCard :material="material" />
+              </li>
+            </ul>
+          </section>
+        </div>
 
         <div
           v-else
@@ -32,10 +41,11 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
 import ResourceMaterialCard from './ResourceMaterialCard.vue'
 
-defineProps({
+const props = defineProps({
   subject: {
     type: Object,
     default: null,
@@ -48,6 +58,26 @@ defineProps({
     type: Number,
     default: 0,
   },
+})
+
+// The headings a material's `level` in resources.yml can put it under.
+const LEVELS = [
+  { id: 'beginner', title: 'Beginner Friendly' },
+  { id: 'advanced', title: 'Advanced' },
+]
+
+// Materials with no level, or one not listed above, lead without a heading, so
+// a subject that uses no levels stays a single plain list.
+const materialGroups = computed(() => {
+  const isLevel = level => LEVELS.some(({ id }) => id === level)
+
+  return [
+    { id: 'none', title: '', materials: props.materials.filter(({ level }) => !isLevel(level)) },
+    ...LEVELS.map(level => ({
+      ...level,
+      materials: props.materials.filter(material => material.level === level.id),
+    })),
+  ].filter(group => group.materials.length)
 })
 </script>
 
