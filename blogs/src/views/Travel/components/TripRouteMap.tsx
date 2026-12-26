@@ -17,6 +17,7 @@ import {
   loadIndiaMap,
   loadIndiaStateBorders,
 } from './indiaMap'
+import neighbourLand from './neighbourLand.json'
 import { routeTitle, type RouteTitle } from './routeTitle'
 
 type LocatedStop = TripStop & { lat: number; lng: number }
@@ -29,6 +30,7 @@ const BORDER_COLOR = '#7aa0c8'
 const HAIRLINE_COLOR = '#a8c4e0'
 const WATER_COLOR = '#d0e0f0'
 const LAND_COLOR = '#f5f8fa'
+const FOREIGN_COLOR = '#dfe3e8'
 const ACCENT_COLOR = '#1980e6'
 const GLOW = { shadowBlur: 8, shadowColor: 'rgba(25,128,230,0.35)' }
 
@@ -71,6 +73,30 @@ const LEG_STYLES = {
     base: { color: ROAD_COLOR, width: 2, type: 'solid', opacity: 0.8 },
   },
 } satisfies Record<string, LegStyle>
+
+/**
+ * The countries around India as one plain grey shape, so that only the sea is
+ * blue. It lies under India's own map, which alone decides where the border
+ * runs, and shows no borders of its own. The rings are Natural Earth's 1:10m
+ * countries (public domain), simplified and run on under India so no gap shows.
+ */
+const NEIGHBOUR_SERIES = {
+  name: 'Neighbouring land',
+  type: 'custom',
+  coordinateSystem: 'geo',
+  silent: true,
+  z: 0,
+  zlevel: 0,
+  data: [0],
+  renderItem: (_: unknown, api: { coord: (point: number[]) => number[] }) => ({
+    type: 'group',
+    children: neighbourLand.map((ring) => ({
+      type: 'polygon',
+      shape: { points: ring.map((point) => api.coord(point)) },
+      style: { fill: FOREIGN_COLOR },
+    })),
+  }),
+}
 
 type LegStyleKey = keyof typeof LEG_STYLES
 
@@ -253,6 +279,7 @@ function buildSeries(
   })
 
   return [
+    NEIGHBOUR_SERIES,
     {
       // Solid inter-state boundaries, computed from the district geometry,
       // drawn over the district hairlines but under the route.

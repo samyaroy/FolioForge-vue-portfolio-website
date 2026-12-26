@@ -313,6 +313,9 @@ trips:
     places:
       - Kolkata
       - { name: Darjeeling, mode: bus}
+    mapView: city
+    # Nepal begins about 13 km west; a radius much over 10 would run into it.
+    cityMap: { place: Darjeeling, region: West Bengal, lat: 27.041, lng: 88.2663, radius: 6 }
     summary: UVW
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024.webp
     tags: [Mountains]
