@@ -13,9 +13,11 @@
 
         <div v-if="materials.length" class="flex flex-col gap-8">
           <section v-for="group in materialGroups" :key="group.id" :aria-label="group.title || undefined">
-            <h2 v-if="group.title" class="mb-4 text-lg font-bold text-[#0e141b]">
-              {{ group.title }}
-            </h2>
+            <!-- Same look as the year dividers on the conferences page. -->
+            <div v-if="group.title" class="mb-6 flex items-center gap-4">
+              <h2 class="text-lg font-semibold text-gray-400">{{ group.title }}</h2>
+              <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
             <ul class="flex flex-col gap-4">
               <li v-for="(material, index) in group.materials" :key="`${material.title}-${index}`">
                 <ResourceMaterialCard :material="material" />

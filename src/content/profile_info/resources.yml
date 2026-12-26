@@ -178,6 +178,13 @@ subjects:
 
   - title: "Multivariate Analysis"
     materials:
+      - title: "Applied Multivariate Statistical Analysis"
+        meta: "Book"
+        level: beginner
+        instructor: "Richard A. Johnson and Dean W. Wichern"
+        distributor: "Pearson"
+        paid: true
+
       - title: "An Introduction to Multivariate Statistical Analysis"
         meta: "Book"
         level: advanced
