@@ -12,7 +12,8 @@ it when a new image source is added.
 | `https://media.samyabrata.codeium.xyz/` (bucket root) | Blog gallery photos | Media id, e.g. `my-photo` → `/my-photo.jpeg` | `blogs/src/content/gallery/data.ts:175` |
 | `https://media.samyabrata.codeium.xyz/` (bucket root) | Movie posters and reading covers given as a short name | Media id, or a full URL | `blogs/src/content/movies/data.ts:39`, `blogs/src/content/readings/data.ts:33` |
 | `https://media.samyabrata.codeium.xyz/hobby/` | Hobby tile photos | `imageId` with folder, e.g. `hobby/hike1` (a tile's `image` instead takes a `blogs/public/` path) | `blogs/src/content/hobbies/data.ts:20` |
-| `https://covers.openlibrary.org/b/` | Book covers | Full URL | Written out in `blogs/src/content/readings/data.yml` |
+| `https://media.samyabrata.codeium.xyz/readings/` | Book covers as WebP | Full URL | Written out in `blogs/src/content/readings/data.yml` |
+| `https://covers.openlibrary.org/b/` | Book covers not copied to the media host | Full URL | Written out in `blogs/src/content/readings/data.yml` |
 | `https://picsum.photos/` | Home hero fallback, if `/hero.jpg` fails | Full URL | `blogs/src/content/site.yml` (`hero.fallbackImage`) |
 | `blogs/public/` (served at the site root) | Home hero (`/hero.jpg`), profile icon (also the favicon), social card (`/og-image.jpg`) | Root path | `blogs/src/content/site.yml`, `blogs/index.html` |
 | `blogs/public/posters/` | Movie posters kept in the repo | Root path, e.g. `/posters/the-cabinet-of-dr-caligari.jpg` | `blogs/src/content/movies/data.yml` |
@@ -47,9 +48,10 @@ placeholder or a broken image for them:
   - `derjeeling-2024` -03, -04 and -05
   - `hyderabad-solo-2023` -03 and -04
 
-## Trip covers are WebP
+## Trip photos are WebP
 
-Every trip `coverImage` in `blog-travel/` points at a WebP,
+Every trip `coverImage` in `blog-travel/`, and each gallery photo that gets
+smaller that way, points at a WebP,
 `blog-travel/<name>.webp`, beside the original photo it was made from. The
 WebP is at most 3840px on the long side, quality 90, and never over 10 MB
 (`shared/travel/tripCoverPolicy.js`). Originals are never changed.

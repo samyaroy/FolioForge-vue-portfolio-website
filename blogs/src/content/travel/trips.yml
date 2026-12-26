@@ -184,13 +184,13 @@ trips:
       - { label: Distance Ridden, value: 320 km }
       - { label: Days, value: 5 }
     gallery:
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-02.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-03.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-04.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-05.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-06.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-07.JPG
-      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-08.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-02.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-03.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-04.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-05.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-06.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-07.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/vizag-001-2025-08.webp
     clicked_by:
       - name: Saunak Datta
         url: https://www.instagram.com/_whos.ronny_/
@@ -302,9 +302,9 @@ trips:
     stats:
       - { label: Days, value: '31' }
     gallery:
-      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-02.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-03.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-04.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-02.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-03.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr-04.webp
 
   - id: darjeeling-2024
     title: Another long weekend in the hills
@@ -326,7 +326,7 @@ trips:
       - { label: Places stayed, value: 14 villages }
       - { label: Distance, value: 501 km }
     gallery:
-      - https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024-02.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024-02.webp
       - https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024-03.jpeg
       - https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024-04.jpeg
       - https://media.samyabrata.codeium.xyz/blog-travel/derjeeling-2024-05.jpeg
@@ -353,8 +353,8 @@ trips:
     gallery:
       - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-02.jpeg
       - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-03.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-05.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-04.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-05.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/chennai-001-iitmadras-04.webp
 
   - id: delhi-001-iitdelhi
     title: "Two Friends, One long Weekend: IIT Delhi"
@@ -384,14 +384,14 @@ trips:
       - { label: Campus Stays, value: '3' }
       - { label: City stays, value: 2 }
     gallery:
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-02.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-02.webp
       - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-03.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-05.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-06.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-07.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-08.jpeg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-04.jpg
-      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-09.jpeg
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-05.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-06.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-07.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-08.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-04.webp
+      - https://media.samyabrata.codeium.xyz/blog-travel/delhi-001-iitdelhi-09.webp
     clicked_by:
       - name: Saubhadra Chatterjee
         url: https://www.instagram.com/_sau.bhadraa_/

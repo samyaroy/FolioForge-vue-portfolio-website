@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Converts every trip cover to a WebP beside its original on the media host.
+ * Converts every trip cover and gallery photo to a WebP beside its original on
+ * the media host.
  *
  *   node scripts/fit-trip-covers.mjs                 write the WebPs to .trip-covers/ for review
  *   node scripts/fit-trip-covers.mjs --out=DIR       write them to DIR instead
@@ -9,7 +10,7 @@
  *   node scripts/fit-trip-covers.mjs --upload        put them on the media bucket and
  *                                                    point trips.yml at them
  *
- * Covers are full-size travel photos (some over 10 MB). Each WebP keeps the
+ * Photos are full-size travel photos (some over 10 MB). Each WebP keeps the
  * photo's definition: at most TRIP_COVER.maxEdge px (4K) on its long side, at
  * WebP quality TRIP_COVER.quality, and never over TRIP_COVER.maxBytes. The
  * camera's rotation is applied and location metadata is dropped. Originals are
@@ -20,9 +21,12 @@
  * already names. A WebP already on the host is never overwritten, since the
  * admin's trip cover uploader may have put it there from a different photo.
  *
+ * A gallery photo keeps its original when the WebP would be no smaller, as
+ * happens with ones a phone or a chat app has already compressed.
+ *
  * --upload puts each new WebP on the bucket at blog-travel/<name>.webp (via
  * wrangler under admin/, as scripts/fit-gallery-images.mjs does), reads it
- * back, and then rewrites that trip's coverImage in trips.yml to the WebP.
+ * back, and then rewrites that photo's line in trips.yml to the WebP.
  */
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -51,44 +55,52 @@ main().catch((error) => {
 async function main() {
   const options = parseArgs(process.argv.slice(2))
   const trips = (YAML.parse(fs.readFileSync(TRIPS_PATH, 'utf8'))?.trips ?? [])
-    .filter((trip) => trip?.coverImage && isEntryEnabled(trip))
+    .filter((trip) => trip && isEntryEnabled(trip))
     .filter((trip) => !options.only || options.only.includes(trip.id))
+  const photos = trips.flatMap((trip) => [
+    ...(trip.coverImage ? [{ name: `${trip.id} cover`, url: trip.coverImage, cover: true }] : []),
+    ...(trip.gallery ?? []).map((url) => ({ name: path.basename(url), url, cover: false })),
+  ])
   const bucket = options.upload ? mediaBucketName() : null
   if (!options.dryRun && !options.upload) fs.mkdirSync(options.outDir, { recursive: true })
 
-  const counts = { current: 0, made: 0, missing: [], skipped: [], failed: [] }
-  // coverImage values to rewrite in trips.yml, once their WebP is on the host.
+  const counts = { current: 0, made: 0, kept: [], missing: [], skipped: [], failed: [] }
+  // Photo addresses to rewrite in trips.yml, once their WebP is on the host.
   const switches = new Map()
 
   // One at a time: the media host resets connections under parallel downloads.
-  for (const trip of trips) {
-    const webpUrl = webpCoverUrl(trip.coverImage)
+  for (const photo of photos) {
+    const webpUrl = webpCoverUrl(photo.url)
     if (!webpUrl) {
-      counts.skipped.push(trip.id)
+      counts.skipped.push(photo.name)
       continue
     }
 
     try {
       if (await exists(webpUrl)) {
         counts.current += 1
-        if (trip.coverImage !== webpUrl) switches.set(trip.coverImage, webpUrl)
+        if (photo.url !== webpUrl) switches.set(photo.url, webpUrl)
         continue
       }
 
-      const original = await firstDownload(originalCoverUrls(trip.coverImage))
+      const original = await firstDownload(originalCoverUrls(photo.url))
       if (!original) {
-        counts.missing.push(trip.id)
+        counts.missing.push(photo.name)
         continue
       }
 
       const cover = await renderCover(original)
       const outcome = `${await describe(original)} -> ${await describe(cover)}`
+      if (!photo.cover && cover.length >= original.length) {
+        counts.kept.push(photo.name)
+        continue
+      }
       if (cover.length > TRIP_COVER.maxBytes) {
-        console.warn(`  ${trip.id}: WebP is over ${formatBytes(TRIP_COVER.maxBytes)}`)
+        console.warn(`  ${photo.name}: WebP is over ${formatBytes(TRIP_COVER.maxBytes)}`)
       }
 
       if (options.dryRun) {
-        console.log(`  would make ${trip.id}\n             ${outcome}`)
+        console.log(`  would make ${photo.name}\n             ${outcome}`)
         counts.made += 1
         continue
       }
@@ -100,7 +112,7 @@ async function main() {
           continue
         }
         fs.writeFileSync(file, cover)
-        console.log(`  made ${trip.id}\n       ${outcome}`)
+        console.log(`  made ${photo.name}\n       ${outcome}`)
         counts.made += 1
         continue
       }
@@ -111,12 +123,12 @@ async function main() {
       if (!uploaded || sha256(uploaded) !== sha256(cover)) {
         throw new Error('read-back after upload did not match')
       }
-      console.log(`  uploaded ${trip.id}\n           ${outcome}`)
+      console.log(`  uploaded ${photo.name}\n           ${outcome}`)
       counts.made += 1
-      switches.set(trip.coverImage, webpUrl)
+      switches.set(photo.url, webpUrl)
     } catch (error) {
-      console.error(`  FAILED ${trip.id}: ${error.message}`)
-      counts.failed.push(trip.id)
+      console.error(`  FAILED ${photo.name}: ${error.message}`)
+      counts.failed.push(photo.name)
     }
   }
 
@@ -126,15 +138,18 @@ async function main() {
     `fit-trip-covers: ${counts.current} already WebP on the host, ${counts.made} ${options.dryRun ? 'to make' : options.upload ? 'uploaded' : 'made'}, ` +
       `${counts.missing.length} missing, ${counts.failed.length} failed${where ? ` (${where})` : ''}.`,
   )
-  if (switched) console.log(`  trips.yml now points ${switched} cover${switched === 1 ? '' : 's'} at the WebP.`)
+  if (switched) console.log(`  trips.yml now points ${switched} photo${switched === 1 ? '' : 's'} at the WebP.`)
   if (!options.upload && switches.size) {
-    console.log(`  ${switches.size} trip${switches.size === 1 ? '' : 's'} still name an original; --upload points trips.yml at the WebP.`)
+    console.log(`  ${switches.size} photo${switches.size === 1 ? ' still names its original' : 's still name an original'}; --upload points trips.yml at the WebP.`)
+  }
+  if (counts.kept.length) {
+    console.log(`  original kept, the WebP was no smaller: ${counts.kept.join(', ')}`)
   }
   if (counts.missing.length) {
     console.warn(`  no original or WebP on ${MEDIA_BASE}: ${counts.missing.join(', ')}`)
   }
   if (counts.skipped.length) {
-    console.warn(`  cover outside blog-travel/, left as it is: ${counts.skipped.join(', ')}`)
+    console.warn(`  photo outside blog-travel/, left as it is: ${counts.skipped.join(', ')}`)
   }
   if (counts.failed.length) process.exit(1)
 }
@@ -171,8 +186,8 @@ async function renderCover(original) {
 }
 
 /**
- * Rewrite each trip's `coverImage:` line from its original to its WebP, text
- * in place, so every comment and the rest of the file stay as they are.
+ * Rewrite each `coverImage:` or gallery line from its original to its WebP,
+ * text in place, so every comment and the rest of the file stay as they are.
  * Returns how many lines changed.
  */
 function pointTripsAt(switches) {
@@ -180,7 +195,7 @@ function pointTripsAt(switches) {
   let text = before
   let changed = 0
   for (const [from, to] of switches) {
-    const line = new RegExp(`^(\\s*coverImage:\\s*['"]?)${escapeRegExp(from)}(['"]?\\s*(?:#.*)?)$`, 'gm')
+    const line = new RegExp(`^(\\s*(?:coverImage:|-)\\s*['"]?)${escapeRegExp(from)}(['"]?\\s*(?:#.*)?)$`, 'gm')
     text = text.replace(line, (_, start, end) => {
       changed += 1
       return `${start}${to}${end}`
@@ -215,7 +230,7 @@ async function request(url, method) {
       const response = await fetch(`${url}?fresh=${Date.now()}`, {
         method,
         cache: 'no-store',
-        signal: AbortSignal.timeout(60_000),
+        signal: AbortSignal.timeout(900_000),
       })
       if (response.status === 404) return null
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
