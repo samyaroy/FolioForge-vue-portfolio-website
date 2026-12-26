@@ -19,3 +19,13 @@ test('choosing no level removes the key and leaves the rest of the material', ()
   assert.deepEqual(serializeListFields(rows, materials, columns, 'materials'), materials)
   assert.deepEqual(serializeListFields([{ ...rows[0], level: '' }], materials, columns, 'materials'), [{ title: 'A Probability Path', paid: 'true' }])
 })
+
+test('paid is a Yes/No menu, and No removes the key', () => {
+  const choices = listChoicesOf(entryFields.studyMaterial).materials.paid
+  assert.deepEqual(choiceOptions('', choices), [{ value: NO_CHOICE, label: 'No' }, { value: 'true', label: 'Yes' }])
+  const columns = listFieldsOf(entryFields.studyMaterial).materials
+  const materials = [{ title: 'A Probability Path', paid: true }]
+  const rows = listFieldsDraft(materials, columns)
+  assert.equal(matchChoice(rows[0].paid, choices), 'true')
+  assert.deepEqual(serializeListFields([{ ...rows[0], paid: '' }], materials, columns, 'materials'), [{ title: 'A Probability Path' }])
+})

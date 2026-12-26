@@ -163,16 +163,16 @@ export function matchChoice(value: string, choices: readonly FieldChoice[]): str
 }
 
 /**
- * What a column's menu offers: none, its choices, and an unrecognised value
+ * What a column's menu offers: the blank choice, the others, and an unrecognised value
  * already in the YAML, so opening the entry does not hide it.
  */
 export function choiceOptions(value: string, choices: readonly FieldChoice[]): FieldChoice[] {
   const current = matchChoice(value, choices)
   const unknown = current && !choices.some(choice => choice.value === current)
   return [
-    { value: NO_CHOICE, label: 'None' },
+    { value: NO_CHOICE, label: choices.find(choice => !choice.value)?.label ?? 'None' },
     ...(unknown ? [{ value: current, label: `${current} (unsupported)` }] : []),
-    ...choices,
+    ...choices.filter(choice => choice.value),
   ]
 }
 

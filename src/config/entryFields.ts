@@ -13,7 +13,10 @@ import { RESOURCE_LEVELS } from './resourceLevels.ts'
  * renders but no entry happens to fill in yet. A collection with no entries to
  * learn from is left out until its shape is settled.
  */
-/** One item a menu offers: what is saved, and what it reads as. */
+/**
+ * One item a menu offers: what is saved, and what it reads as. An empty value
+ * names the blank choice, which reads "None" otherwise.
+ */
 export type FieldChoice = { value: string; label: string }
 
 /**
@@ -30,6 +33,9 @@ export type EntryField =
   | { key: string; list: readonly string[]; children?: Record<string, readonly string[]>; choices?: Record<string, readonly FieldChoice[]> }
   | { key: string; credentials: 'documents' | 'categories' | 'mentoredCategories' | 'ongoingCategories' }
   | { key: string; images: 'gallery' }
+
+/** Only a paid material says so; "No" leaves the key out. */
+const PAID_CHOICES = [{ value: '', label: 'No' }, { value: 'true', label: 'Yes' }] as const
 
 export const entryFields = {
   experience: ['job_role', 'type', 'company', 'department', 'location', 'time_period', 'supervisor', 'projects', 'description', { key: 'cred_link', credentials: 'documents' }],
@@ -109,7 +115,7 @@ export const entryFields = {
   cvSkills: ['id', 'label', 'text'],
   cvInterests: ['id', 'text'],
   galleryItems: ['id', 'title', 'type', 'event', 'location', 'date', 'caption', 'tags', 'featured', { key: 'images', images: 'gallery' }, 'manifestDescription', 'externalUrl'],
-  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'level', 'instructor', 'distributor', 'logo', 'link', 'paid'], choices: { level: RESOURCE_LEVELS } }],
+  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'level', 'instructor', 'distributor', 'logo', 'link', 'paid'], choices: { level: RESOURCE_LEVELS, paid: PAID_CHOICES } }],
   worthExploring: ['group', 'links'],
   worthSubscribing: ['group', 'id', 'icon', { key: 'links', list: ['label', 'url', 'cadence', 'speciality', 'incharge'] }],
 
