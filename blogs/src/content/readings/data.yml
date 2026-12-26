@@ -24,7 +24,7 @@ items:
     genre: Causal inference
     description: "An accessible exploration of cause and effect, and how causal reasoning can help machines move beyond finding correlations."
     review: ""
-    image: https://covers.openlibrary.org/b/isbn/9780465097609-L.jpg
+    image: https://media.samyabrata.codeium.xyz/readings/the-book-of-why.webp
     link: https://en.wikipedia.org/wiki/The_Book_of_Why
 
   - id: pedagogy-of-the-oppressed
