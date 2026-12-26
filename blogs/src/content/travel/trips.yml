@@ -23,6 +23,17 @@
 #                   full-width card above the photos; omit or leave [] to hide
 #   routeMapImage — image for the details page "Route map" card
 #                   (falls back to coverImage when omitted)
+#   mapView       — what the details page map card shows: route (default, the
+#                   animated travel route) or city (a street map of cityMap).
+#                   Either way the list of stops floats in its corner
+#   cityMap       — the city to draw for mapView: city:
+#                     place   name printed on the map
+#                     region  line under it, e.g. the state
+#                     lat/lng centre of the map
+#                     radius  km from the centre to the sides (default 7, up
+#                             to 20); smaller zooms in
+#                   Pushing to V1 draws it on GitHub (.github/workflows/
+#                   city-maps.yml); until it is ready the route is shown
 #   gallery       — photo URLs for the details page gallery grid
 #   clicked_by    — photo credits shown below the gallery image belt
 #
@@ -367,6 +378,8 @@ trips:
     places:
       - Kolkata
       - { name: Hyderabad, mode: train, train: 18045 }
+    mapView: city
+    cityMap: { place: Hyderabad, region: Telangana, lat: 17.4065, lng: 78.4772, radius: 7 }
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/hyderabad-solo-2023-01.webp
     tags: [Dummy, Test]
     narrative:

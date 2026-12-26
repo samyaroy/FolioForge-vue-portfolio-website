@@ -1,0 +1,100 @@
+# Draws the city maps the blog's trip pages ask for (`mapView: city` in
+# blogs/src/content/travel/trips.yml) and uploads them to the media bucket (R2
+# `photo-dump`, served at media.samyabrata.codeium.xyz/mapposters/).
+# Nothing is committed, as with the koi.
+#
+# It runs when trips.yml changes on V1 and draws only maps the bucket does not
+# have, so most runs draw nothing. City streets hardly change, so there is no
+# schedule. Until a new map is up, its trip page shows the travel route.
+#
+# Uses the same two repository secrets as koi.yml: CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID.
+#
+# maptoposter is pinned to one commit of the fork. To take a newer one, change
+# the `ref` below, and raise CITY_MAP_STYLE.version in blogs/src/lib/cityMaps.ts
+# if the maps already drawn should be redrawn with it.
+
+name: City maps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [V1]
+    paths:
+      - blogs/src/content/travel/trips.yml
+      - blogs/src/lib/cityMaps.ts
+      - blogs/scripts/sync-city-maps.mjs
+      - .github/workflows/city-maps.yml
+
+permissions:
+  contents: read
+
+concurrency: city-maps
+
+jobs:
+  draw:
+    # Copies of this template repo have neither the bucket nor the token.
+    if: github.repository == 'samyaroy/FolioForge-vue-portfolio-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            blogs/package-lock.json
+
+      # sharp comes from the root, yaml and wrangler from blogs/.
+      - name: Install script dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund --prefix blogs
+
+      - name: Look for missing maps
+        id: missing
+        working-directory: blogs
+        run: |
+          node scripts/sync-city-maps.mjs --dry-run | tee "$RUNNER_TEMP/maps.txt"
+          if grep -q "would draw" "$RUNNER_TEMP/maps.txt"; then
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Only the code, themes and fonts: the repo also holds 300 MB of samples.
+      - name: Fetch maptoposter
+        if: steps.missing.outputs.any == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: 22f2001443/maptoposter
+          ref: 6d03069f34558494ccc7fc2a7de87df7a7543fd5
+          path: maptoposter
+          persist-credentials: false
+          sparse-checkout: |
+            themes
+            fonts
+
+      - uses: actions/setup-python@v7
+        if: steps.missing.outputs.any == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: maptoposter/requirements.txt
+
+      - name: Install maptoposter's requirements
+        if: steps.missing.outputs.any == 'true'
+        run: pip install --quiet -r maptoposter/requirements.txt
+
+      - name: Draw and upload the maps
+        if: steps.missing.outputs.any == 'true'
+        working-directory: blogs
+        env:
+          MAPTOPOSTER_DIR: ${{ github.workspace }}/maptoposter
+          MAPTOPOSTER_PYTHON: python
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/sync-city-maps.mjs --upload

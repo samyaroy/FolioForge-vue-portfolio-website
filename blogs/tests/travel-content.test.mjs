@@ -52,3 +52,24 @@ test('current trip dates survive filtering and format as renderable text', async
     assert.ok(Date.parse(TRIPS[index - 1].date) >= Date.parse(TRIPS[index].date))
   }
 })
+
+test('a trip shows its city map only when it asks for one and has one', async () => {
+  const { showsTravelRoute, tripCityMap } = await import('../src/content/travel/trips.ts')
+  const trip = { id: 'a', title: 'A', date: '2023-03', places: ['Kolkata', 'Hyderabad'], cityMap: { place: 'Hyderabad', lat: 17.4, lng: 78.5 } }
+  assert.equal(tripCityMap(trip), undefined)
+  assert.equal(showsTravelRoute(trip), true)
+  assert.match(tripCityMap({ ...trip, mapView: 'city' }), /\/mapposters\/a-[0-9a-f]{8}\.webp$/)
+  assert.equal(showsTravelRoute({ ...trip, mapView: 'city' }), false)
+  // Settings that cannot be drawn keep the route.
+  assert.equal(showsTravelRoute({ ...trip, mapView: 'city', cityMap: undefined }), true)
+  assert.equal(showsTravelRoute({ ...trip, mapView: 'city', cityMap: { place: 'Hyderabad' } }), true)
+  assert.equal(showsTravelRoute({ ...trip, mapView: 'city', cityMap: { ...trip.cityMap, radius: 90 } }), true)
+})
+
+test('a city map gets a new file name only when its settings change', async () => {
+  const { CITY_MAP_STYLE, cityMapKey } = await import('../src/lib/cityMaps.ts')
+  const map = { place: 'Hyderabad', region: 'Telangana', lat: 17.4, lng: 78.5 }
+  assert.equal(cityMapKey('a', map), cityMapKey('a', { ...map, radius: CITY_MAP_STYLE.defaultRadius }))
+  assert.notEqual(cityMapKey('a', map), cityMapKey('a', { ...map, radius: 9 }))
+  assert.notEqual(cityMapKey('a', map), cityMapKey('b', map))
+})
