@@ -14,10 +14,10 @@ it when a new image source is added.
 | `https://media.samyabrata.codeium.xyz/hobby/` | Hobby tile photos | `imageId` with folder, e.g. `hobby/hike1` (a tile's `image` instead takes a `blogs/public/` path) | `blogs/src/content/hobbies/data.ts:20` |
 | `https://media.samyabrata.codeium.xyz/readings/` | Book covers as WebP | Full URL | Written out in `blogs/src/content/readings/data.yml` |
 | `https://covers.openlibrary.org/b/` | Book covers not copied to the media host | Full URL | Written out in `blogs/src/content/readings/data.yml` |
-| `https://picsum.photos/` | Home hero fallback, if `/hero.jpg` fails | Full URL | `blogs/src/content/site.yml` (`hero.fallbackImage`) |
-| `blogs/public/` (served at the site root) | Home hero (`/hero.jpg`), profile icon (also the favicon), social card (`/og-image.jpg`) | Root path | `blogs/src/content/site.yml`, `blogs/index.html` |
+| `https://picsum.photos/` | Home hero fallback, if `/hero.webp` fails | Full URL | `blogs/src/content/site.yml` (`hero.fallbackImage`) |
+| `blogs/public/` (served at the site root) | Home hero (`/hero.webp`), profile icon (also the favicon), social card (`/og-image.jpg`) | Root path | `blogs/src/content/site.yml`, `blogs/index.html` |
 | `blogs/public/posters/` | Movie posters kept in the repo | Root path, e.g. `/posters/the-cabinet-of-dr-caligari.jpg` | `blogs/src/content/movies/data.yml` |
-| Post front matter | Post card covers | Any URL or root path, e.g. `cover: /hero.jpg` | `blogs/src/content/posts/*.md` |
+| Post front matter | Post card covers | Any URL or root path, e.g. `cover: /hero.webp` | `blogs/src/content/posts/*.md` |
 
 ## Where the media host is hard-coded
 

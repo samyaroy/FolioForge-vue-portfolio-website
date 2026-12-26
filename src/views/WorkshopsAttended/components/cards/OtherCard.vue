@@ -115,7 +115,7 @@ import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
 const linkIcon = useTemplateRef('linkIcon')
 
 
-import inPersonIcon from '@/assets/icons/persons-in-a-class-by-flaticon.png'
+import inPersonIcon from '@/assets/icons/persons-in-a-class-by-flaticon.webp'
 
 const props = defineProps({
   other: {

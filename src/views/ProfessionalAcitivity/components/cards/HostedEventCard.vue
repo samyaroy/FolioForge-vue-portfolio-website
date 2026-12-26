@@ -109,7 +109,7 @@
 import { computed } from 'vue'
 import SmartLink from '@/components/SmartLink.vue'
 import DocumentViewer from '@/components/DocumentViewer.vue'
-import inPersonIcon from '@/assets/icons/persons-in-a-class-by-flaticon.png'
+import inPersonIcon from '@/assets/icons/persons-in-a-class-by-flaticon.webp'
 
 const props = defineProps({
   event: {

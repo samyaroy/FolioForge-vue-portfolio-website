@@ -52,7 +52,7 @@ Sources: `blogs/src/content/posts/2026-06-10-markdown-features.md` and `2026-06-
 
 ### Identity and shared copy
 
-- `blogs/src/content/site.yml`: X social link is the generic `https://x.com/`; set your profile URL or remove it. Review hero `alt: Featured artwork` for a useful image description, the generated-image caption, and profile name/email/social URLs. `hero.jpg` and `profile-icon.png` exist locally. `hero.fallbackImage` uses Picsum as a fallback. Footer `lastUpdated` is manually maintained and currently says October 2026.
+- `blogs/src/content/site.yml`: X social link is the generic `https://x.com/`; set your profile URL or remove it. Review hero `alt: Featured artwork` for a useful image description, the generated-image caption, and profile name/email/social URLs. `hero.webp` and `profile-icon.png` exist locally. `hero.fallbackImage` uses Picsum as a fallback. Footer `lastUpdated` is manually maintained and currently says October 2026.
 - `blogs/src/content/descriptions.yml`: gallery copy describes career milestones; confirm this is the intended blog gallery purpose.
 - `blogs/src/content/sections.yml`: labels and headings are populated. Privacy `lastUpdated` is August 16, 2026; update only if the policy changes. Policy body is hardcoded in `blogs/src/views/PrivacyPolicy/index.tsx`.
 - `blogs/src/content/navigation.yml`: labels and portfolio destination are populated; no obvious empty destination.
