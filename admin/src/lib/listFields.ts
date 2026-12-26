@@ -1,3 +1,4 @@
+import type { FieldChoice } from '../../../src/config/entryFields.ts'
 import { driveFieldMode, fromDriveEditorValue, toDriveEditorValue } from './driveLinks.ts'
 
 // Entry values that are a list of small objects: the students on a mentored
@@ -150,6 +151,29 @@ export function visibleColumns(row: ListFieldsRow | undefined, fields: readonly 
 export function keptCount(row: ListFieldsRow, column: string): number | undefined {
   const count = row[`${KEPT}${column}`]
   return count === undefined ? undefined : Number(count)
+}
+
+/** Stands for a blank column in a menu, which cannot offer an empty value. */
+export const NO_CHOICE = '__none'
+
+/** The choice a value names, ignoring case and spaces as the site does. */
+export function matchChoice(value: string, choices: readonly FieldChoice[]): string {
+  const text = value.trim()
+  return choices.find(choice => choice.value === text.toLowerCase())?.value ?? text
+}
+
+/**
+ * What a column's menu offers: none, its choices, and an unrecognised value
+ * already in the YAML, so opening the entry does not hide it.
+ */
+export function choiceOptions(value: string, choices: readonly FieldChoice[]): FieldChoice[] {
+  const current = matchChoice(value, choices)
+  const unknown = current && !choices.some(choice => choice.value === current)
+  return [
+    { value: NO_CHOICE, label: 'None' },
+    ...(unknown ? [{ value: current, label: `${current} (unsupported)` }] : []),
+    ...choices,
+  ]
 }
 
 export function blankRow(columns: readonly string[]): ListFieldsRow {

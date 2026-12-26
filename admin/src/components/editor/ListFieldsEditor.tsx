@@ -1,10 +1,11 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Button, IconButton, SwitchField, TextField } from '@/components/form'
+import { Button, IconButton, SelectField, SwitchField, TextField } from '@/components/form'
 import { RoleLinkField } from '@/components/editor/RoleLinkField'
 import { RichTextField } from '@/components/editor/RichTextField'
 import { fieldCaption } from '@/lib/fieldNames'
-import { blankRow, keptCount, rowKey, visibleColumns, type ListFieldsRow } from '@/lib/listFields'
+import { blankRow, choiceOptions, keptCount, matchChoice, NO_CHOICE, rowKey, visibleColumns, type ListFieldsRow } from '@/lib/listFields'
 import { CREDENTIAL_KEY, hasRoleLink, WEBSITE_KEY } from '@/lib/roleLinks'
+import type { FieldChoice } from '../../../../src/config/entryFields.ts'
 import { isEntryEnabled } from '../../../../src/config/entryStatus.ts'
 
 type ListFieldsEditorProps = {
@@ -12,17 +13,19 @@ type ListFieldsEditorProps = {
   name: string
   fields: readonly string[]
   children?: Record<string, readonly string[]>
+  /** Columns picked from a menu, mapped to what it offers. */
+  choices?: Record<string, readonly FieldChoice[]>
   rows: ListFieldsRow[]
   onChange: (rows: ListFieldsRow[]) => void
 }
 
-export function ListFieldsEditor({ name, fields, children = {}, rows, onChange }: ListFieldsEditorProps) {
+export function ListFieldsEditor({ name, fields, children = {}, choices = {}, rows, onChange }: ListFieldsEditorProps) {
   const label = fieldCaption(name)
   const columns = visibleColumns(rows[0], fields)
   const singular = fieldCaption(name.replace(/s$/, ''))
   // A role's credential and website are one choice, which needs a card's width.
   const linked = hasRoleLink(columns)
-  const stacked = columns.length > 3 || linked || columns.some(key => key === 'enabled' || key === 'description' || children[key])
+  const stacked = columns.length > 3 || linked || columns.some(key => key === 'enabled' || key === 'description' || children[key] || choices[key])
   const update = (index: number, change: ListFieldsRow) => {
     onChange(rows.map((row, position) => position === index ? { ...row, ...change } : row))
   }
@@ -49,6 +52,10 @@ export function ListFieldsEditor({ name, fields, children = {}, rows, onChange }
     const kept = keptCount(row, key)
     if (kept !== undefined) {
       return <TextField key={key} label={fieldCaption(key)} value={`${kept} item${kept === 1 ? '' : 's'}, kept as is (edit in the YAML)`} readOnly disabled onChange={() => undefined} />
+    }
+    if (choices[key]) {
+      const value = row[key] ?? ''
+      return <SelectField key={key} label={fieldCaption(key)} aria-label={`${singular} ${index + 1} ${fieldCaption(key).toLowerCase()}`} value={matchChoice(value, choices[key]) || NO_CHOICE} options={choiceOptions(value, choices[key])} onChange={next => update(index, { [key]: next === NO_CHOICE ? '' : next })} />
     }
     if (key === 'description') {
       return <RichTextField key={key} label="Role description" value={row[key] ?? ''} onChange={value => update(index, { [key]: value })} />

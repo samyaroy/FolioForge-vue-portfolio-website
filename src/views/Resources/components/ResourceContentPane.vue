@@ -43,6 +43,7 @@
 <script setup>
 import { computed } from 'vue'
 import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
+import { RESOURCE_LEVELS } from '@/config/resourceLevels'
 import ResourceMaterialCard from './ResourceMaterialCard.vue'
 
 const props = defineProps({
@@ -60,22 +61,17 @@ const props = defineProps({
   },
 })
 
-// The headings a material's `level` in resources.yml can put it under.
-const LEVELS = [
-  { id: 'beginner', title: 'Beginner Friendly' },
-  { id: 'advanced', title: 'Advanced' },
-]
-
-// Materials with no level, or one not listed above, lead without a heading, so
+// Materials with no level, or one not in RESOURCE_LEVELS, lead without a heading, so
 // a subject that uses no levels stays a single plain list.
 const materialGroups = computed(() => {
-  const isLevel = level => LEVELS.some(({ id }) => id === level)
+  const isLevel = level => RESOURCE_LEVELS.some(({ value }) => value === level)
 
   return [
     { id: 'none', title: '', materials: props.materials.filter(({ level }) => !isLevel(level)) },
-    ...LEVELS.map(level => ({
-      ...level,
-      materials: props.materials.filter(material => material.level === level.id),
+    ...RESOURCE_LEVELS.map(({ value, label }) => ({
+      id: value,
+      title: label,
+      materials: props.materials.filter(({ level }) => level === value),
     })),
   ].filter(group => group.materials.length)
 })

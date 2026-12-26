@@ -21,7 +21,7 @@ import { ProjectLinksEditor } from '@/components/editor/ProjectLinksEditor'
 import { ObjectFieldsEditor } from '@/components/editor/ObjectFieldsEditor'
 import { ListFieldsEditor } from '@/components/editor/ListFieldsEditor'
 import { fieldCaption } from '@/lib/fieldNames'
-import { credentialStyleOf, fieldKeys, galleryImagesKeyOf, listFieldsOf, nestedListFieldsOf, objectFieldsOf, type EntryField } from '../../../../src/config/entryFields.ts'
+import { credentialStyleOf, fieldKeys, galleryImagesKeyOf, listChoicesOf, listFieldsOf, nestedListFieldsOf, objectFieldsOf, type EntryField } from '../../../../src/config/entryFields.ts'
 import { mentoredProjectLinkCategories, ongoingProjectLinkCategories, projectLinkCategories } from '../../../../src/config/projectLinkCategories.ts'
 import { ENTRY_ENABLED_KEY } from '../../../../src/config/entryStatus.ts'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -125,6 +125,7 @@ export function EntryEditorDialog({ entry, context = [], fieldGroups, requiredFi
   const objectFields = useMemo(() => objectFieldsOf(schema), [schema])
   const listFields = useMemo(() => listFieldsOf(schema), [schema])
   const nestedListFields = useMemo(() => nestedListFieldsOf(schema), [schema])
+  const listChoices = useMemo(() => listChoicesOf(schema), [schema])
   const credentialStyle = useMemo(() => credentialStyleOf(schema), [schema])
   const imagesKey = useMemo(() => galleryImagesKeyOf(schema), [schema])
   // A role's credential and website are one choice, never two filled boxes.
@@ -337,7 +338,7 @@ export function EntryEditorDialog({ entry, context = [], fieldGroups, requiredFi
             if (credentialStyle === 'documents' && key === 'cred_link') return <CredentialLinksEditor key={key} links={JSON.parse(value)} onChange={links => setFields(current => ({ ...current, cred_link: JSON.stringify(links) }))} />
             if (isCategoryStyle && key === 'cred_link') return <ProjectLinksEditor key={key} categories={linkCategories} links={JSON.parse(value)} onChange={links => setFields(current => ({ ...current, cred_link: JSON.stringify(links) }))} />
             if (objectFields[key]) return <ObjectFieldsEditor key={key} name={key} draft={JSON.parse(value)} onChange={draft => setFields(current => ({ ...current, [key]: JSON.stringify(draft) }))} />
-            if (listFields[key]) return <ListFieldsEditor key={key} name={key} fields={listFields[key]} children={nestedListFields[key]} rows={JSON.parse(value)} onChange={rows => setFields(current => ({ ...current, [key]: JSON.stringify(rows) }))} />
+            if (listFields[key]) return <ListFieldsEditor key={key} name={key} fields={listFields[key]} children={nestedListFields[key]} choices={listChoices[key]} rows={JSON.parse(value)} onChange={rows => setFields(current => ({ ...current, [key]: JSON.stringify(rows) }))} />
             if (key === 'type' && typeOptions.length) {
               // Only types the site recognises; an unrecognised value from the
               // YAML stays listed so opening the entry does not drop it.

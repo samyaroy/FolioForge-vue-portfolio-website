@@ -1,3 +1,5 @@
+import { RESOURCE_LEVELS } from './resourceLevels.ts'
+
 /**
  * The canonical field list for each content collection, in the order the editor
  * shows them.
@@ -11,17 +13,21 @@
  * renders but no entry happens to fill in yet. A collection with no entries to
  * learn from is left out until its shape is settled.
  */
+/** One item a menu offers: what is saved, and what it reads as. */
+export type FieldChoice = { value: string; label: string }
+
 /**
  * A field is either a plain key, or a key with the shape of what sits inside
  * it: an object edited as named sub-fields, a list edited as rows of columns,
  * a credential holder, or a list of gallery image keys. The first sub-field or
- * column is the head — the rest mean nothing without it.
+ * column is the head — the rest mean nothing without it. A column named in
+ * `choices` is picked from a menu rather than typed.
  */
 export type EntryField =
   | string
   | { key: string; type: 'number' | 'boolean' | 'date' | 'text-or-list' | 'json-array' | 'multiline'; min?: number; max?: number; placeholder?: string }
   | { key: string; object: readonly string[] }
-  | { key: string; list: readonly string[]; children?: Record<string, readonly string[]> }
+  | { key: string; list: readonly string[]; children?: Record<string, readonly string[]>; choices?: Record<string, readonly FieldChoice[]> }
   | { key: string; credentials: 'documents' | 'categories' | 'mentoredCategories' | 'ongoingCategories' }
   | { key: string; images: 'gallery' }
 
@@ -103,7 +109,7 @@ export const entryFields = {
   cvSkills: ['id', 'label', 'text'],
   cvInterests: ['id', 'text'],
   galleryItems: ['id', 'title', 'type', 'event', 'location', 'date', 'caption', 'tags', 'featured', { key: 'images', images: 'gallery' }, 'manifestDescription', 'externalUrl'],
-  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'level', 'instructor', 'distributor', 'logo', 'link', 'paid'] }],
+  studyMaterial: ['title', { key: 'materials', list: ['title', 'meta', 'level', 'instructor', 'distributor', 'logo', 'link', 'paid'], choices: { level: RESOURCE_LEVELS } }],
   worthExploring: ['group', 'links'],
   worthSubscribing: ['group', 'id', 'icon', { key: 'links', list: ['label', 'url', 'cadence', 'speciality', 'incharge'] }],
 
@@ -132,6 +138,11 @@ export function listFieldsOf(fields: readonly EntryField[]): Record<string, read
 
 export function nestedListFieldsOf(fields: readonly EntryField[]): Record<string, Record<string, readonly string[]>> {
   return Object.fromEntries(fields.flatMap(field => typeof field !== 'string' && 'list' in field && field.children ? [[field.key, field.children]] : []))
+}
+
+/** Keys edited as rows, mapped to the columns picked from a menu. */
+export function listChoicesOf(fields: readonly EntryField[]): Record<string, Record<string, readonly FieldChoice[]>> {
+  return Object.fromEntries(fields.flatMap(field => typeof field !== 'string' && 'list' in field && field.choices ? [[field.key, field.choices]] : []))
 }
 
 /** The key that lists gallery image keys, if the collection has one. */
