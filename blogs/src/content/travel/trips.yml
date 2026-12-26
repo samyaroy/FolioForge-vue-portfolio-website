@@ -281,6 +281,8 @@ trips:
       - Kolkata
       - { name: Chandigarh, mode: flight, via: Delhi }
       - { name: Ropar, mode: car, note: IIT Ropar campus }
+    mapView: city
+    cityMap: { place: Rupnagar, region: Punjab, lat: 30.9688, lng: 76.5261, radius: 5 }
     summary: QAZ
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/ropar-aivs-iitrpr.webp
     tags: [Bootcamp]
