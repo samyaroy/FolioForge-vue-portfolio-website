@@ -160,6 +160,16 @@ subjects:
         distributor: " NPTEL Swayam [ARPIT-2018] X University of Calcutta"
         link: https://youtu.be/EDianzxuYkA?si=oMgtqj9lcW-bISHP
 
+  - title: "Multivariate Analysis"
+    materials:
+      - title: "Multivariate Analysis: Interactive Learning"
+        description: "Interactive examples of multivariate analysis in real life"
+        meta: "Tutorial"
+        instructor: "Prof. (Dr.) T. M. Jacob"
+        distributor: "Professor, Department of Statistics, Rajagiri College of Social Sciences (Autonomous), Kalamassery, Cochin, Kerala, India"
+        logo: mdi-lightbulb-on-outline
+        link: https://tmjacob.github.io/multivariate-analysis-in-real-life/
+
   - title: "Machine Learning"
     materials:
       - title: "Machine Learning Techniques"
@@ -260,11 +270,6 @@ explore:
         description: "Visualising temporal patterns of activity across projects using the rhythm package in R."
         speciality: "Data Visualisation"
         incharge: "Romain François"
-
-      - label: "Multivariate Analysis: Interactive Learning"
-        url: https://tmjacob.github.io/multivariate-analysis-in-real-life/
-        description: "Interactive examples of multivariate analysis in real life"
-        incharge: "Prof. (Dr.) T. M. Jacob"
 
   - group: "Random Rabbit Holes"
     links:
