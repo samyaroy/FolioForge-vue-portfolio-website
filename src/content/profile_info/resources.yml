@@ -295,8 +295,7 @@ explore:
 
       - label: "Multivariate Analysis: Interactive Learning"
         url: https://tmjacob.github.io/multivariate-analysis-in-real-life/
-        description: "Interactive examples of multivariate analysis in real life, from the Department of Statistics, Rajagiri College of Social Sciences (Autonomous), Kalamassery, Cochin, Kerala, India."
-        incharge: "Prof. (Dr.) T. M. Jacob"
+        description: "Interactive examples of multivariate analysis in real life, created by `Prof. (Dr.) T. M. Jacob`, Professor, Department of Statistics, Rajagiri College of Social Sciences (Autonomous), Kalamassery, Cochin, Kerala, India."
 
   - group: "Random Rabbit Holes"
     links:
