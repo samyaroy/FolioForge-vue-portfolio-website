@@ -69,6 +69,7 @@
   z-index: 50;
   display: flex;
   width: var(--sidebar-width);
+  transition: transform 180ms ease, visibility 180ms;
   flex-direction: column;
   border-right: 1px solid #1f3448;
   background: #0e1c29;
@@ -187,6 +188,7 @@
 }
 .topbar-leading, .topbar-actions { display: flex; min-width: 0; align-items: center; gap: 10px; }
 .menu-button { display: none; color: var(--foreground); }
+.sidebar-toggle:hover { background: var(--accent); }
 .search-trigger, .branch-label {
   display: flex;
   height: 34px;
@@ -784,8 +786,18 @@ tbody tr:hover { background: #f9fbfd; }
 
 .sidebar-backdrop { position: fixed; inset: 0; z-index: 45; border: 0; background: rgb(7 17 26 / 48%); }
 
+/* The desktop preference never overrides the mobile drawer. */
+@media (width > 800px) {
+  .sidebar-backdrop { display: none; }
+  .workspace { transition: padding-left 180ms ease; }
+  .admin-shell[data-sidebar-collapsed="true"] .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .admin-shell[data-sidebar-collapsed="true"] .workspace { padding-left: 0; }
+  .admin-shell[data-sidebar-collapsed="true"] .content-area:has(.cv-builder) { width: 100%; }
+}
+
 @media (max-width: 1040px) {
   .branch-label { display: none; }
+  .search-trigger { min-width: 0; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
   .metric:nth-child(4) { border-top: 1px solid var(--border); }
@@ -795,8 +807,9 @@ tbody tr:hover { background: #f9fbfd; }
 }
 
 @media (max-width: 800px) {
-  .sidebar { transform: translateX(-100%); transition: transform 180ms ease; }
-  .sidebar-open { transform: translateX(0); }
+  .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar-open { transform: translateX(0); visibility: visible; }
+  .sidebar-toggle { display: none; }
   .workspace { padding-left: 0; }
   .menu-button { display: inline-grid; }
   .sidebar-brand > .icon-button { display: inline-grid; }

@@ -27,7 +27,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
   return (
     <>
       {isOpen && <IconButton variant="bare" size="none" className="sidebar-backdrop" label="Close navigation" onClick={onClose} />}
-      <aside className={cn('sidebar', isOpen && 'sidebar-open')}>
+      <aside id="admin-sidebar" className={cn('sidebar', isOpen && 'sidebar-open')}>
         <div className="sidebar-brand">
           <NavLink to="/" className="brand-link" aria-label="Samyabrata Roy admin home" onClick={onClose}>
             <img src="/profile-icon.png" alt="" className="brand-avatar" />
