@@ -2,7 +2,7 @@
 title: Markdown features 
 date: 2026-06-10
 description: Tables, task lists, code blocks, and other GFM niceties.
-cover: /hero.jpg
+cover: /hero.webp
 tags: [markdown, reference]
 draft: false
 ---

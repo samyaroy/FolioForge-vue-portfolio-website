@@ -46,7 +46,7 @@
 
 <script setup>
 import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
-import posterIcon from '@/assets/icons/poster-by-flaticon-blue.png'
+import posterIcon from '@/assets/icons/poster-by-flaticon-blue.webp'
 defineProps({
   posters: {
     type: Array,
