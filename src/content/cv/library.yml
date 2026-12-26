@@ -47,6 +47,97 @@ entries:
     location: Chennai, TN
     subtitle: Founder, Club Administrator
     period: 2023 - 2026
+  - ref: ""
+    id: fs-faq-portal
+    title: Crowd-Sourced FAQ Portal
+    subtitle: ""
+    tech: MongoDB, Express, React, Node.js, TypeScript
+    context: Vicharanashala Lab for Educational Design, IIT Ropar
+    link: https://github.com/vicharanashala/cs9
+    link_label: "Repo: cs9"
+    location: ""
+    period: May 2026 - Jun 2026
+    coursework: ""
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-mentor-connect
+    title: Mentor Connect
+    subtitle: ""
+    tech: FastAPI, PostgreSQL, React, TypeScript
+    context: Software Engineering project, BS in Data Science and Applications, Indian Institute of Technology Madras
+    link: ""
+    link_label: ""
+    location: ""
+    period: Sep 2026 - Dec 2026
+    coursework: ""
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-msc
+    title: University of Calcutta
+    subtitle: M.Sc. in Statistics
+    tech: ""
+    context: ""
+    link: ""
+    link_label: ""
+    location: Kolkata, WB
+    period: 2026 - Present
+    coursework: ""
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-bs
+    title: Indian Institute of Technology Madras
+    subtitle: BS in Data Science and Applications
+    tech: ""
+    context: ""
+    link: ""
+    link_label: ""
+    location: Chennai, TN
+    period: 2022 - Present
+    coursework: "Modern App Development I & II, Software Engineering"
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-bsc
+    title: Sister Nivedita University
+    subtitle: B.Sc. (Hons.) in Statistics
+    tech: ""
+    context: ""
+    link: ""
+    link_label: ""
+    location: Kolkata, WB
+    period: 2022 - 2025
+    coursework: ""
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-audio
+    title: MessyMashup — Music Genre Classification
+    subtitle: ""
+    tech: Compared four PyTorch classifiers on noisy audio mashups.
+    context: ""
+    link: https://github.com/22f2001443/MessyMashup-dl-genai-peoject
+    link_label: "Repo: MessyMashup"
+    location: ""
+    period: Jan 2026 - Apr 2026
+    coursework: ""
+    short_title: ""
+    short_context: ""
+  - ref: ""
+    id: fs-nlp
+    title: Political Comment Classification
+    subtitle: ""
+    tech: Compared TF-IDF classifiers on imbalanced Reddit comments.
+    context: ""
+    link: https://github.com/22f2001443/Comment-Category-Prediction-MLP_P-t1_2026
+    link_label: "Repo: NLP"
+    location: ""
+    period: Jan 2026 - Apr 2026
+    coursework: ""
+    short_title: ""
+    short_context: ""
 
 bullets:
   # Associate Software Developer, IDEAS-TIH
@@ -155,6 +246,58 @@ bullets:
   - id: chi-reading-group
     ref: chi-square
     text: Initiated a collaborative research paper reading group with RaSoR (Research Society of IITM BS Degree) to encourage peers to explore the field of statistics and engage with recent studies and developments
+  - id: fs-api
+    ref: home/experience#ideas-tih-asd
+    kind: ""
+    text: Developed backend APIs and automated data ingestion into a **MinIO** data lake for FASAL 2.0.
+  - id: fs-dashboard
+    ref: home/experience#ideas-tih-asd
+    kind: ""
+    text: Cached dashboard requests with **TanStack Query** and used feature flags to roll out features by user role.
+  - id: fs-forecast
+    ref: home/experience#ideas-tih-asd
+    kind: ""
+    text: Integrated TabPFN, panel OLS, ARIMAX and random forests into one forecasting pipeline.
+  - id: fs-mentor
+    ref: home/experience#ideas-tih-asd
+    kind: ""
+    text: Mentored **13 interns** across four data science projects in the spring and summer 2026 cohorts.
+  - id: fs-faq-admin
+    ref: fs-faq-portal
+    kind: ""
+    text: Integrated admin approvals and a tool for publishing resolved community questions as curated FAQs.
+  - id: fs-faq-filter
+    ref: fs-faq-portal
+    kind: ""
+    text: Fixed empty leaderboards by filtering users by role in **MongoDB** before selecting the top users.
+  - id: fs-faq-checks
+    ref: fs-faq-portal
+    kind: ""
+    text: Added TypeScript checks, backend linting and pre-commit checks for staged frontend and backend files.
+  - id: fs-mentor-api
+    ref: fs-mentor-connect
+    kind: ""
+    text: Designed the **FastAPI** and **PostgreSQL** backend for students to find alumni mentors and book sessions.
+  - id: fs-quiz
+    ref: projects-publications/minor#quiz-pilot
+    kind: ""
+    text: Built role-based dashboards in Vue and Flask and scheduled reminders with Celery and Redis.
+  - id: fs-mashup
+    ref: projects-publications/research#messymashup
+    kind: ""
+    text: Generated noisy audio mashups on the fly and compared four **PyTorch** genre classifiers using the same spectrogram inputs.
+  - id: fs-reddit
+    ref: projects-publications/research#reddit-classification
+    kind: ""
+    text: Built a **TF-IDF** pipeline and compared logistic regression, random forests and XGBoost on imbalanced classes.
+  - id: fs-intern-api
+    ref: home/experience#ideas-tih-intern
+    kind: ""
+    text: Built REST APIs with **FastAPI** and responsive interfaces with **React**, Tailwind CSS and Material UI.
+  - id: fs-intern-report
+    ref: home/experience#ideas-tih-intern
+    kind: ""
+    text: Automated quarterly report generation and integrated the workflow into production.
 
 summaries:
   - id: profile
@@ -165,6 +308,8 @@ summaries:
     ml: Applied machine learning developer with experience in statistical modelling, machine learning, and production-oriented data workflows. Built forecasting pipelines, analytical APIs, and real-world ML solutions across applied research environments, with work spanning time-series forecasting, NLP, and deep learning. Interested in developing robust, scalable machine learning systems for real-world decision support.
     research-ml: Statistics graduate and data science student with experience in machine learning, statistical modelling, and applied research projects across academic and interdisciplinary settings. Worked on data preprocessing, predictive modelling, and experimental analysis in forecasting, NLP, and deep learning tasks, with interest in statistical learning and research involving complex real-world datasets.
     stats: Statistics graduate with experience in statistical modelling, quantitative analysis, and applied research projects across academic and interdisciplinary settings. Worked on data preprocessing, regression, non-parametric inference, and predictive modelling, with interest in statistical learning and research involving complex real-world datasets.
+  - id: fs-profile
+    text: Full-stack developer with a background in statistics and experience building React dashboards, Python APIs and data pipelines for India’s National Platform for Crop Yield Forecasting.
 
 skills:
   - id: languages
@@ -192,6 +337,18 @@ skills:
     label: Others
     text: Git, Apache Iceberg, Web Scraping
     academic: Git, Apache Iceberg
+  - id: fs-languages
+    label: Languages
+    text: Python, JavaScript, TypeScript, SQL, PHP
+  - id: fs-frontend
+    label: Frontend
+    text: React, Vue.js, TanStack Query, Tailwind CSS, Material UI, Bootstrap
+  - id: fs-backend
+    label: Backend
+    text: FastAPI, Flask, Node.js, Express, Laravel, Celery
+  - id: fs-data-tools
+    label: Data and tools
+    text: PostgreSQL, MySQL, MongoDB, Redis, SQLite, MinIO, Git, ESLint
 
 interests:
   - id: nonparametric

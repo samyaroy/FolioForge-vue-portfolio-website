@@ -14,7 +14,7 @@ presets:
     drive:
       - folder: 4_Consolidated
       - folder: 4_Consolidated
-        name: "SamyabrataRoy - 22F2001443 -  IITM BS"   # IIT Madras placement's naming
+        name: "SamyabrataRoy - 22F2001443 -  IITM BS" # IIT Madras placement's naming
     template: resume-v1
     pages: 2
     header: [ phone, gmail, website, linkedin, github ]
@@ -145,27 +145,31 @@ presets:
     header: [ phone, gmail, website, linkedin, github ]
     sections:
       - kind: summary
-        items: [ profile ]
+        items: [ fs-profile ]
       - kind: experience
         items:
           - ref: home/experience#ideas-tih-asd
-            bullets: [ npcyf-lead, npcyf-models, npcyf-pipeline, npcyf-dashboard ]
+            bullets: [ fs-api, fs-dashboard, fs-forecast, fs-mentor ]
           - ref: home/experience#ideas-tih-intern
-            bullets: [ fasal-lead, imd-scraping, quarterly-reports, fastapi-react ]
-      - kind: education
-        items: [ home/education#msc-cu, home/education#bs-iitm, home/education#bsc-snu ]
+            bullets: [ fs-intern-api, fs-intern-report ]
       - kind: projects
-        items:
-          - ref: projects-publications/technical#doctor-vaahaan
-            bullets: [ dv-fullstack, dv-booking, dv-seo ]
-          - ref: projects-publications/minor#quiz-pilot
-            bullets: [ qp-rbac, qp-admin, qp-analytics, qp-reminders, qp-performance ]
-          - ref: projects-publications/research#reddit-classification
-            bullets: [ reddit-data, reddit-pipeline ]
+        items: [ { ref: fs-faq-portal, bullets: [ fs-faq-admin, fs-faq-filter, fs-faq-checks ] }, { ref: fs-mentor-connect, bullets: [ fs-mentor-api ] }, { ref: projects-publications/minor#quiz-pilot, bullets: [ fs-quiz ] } ]
+        title: Full-Stack Projects
       - kind: skills
-        items: [ languages, web-development, machine-learning, databases, others ]
-      - kind: interests
-        items: [ ml, dl, nlp, nonparametric, data-engineering, cryptology ]
+        items:
+          - fs-languages
+          - fs-frontend
+          - fs-backend
+          - fs-data-tools
+      - kind: education
+        items: [ { ref: fs-msc, bullets: [] }, { ref: fs-bs, bullets: [] }, { ref: fs-bsc, bullets: [] } ]
+      - kind: projects
+        title: Other Projects
+        items:
+          - ref: fs-audio
+            bullets: []
+          - ref: fs-nlp
+            bullets: []
 
   - id: corporate-ml
     name: Corporate CV (Machine Learning)
