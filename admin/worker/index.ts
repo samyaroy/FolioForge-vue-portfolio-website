@@ -2,6 +2,7 @@ import type { JWTVerifyGetKey } from 'jose'
 import { authenticate } from './auth/access.ts'
 import { protectMutation } from './auth/csrf.ts'
 import { securityConfig } from './config.ts'
+import { enginePolicy, engineResponse, isEnginePath } from './cvEngine.ts'
 import { HttpError, json, secureResponse } from './http.ts'
 import { apiResponse } from './routes/api.ts'
 import type { WorkerEnv } from './types.ts'
@@ -37,6 +38,7 @@ export function createAdminWorker(keys?: JWTVerifyGetKey) {
         if (!['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) throw new HttpError(405, 'method_not_allowed')
         if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return secureResponse(await apiResponse(request, env, config, identity))
         if (request.method !== 'GET' && request.method !== 'HEAD') throw new HttpError(405, 'method_not_allowed')
+        if (isEnginePath(url.pathname)) return secureResponse(await engineResponse(request, env), { policy: enginePolicy(config.origin) })
         return secureResponse(await env.ASSETS.fetch(request))
       } catch (error) {
         const denial = logDenial(request, error)

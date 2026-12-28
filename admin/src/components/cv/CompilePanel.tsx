@@ -5,7 +5,7 @@ import { BuildOutline } from '@/components/cv/BuildOutline'
 import { PdfPreview } from '@/components/cv/PdfPreview'
 import { Button, IconButton, SwitchField } from '@/components/form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { COMPILE_UNAVAILABLE } from '@/cv/compile/compiler'
+import { downloadablePdf } from '@/cv/compile/compiler'
 import type { BuildInput } from '@/cv/schema'
 import type { CompileMode, useCvCompile } from '@/hooks/useCvCompile'
 import { downloadBytes } from '@/lib/download'
@@ -28,8 +28,9 @@ type CompilePanelProps = {
  */
 export function CompilePanel({ compile, mode, onModeChange, canCompile, filename, budget, outline, onGoToLine }: CompilePanelProps) {
   const [tab, setTab] = useState('pdf')
-  const { result, running, outdated, error, available } = compile
+  const { result, running, outdated, error, compiler } = compile
   const pdf = result?.pdf ?? null
+  const download = downloadablePdf(compile, canCompile)
   const problems = result ? result.parsed.errors.length : 0
   const notes = result ? result.parsed.warnings.length + result.parsed.boxes.length : 0
   const goTo = (line: number) => onGoToLine(line)
@@ -39,14 +40,14 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
       <div className="cv-panel-heading">
         <div>
           <span>Preview</span>
-          <h2>{running ? 'Compiling…' : result ? status(result.parsed.pages, pdf) : available ? 'Not compiled yet' : 'Compiling unavailable'}</h2>
+          <h2>{running ? 'Compiling…' : result ? status(result.parsed.pages, pdf) : 'Not compiled yet'}</h2>
         </div>
         <div className="cv-panel-actions">
-          <SwitchField label="Auto" checked={mode === 'auto'} disabled={!available} onChange={on => onModeChange(on ? 'auto' : 'manual')} fieldClassName="cv-auto-switch" />
-          <Button size="sm" disabled={!available || !canCompile || (running && mode === 'auto')} onClick={compile.compile} title="Recompile (⌘/Ctrl+Enter)">
+          <SwitchField label="Auto" checked={mode === 'auto'} onChange={on => onModeChange(on ? 'auto' : 'manual')} fieldClassName="cv-auto-switch" />
+          <Button size="sm" disabled={!canCompile || (running && mode === 'auto')} onClick={compile.compile} title="Recompile (⌘/Ctrl+Enter)">
             {running ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Play aria-hidden="true" />}Recompile
           </Button>
-          <IconButton label="Download PDF" variant="outline" disabled={!pdf} onClick={() => pdf && downloadBytes(`${filename}.pdf`, pdf)}><Download /></IconButton>
+          <IconButton label="Download PDF" variant="outline" disabled={!download} onClick={() => download && downloadBytes(`${filename}.pdf`, download)}><Download /></IconButton>
         </div>
       </div>
 
@@ -62,7 +63,7 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
         </TabsList>
 
         <TabsContent value="pdf">
-          {!available && <p className="cv-preview-note">{COMPILE_UNAVAILABLE}</p>}
+          {running && !result && compiler.slowStart && <p className="cv-preview-note">{compiler.slowStart}</p>}
           {error && <p className="cv-preview-note cv-preview-note-error"><TriangleAlert aria-hidden="true" />{error}</p>}
           {result?.outcome === 'errors' && (
             <p className="cv-preview-note cv-preview-note-error">
@@ -78,7 +79,7 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
         <TabsContent value="logs">
           {result
             ? <BuildLog result={result} budget={budget} onGoToLine={goTo} />
-            : <p className="cv-preview-note">{available ? 'The log appears after the first compile.' : COMPILE_UNAVAILABLE}</p>}
+            : <p className="cv-preview-note">The log appears after the first compile.</p>}
         </TabsContent>
         <TabsContent value="outline">
           {outline
@@ -87,7 +88,14 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
         </TabsContent>
       </Tabs>
 
-      {compile.label && result && <p className="cv-panel-foot">Compiled by {compile.label}</p>}
+      {result && (
+        <p className="cv-panel-foot">
+          <span>
+            Compiled by {compiler.label}
+            {compiler.source && <> (<a href={compiler.source.licenseUrl} target="_blank" rel="noreferrer">{compiler.source.license}</a>, <a href={compiler.source.url} target="_blank" rel="noreferrer">source</a>)</>}
+          </span>
+        </p>
+      )}
     </section>
   )
 }
