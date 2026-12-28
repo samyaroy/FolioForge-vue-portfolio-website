@@ -1,11 +1,11 @@
 <template>
   <header
-    class="sticky top-0 z-50 bg-white flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf3] px-4 sm:px-6 md:px-10 py-4">
+    class="sticky top-0 z-50 bg-white flex items-center justify-between whitespace-nowrap border-b border-solid border-b-hairline px-4 sm:px-6 md:px-10 py-4">
     <!-- Logo/Brand. `min-w-0` + `truncate` so a long name yields to the
          hamburger instead of pushing it off a narrow screen. -->
     <div class="flex min-w-0 items-center gap-2 sm:gap-4 text-base_black">
       <div class="size-4 shrink-0">
-        <img src="/profile-icon.png" alt="Profile Icon" class="w-full h-full object-cover rounded-full" />
+        <img src="/profile-icon.png" alt="Profile Icon" class="w-full h-full object-cover rounded-full dark:invert" />
       </div>
       <router-link
         to="/"
@@ -15,7 +15,7 @@
     </div>
 
     <!-- Navigation Links -->
-    <div class="flex shrink-0 justify-end gap-8">
+    <div class="flex shrink-0 items-center justify-end gap-1 md:gap-6">
       <div class="hidden md:flex items-center gap-9">
         <router-link to="/" class="nav-link" active-class="active-link">
           Home
@@ -53,11 +53,15 @@
         </a>
       </div>
 
+      <!-- One toggle for every width: last in the desktop nav, and next to the
+           hamburger on a phone so it is never hidden inside the drawer. -->
+      <ThemeToggle />
+
       <!-- Mobile Menu Button -->
       <button class="md:hidden flex items-center justify-center w-10 h-10 transition-colors duration-200"
         @click="drawer = !drawer">
 
-        <v-icon color="black" size="24">
+        <v-icon class="text-black" size="24">
           mdi-menu
         </v-icon>
 
@@ -134,6 +138,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import config from "@/content/profile_info/site"
 import { isFeatureEnabled } from '@/config/featureFlags'
 

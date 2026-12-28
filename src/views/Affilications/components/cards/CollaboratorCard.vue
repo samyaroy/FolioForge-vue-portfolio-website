@@ -15,7 +15,7 @@
           rel="noopener noreferrer"
           :aria-label="profile.label"
           :title="profile.label"
-          class="ml-1.5 inline-flex items-center align-[-0.125em] text-[#4e7397] transition-colors duration-200 hover:text-[#1980e6]"
+          class="ml-1.5 inline-flex items-center align-[-0.125em] text-steel transition-colors duration-200 hover:text-brand"
         ><v-icon v-if="profile.linkedin" size="16">mdi-linkedin</v-icon><AnimatedIcon v-else name="external-link" :size="13" /></a>
       </h3>
       <span v-if="collaborator.period" class="text-sm text-gray-500 whitespace-nowrap">
@@ -27,11 +27,11 @@
       <span v-if="role" class="font-medium text-slate-700">{{ role }}</span>
       <!-- One icon for all of them; several organisations read as a list. -->
       <span v-if="affiliations.length" class="inline-flex items-start gap-1 text-gray-600">
-        <v-icon size="16" class="mt-0.5 text-[#4e7397]">mdi-domain</v-icon>
+        <v-icon size="16" class="mt-0.5 text-steel">mdi-domain</v-icon>
         <span>{{ affiliations.join(' · ') }}</span>
       </span>
       <span v-if="collaborator.location" class="inline-flex items-center gap-1 text-gray-500">
-        <v-icon size="16" class="text-[#4e7397]">mdi-map-marker</v-icon>
+        <v-icon size="16" class="text-steel">mdi-map-marker</v-icon>
         {{ collaborator.location }}
       </span>
     </div>
@@ -39,7 +39,7 @@
     <!-- A dot between titles, since some titles carry their own commas. A title
          that has a card elsewhere on the site links to it; the rest stay text. -->
     <p v-if="projects.length" class="text-sm text-gray-600">
-      <span class="text-[#0e141b]">Projects/Papers:</span><template v-for="(project, index) in projects" :key="`${index}-${project.title}`">{{ index ? ' · ' : ' ' }}<RouterLink v-if="project.to" :to="project.to" class="text-[#1980e6] hover:underline">{{ project.title }}</RouterLink><span v-else>{{ project.title }}</span></template>
+      <span class="text-base_black">Projects/Papers:</span><template v-for="(project, index) in projects" :key="`${index}-${project.title}`">{{ index ? ' · ' : ' ' }}<RouterLink v-if="project.to" :to="project.to" class="text-brand hover:underline">{{ project.title }}</RouterLink><span v-else>{{ project.title }}</span></template>
     </p>
   </article>
 </template>

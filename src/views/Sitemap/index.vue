@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-[#eef3f8] py-8">
+  <div class="min-h-screen bg-panel py-8">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <div class="mb-12">
-        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+        <h1 class="text-3xl sm:text-4xl font-black text-base_black tracking-[-0.033em]"
           :class="{ 'mb-4': showPageDescription }">
           <v-icon size="0.9em" class="mr-2 align-[-0.08em]">mdi-sitemap-outline</v-icon>
           Sitemap
@@ -20,7 +20,7 @@
           :key="group.title"
           class="mb-8 break-inside-avoid border-t border-slate-300 pt-4"
         >
-          <h2 class="flex items-baseline gap-2 text-lg font-bold text-[#0e141b]">
+          <h2 class="flex items-baseline gap-2 text-lg font-bold text-base_black">
             <v-icon size="20" class="text-slate-500">{{ group.icon }}</v-icon>
             {{ group.title }}
             <span class="text-sm font-medium text-slate-400">{{ group.entries.length }}</span>
@@ -62,7 +62,7 @@ defineOptions({
 })
 
 const ENTRY_LINK_CLASS =
-  'text-sm font-medium text-[#0e141b] transition-colors duration-200 hover:text-[#1980e6]'
+  'text-sm font-medium text-base_black transition-colors duration-200 hover:text-brand'
 
 const pageDescription = descriptions.sitemap
 const showPageDescription = isPageDescriptionEnabled('sitemap')

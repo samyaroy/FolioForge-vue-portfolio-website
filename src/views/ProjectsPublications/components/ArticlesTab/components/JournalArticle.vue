@@ -7,8 +7,8 @@
       :aria-label="isSectionCollapsed ? 'Expand journal articles section' : 'Collapse journal articles section'"
       @click="isSectionCollapsed = !isSectionCollapsed"
     >
-      <h2 class="text-2xl font-bold text-[#0e141b]">Journal Articles</h2>
-      <v-icon class="text-[#0e141b]">
+      <h2 class="text-2xl font-bold text-base_black">Journal Articles</h2>
+      <v-icon class="text-base_black">
         {{ isSectionCollapsed ? 'mdi-unfold-more-horizontal' : 'mdi-unfold-less-horizontal' }}
       </v-icon>
     </button>
@@ -36,7 +36,7 @@
           </div>
           <div class="min-w-0 flex-1">
             <div class="mb-2 flex items-start justify-between gap-4">
-              <h3 class="min-w-0 text-lg font-semibold text-[#0e141b]">
+              <h3 class="min-w-0 text-lg font-semibold text-base_black">
                 {{ article.title }}
                 <span v-if="getArticleLabel(article)"
                   class="inline-block ml-3 px-3 py-1 text-xs font-medium bg-[#1980e6] text-white rounded-full">
@@ -74,7 +74,7 @@
                     :href="getArticleDocumentLink(article)"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1980e6] text-[#1980e6] transition hover:bg-[#1980e6] hover:text-white"
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1980e6] text-brand transition hover:bg-[#1980e6] hover:text-white"
                     aria-label="Open article link"
                     @click.stop
                   >
@@ -103,7 +103,7 @@
 
               <div class="ml-auto shrink-0 text-right">
                 <a v-if="article.cred_link" :href="article.cred_link" target="_blank" rel="noopener noreferrer"
-                  class="text-[#1980e6] hover:underline text-sm shrink-0">
+                  class="text-brand hover:underline text-sm shrink-0">
                   Read More <span v-if="article.link && article.link !== article.cred_link">(Archived copy)</span> ->
                 </a>
               </div>

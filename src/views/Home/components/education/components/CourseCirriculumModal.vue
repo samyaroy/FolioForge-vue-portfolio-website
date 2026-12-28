@@ -5,8 +5,8 @@
       <div class="px-4 sm:px-6 pt-5 pb-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[#0e141b] text-lg font-bold leading-tight">Course Curriculum</p>
-            <p v-if="degreeName || category" class="text-[#4e7397] text-sm mt-0.5">
+            <p class="text-base_black text-lg font-bold leading-tight">Course Curriculum</p>
+            <p v-if="degreeName || category" class="text-steel text-sm mt-0.5">
               <span v-if="category">{{ category }}</span>
               <v-icon v-if="category && degreeName" size="6" class="mx-1.5">mdi-circle</v-icon>
               <span v-if="degreeName">{{ degreeName }}</span>
@@ -23,7 +23,7 @@
       <!-- Course sections -->
       <v-card-text class="px-4 sm:px-6 py-4 overflow-y-auto" style="max-height: 62vh;">
         <div v-for="(courses, section) in sections" :key="section" class="mb-6 last:mb-0">
-          <p class="text-[#4e7397] text-[11px] font-semibold uppercase tracking-widest mb-2">
+          <p class="text-steel text-[11px] font-semibold uppercase tracking-widest mb-2">
             {{ formatSection(section) }}
           </p>
           <!-- Two columns inside a 90vw dialog gives each course ~140px on a

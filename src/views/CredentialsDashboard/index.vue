@@ -4,7 +4,7 @@
       <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div class="flex flex-wrap items-center gap-3">
-            <h1 class="text-3xl font-black text-[#0e141b] sm:text-4xl">
+            <h1 class="text-3xl font-black text-base_black sm:text-4xl">
               Credentials Dashboard
             </h1>
             <div class="inline-flex shrink-0 items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold uppercase text-slate-900">
@@ -19,7 +19,7 @@
 
         <div class="grid grid-cols-3 gap-3 text-center sm:min-w-[360px]">
           <div class="rounded-lg border border-slate-200 bg-white px-3 py-3 shadow-sm">
-            <div class="text-2xl font-black text-[#0e141b]">{{ rows.length }}</div>
+            <div class="text-2xl font-black text-base_black">{{ rows.length }}</div>
             <div class="text-xs font-semibold uppercase text-slate-500">Total</div>
           </div>
           <div class="rounded-lg border border-slate-200 bg-white px-3 py-3 shadow-sm">
@@ -100,7 +100,7 @@
                 rel="noopener noreferrer"
                 :title="link.label"
                 :aria-label="`Open ${link.label} for ${item.item}`"
-                class="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-[#1980e6]/20 bg-[#1980e6]/5 text-[#126ab5] transition hover:border-[#1980e6]/40 hover:bg-[#1980e6]/10 hover:text-[#0e141b]"
+                class="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-[#1980e6]/20 bg-[#1980e6]/5 text-[#126ab5] transition hover:border-[#1980e6]/40 hover:bg-[#1980e6]/10 hover:text-base_black"
               >
                 <v-icon size="14">mdi-open-in-new</v-icon>
               </a>
@@ -207,7 +207,7 @@ watch([query, filter], () => {
 .credentials-search :deep(.v-field) {
   min-height: 44px;
   border-radius: 8px;
-  color: #0f172a;
+  color: rgb(var(--slate-900));
 }
 
 .credentials-search :deep(.v-field__input) {
@@ -218,7 +218,7 @@ watch([query, filter], () => {
 }
 
 .credentials-search :deep(.v-field--focused .v-field__outline) {
-  color: #1980e6;
+  color: rgb(var(--brand));
 }
 
 /* Vuetify's table chrome, restyled to the slate/#1980e6 palette the rest of
@@ -232,8 +232,8 @@ watch([query, filter], () => {
 
 .credentials-table :deep(thead th) {
   height: 44px;
-  background: #f1f5f9 !important;
-  color: #475569 !important;
+  background: rgb(var(--slate-100)) !important;
+  color: rgb(var(--slate-600)) !important;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -242,22 +242,22 @@ watch([query, filter], () => {
 }
 
 .credentials-table :deep(tbody td) {
-  border-bottom: 1px solid #f1f5f9 !important;
+  border-bottom: 1px solid rgb(var(--slate-100)) !important;
   padding-top: 0.5rem !important;
   padding-bottom: 0.5rem !important;
   font-size: 0.875rem;
-  color: #0f172a;
+  color: rgb(var(--slate-900));
   overflow-wrap: anywhere;
 }
 
 .credentials-table :deep(tbody tr:hover) {
-  background: #f8fafc;
+  background: rgb(var(--slate-50));
 }
 
 .credentials-table :deep(.v-data-table-footer) {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgb(var(--slate-200));
   font-size: 0.8125rem;
-  color: #475569;
+  color: rgb(var(--slate-600));
 }
 
 .dashboard-filter-button {
@@ -266,7 +266,7 @@ watch([query, filter], () => {
   border-radius: 6px;
   background: transparent;
   padding: 0.45rem 0.75rem;
-  color: #475569;
+  color: rgb(var(--slate-600));
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.25rem;
@@ -281,8 +281,8 @@ watch([query, filter], () => {
 .dashboard-filter-button:focus-visible {
   border: 0;
   outline: 0;
-  background: #f1f5f9;
-  color: #0e141b;
+  background: rgb(var(--slate-100));
+  color: rgb(var(--ink));
   box-shadow: none;
 }
 

@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8">
       <!-- Page Header -->
       <div class="text-center mb-12">
-        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+        <h1 class="text-3xl sm:text-4xl font-black text-base_black tracking-[-0.033em]"
           :class="{ 'mb-4': showPageDescription }">
           Co-curricular Activities
         </h1>
@@ -15,8 +15,8 @@
       <div class="max-w-[1280px] mx-auto space-y-8">
         <!-- Leadership Component -->
         <div class="bg-white rounded-lg shadow-sm p-4 sm:p-8 text-sm">
-          <h2 class="text-2xl font-bold text-[#0e141b] mb-6 flex items-center">
-            <svg class="w-6 h-6 mr-3 text-[#1980e6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <h2 class="text-2xl font-bold text-base_black mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
               </path>
@@ -32,8 +32,8 @@
 
         </div>
         <div v-if="showVolunteeringSection" class="bg-white rounded-lg shadow-sm p-4 sm:p-8">
-          <h2 class="text-2xl font-bold text-[#0e141b] mb-6 flex items-center">
-            <svg class="w-6 h-6 mr-3 text-[#1980e6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <h2 class="text-2xl font-bold text-base_black mb-6 flex items-center">
+            <svg class="w-6 h-6 mr-3 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
               </path>

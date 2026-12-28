@@ -5,8 +5,8 @@
       <div class="px-6 pt-5 pb-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[#0e141b] text-lg font-bold leading-tight">Get credited</p>
-            <p class="text-[#4e7397] text-sm mt-0.5">Worked on one of these projects? Tell me where your name should link.</p>
+            <p class="text-base_black text-lg font-bold leading-tight">Get credited</p>
+            <p class="text-steel text-sm mt-0.5">Worked on one of these projects? Tell me where your name should link.</p>
           </div>
           <v-btn icon variant="text" density="compact" aria-label="Close" @click="isOpen = false">
             <v-icon size="20">mdi-close</v-icon>

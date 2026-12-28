@@ -8,6 +8,19 @@
          stamped per route at build time by scripts/seo-build.ts. The
          title below is the dev-server fallback. -->
     <title>Samyabrata Roy - Portfolio</title>
+    <!-- Sets the theme before the first paint, so a reload in dark mode does not
+         flash white while the app loads. src/utils/theme.ts owns it afterwards;
+         the storage key must match. -->
+    <script>
+      (function () {
+        var stored = null
+        try { stored = localStorage.getItem('theme') } catch (e) {}
+        var dark = stored === 'dark' ||
+          (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

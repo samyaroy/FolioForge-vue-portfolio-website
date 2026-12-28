@@ -11,10 +11,10 @@
            (stacked under the link below `sm`). -->
       <div class="w-[70%] sm:w-[80%] py-2 px-3 sm:pl-6 sm:pr-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
         <div class="min-w-0 flex-1">
-          <p class="text-sm text-[#4e7397]">
+          <p class="text-sm text-steel">
             View my verified badges on
             <a :href="profileUrl" target="_blank" rel="noopener noreferrer"
-              class="text-[#1980e6] font-medium underline hover:text-[#126ab5]">Credly</a>
+              class="text-brand font-medium underline hover:text-[#126ab5]">Credly</a>
           </p>
           <ul v-if="summary?.issuers.length" class="credly-readout mt-1.5 flex flex-wrap gap-1" aria-label="Badge issuers">
             <li v-for="issuer in summary.issuers" :key="issuer.name" class="credly-issuer">
@@ -99,13 +99,13 @@ onMounted(async () => {
   flex-shrink: 0;
   align-items: center;
   gap: 0.75rem;
-  color: #0e141b;
+  color: rgb(var(--ink));
   font-weight: 500;
   border-radius: 0.25rem;
 }
 
 .credly-stats:hover {
-  color: #0e141b;
+  color: rgb(var(--ink));
 }
 
 .credly-stats:focus-visible {
@@ -123,7 +123,7 @@ onMounted(async () => {
 
 .credly-count {
   min-width: 2ch;
-  color: #1980e6;
+  color: rgb(var(--brand));
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
@@ -162,7 +162,7 @@ onMounted(async () => {
 
 .credly-updated {
   margin-top: 0.25rem;
-  color: #4e7397;
+  color: rgb(var(--steel));
   font-size: 0.5625rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -194,7 +194,24 @@ onMounted(async () => {
 .credly-issuer-count {
   padding-left: 0.3125rem;
   border-left: 1px solid #cfe0f5;
-  color: #0e141b;
+  color: rgb(var(--ink));
   font-variant-numeric: tabular-nums;
+}
+:global(html.dark .credly-stats:hover .credly-count) {
+  color: rgb(var(--brand-deep));
+}
+
+:global(html.dark .credly-stats) {
+  border-color: rgb(var(--slate-200));
+}
+
+:global(html.dark .credly-issuer) {
+  border-color: rgb(var(--slate-300));
+  background: rgb(var(--slate-100));
+  color: rgb(var(--brand));
+}
+
+:global(html.dark .credly-issuer-count) {
+  border-color: rgb(var(--slate-300));
 }
 </style>

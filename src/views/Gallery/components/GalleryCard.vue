@@ -128,7 +128,7 @@
             :key="index"
             type="button"
             class="relative h-1.5 overflow-hidden rounded-full p-0 transition-all"
-            :class="index === currentIndex ? 'w-5 bg-white/40' : 'w-1.5 bg-white/60 hover:bg-white/80'"
+            :class="index === currentIndex ? 'w-5 bg-[#fff]/40' : 'w-1.5 bg-[#fff]/60 hover:bg-[#fff]/80'"
             :aria-label="`Show image ${index + 1} of ${images.length}`"
             :aria-current="index === currentIndex"
             @click="showImageAt(index)"
@@ -136,7 +136,7 @@
             <span
               v-if="index === currentIndex"
               :key="`dot-progress-${isZoomOpen}`"
-              class="gallery-dot-progress absolute inset-0 rounded-full bg-white"
+              class="gallery-dot-progress absolute inset-0 rounded-full bg-[#fff]"
               :style="dotProgressStyle"
             />
           </button>
@@ -215,7 +215,7 @@
 
             <button
               type="button"
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-white/10 p-0 text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[#fff]/10 p-0 text-white transition-colors hover:bg-[#fff]/20 focus:outline-none focus:ring-2 focus:ring-white/70"
               aria-label="Close image zoom"
               @click="closeZoom"
             >
@@ -233,7 +233,7 @@
             <template v-if="hasMultipleImages">
               <button
                 type="button"
-                class="absolute left-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 p-0 text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70"
+                class="absolute left-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#fff]/10 p-0 text-white transition-colors hover:bg-[#fff]/20 focus:outline-none focus:ring-2 focus:ring-white/70"
                 aria-label="Previous image"
                 @click="showPrevImage"
               >
@@ -241,13 +241,13 @@
               </button>
               <button
                 type="button"
-                class="absolute right-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 p-0 text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70"
+                class="absolute right-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#fff]/10 p-0 text-white transition-colors hover:bg-[#fff]/20 focus:outline-none focus:ring-2 focus:ring-white/70"
                 aria-label="Next image"
                 @click="showNextImage"
               >
                 <v-icon size="26">mdi-chevron-right</v-icon>
               </button>
-              <div class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white">
+              <div class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#fff]/10 px-3 py-1 text-xs font-medium text-white">
                 {{ currentIndex + 1 }} / {{ images.length }}
               </div>
             </template>

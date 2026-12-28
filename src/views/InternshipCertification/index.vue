@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-slate-50 py-8">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
-        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+        <h1 class="text-3xl sm:text-4xl font-black text-base_black tracking-[-0.033em]"
           :class="{ 'mb-4': showPageDescription }">
           Internships & Certifications
         </h1>
@@ -151,7 +151,7 @@ onMounted(() => {
   outline: 0;
   border-radius: 0;
   background: transparent;
-  color: #1980e6;
+  color: rgb(var(--brand));
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -166,7 +166,7 @@ onMounted(() => {
   border: 0;
   outline: 0;
   background: transparent;
-  color: #0e141b;
+  color: rgb(var(--ink));
   box-shadow: none;
 }
 </style>

@@ -3,24 +3,24 @@
     <!-- Timeline Icon & Connector -->
     <div class="flex flex-col items-center gap-1" :class="{ 'pb-3': isLast, 'pt-2': isFirst }">
       <!-- Top connector -->
-      <div v-if="!isFirst" class="w-[1.5px] bg-[#d0dbe7] h-2"></div>
+      <div v-if="!isFirst" class="w-[1.5px] bg-timeline h-2"></div>
 
       <!-- Icon -->
-      <div class="text-[#0e141b]">
+      <div class="text-base_black">
         <v-icon :class="iconColor" size="24">
           {{ icon }}
         </v-icon>
       </div>
 
       <!-- Bottom connector -->
-      <div v-if="!isLast" class="w-[1.5px] bg-[#d0dbe7] h-2 grow"></div>
+      <div v-if="!isLast" class="w-[1.5px] bg-timeline h-2 grow"></div>
     </div>
 
     <!-- Education Content -->
     <div class="flex flex-1 flex-col py-3">
       <!-- Title + Document Viewer -->
       <div>
-        <p class="text-[#0e141b] text-base font-medium leading-normal">
+        <p class="text-base_black text-base font-medium leading-normal">
           {{ title }}
           <span v-if="subject">in {{ subject }}</span>
           <span v-if="canViewCurriculum" class="inline-block ml-2 align-middle">
@@ -29,7 +29,7 @@
                 <v-icon
                   v-bind="tooltipProps"
                   size="16"
-                  class="cursor-pointer text-[#4e7397] hover:text-[#1980e6] transition-colors"
+                  class="cursor-pointer text-steel hover:text-brand transition-colors"
                   @click="showCurriculumModal = true"
                 >
                   mdi-information-variant-circle-outline
@@ -54,7 +54,7 @@
             :key="`${subFieldEntry.label}:${subFieldEntry.names.join('|')}`"
             class="flex items-center gap-2"
           >
-            <v-icon class="text-[#4e7397]" size="15">
+            <v-icon class="text-steel" size="15">
               mdi-certificate-outline
             </v-icon>
             <p class="text-slate-700 text-[15px] font-medium leading-normal">
@@ -73,23 +73,23 @@
       <!-- Time, plus how far along the programme is when it's still running -->
       <div class="flex flex-wrap items-center gap-x-6 gap-y-1 mt-1">
         <div class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">
+          <v-icon class="text-steel" size="16">
             mdi-calendar
           </v-icon>
           <!-- 15px: a step down from the title's text-base, still a step above
                the text-sm institution/location row below. -->
-          <p class="text-[#4e7397] text-[15px] font-normal leading-normal">
+          <p class="text-steel text-[15px] font-normal leading-normal">
             {{ time }}
           </p>
         </div>
 
         <div v-if="currentLevel" class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">
+          <v-icon class="text-steel" size="16">
             mdi-progress-clock
           </v-icon>
           <!-- 15px: a step down from the title's text-base, still a step above
                the text-sm institution/location row below. -->
-          <p class="text-[#4e7397] text-[15px] font-normal leading-normal">
+          <p class="text-steel text-[15px] font-normal leading-normal">
             {{ currentLevel }}
           </p>
         </div>
@@ -98,28 +98,28 @@
       <!-- Campus, Institution & Location -->
       <div class="flex flex-wrap items-center gap-x-6 gap-y-1 mt-1">
         <div v-if="campus" class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">
+          <v-icon class="text-steel" size="16">
             mdi-office-building-marker
           </v-icon>
-          <p class="text-[#4e7397] text-sm font-normal leading-normal">
+          <p class="text-steel text-sm font-normal leading-normal">
             {{ campus }}
           </p>
         </div>
 
         <div class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">
+          <v-icon class="text-steel" size="16">
             mdi-domain
           </v-icon>
-          <p class="text-[#4e7397] text-sm font-normal leading-normal">
+          <p class="text-steel text-sm font-normal leading-normal">
             <SmartLink :text="institution" />
           </p>
         </div>
 
         <div class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">
+          <v-icon class="text-steel" size="16">
             mdi-map-marker
           </v-icon>
-          <p class="text-[#4e7397] text-sm font-normal leading-normal">
+          <p class="text-steel text-sm font-normal leading-normal">
             {{ location }}
           </p>
         </div>
@@ -127,10 +127,10 @@
 
       <!-- Optional Extra Info -->
       <div v-if="extra" class="flex items-center gap-2 mt-1" _toggle>
-        <v-icon class="text-[#4e7397]" size="16">
+        <v-icon class="text-steel" size="16">
           mdi-star
         </v-icon>
-        <p class="text-[#4e7397] text-sm font-normal leading-normal">
+        <p class="text-steel text-sm font-normal leading-normal">
           {{ extra }}
         </p>
       </div>
@@ -168,7 +168,7 @@ const props = defineProps({
   category: { type: String, default: '' },
   extra: { type: String, default: '' },
   icon: { type: String, default: 'mdi-school' },
-  iconColor: { type: String, default: 'text-[#1980e6]' },
+  iconColor: { type: String, default: 'text-brand' },
   isFirst: { type: Boolean, default: false },
   isLast: { type: Boolean, default: false },
   cred_link: { type: [String, Array, Object], default: '' },

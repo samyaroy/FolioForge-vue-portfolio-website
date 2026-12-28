@@ -29,7 +29,7 @@
             <v-btn v-if="kaggle" icon variant="text" color="black" :href=kaggle target="_blank">
               <v-icon>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                  <path fill="#1f1f1e"
+                  <path fill="currentColor"
                     d="M464.2 565.5L318.4 384.3L458.2 249C460.8 246.3 459.9 238.5 452.9 238.5L383.7 238.5C380.2 238.5 376.7 240.3 373.2 243.8L240.9 377.5L240.9 71.5C240.9 66.5 238.4 64 233.4 64L181.5 64C176.5 64 174 66.5 174 71.5L174 568.5C174 573.5 176.5 576 181.5 576L233.4 576C238.4 576 240.9 573.5 240.9 568.5L240.9 459.5L271.7 430.2L382.2 570.8C385.2 574.3 388.7 576.1 392.7 576.1L459.6 576.1C463.1 576.1 465.1 575.1 465.6 573.1L464.2 565.5z" />
                 </svg>
               </v-icon>
@@ -381,13 +381,13 @@ export default {
 }
 
 .footer-link {
-  color: #646cff;
+  color: rgb(var(--link));
   text-decoration: none;
   transition: none;
 }
 
 .footer-link:hover {
-  color: #646cff;
+  color: rgb(var(--link));
   text-decoration: none;
 }
 

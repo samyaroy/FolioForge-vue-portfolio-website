@@ -5,10 +5,10 @@
             :aria-expanded="isOpen"
             @click="isOpen = !isOpen">
             <div class="flex flex-wrap items-baseline gap-2">
-                <h2 class="text-2xl font-bold text-[#0e141b]">Other Projects</h2>
+                <h2 class="text-2xl font-bold text-base_black">Other Projects</h2>
                 <span class="text-sm font-medium text-gray-500">(Live / Operational)</span>
             </div>
-            <v-icon class="text-[#0e141b]">
+            <v-icon class="text-base_black">
                 {{ isOpen ? 'mdi-unfold-less-horizontal' : 'mdi-unfold-more-horizontal' }}
             </v-icon>
         </button>
@@ -24,11 +24,11 @@
                 @keydown.enter="expandSection"
                 @keydown.space.prevent="expandSection">
                 <div class="flex items-start justify-between gap-3" :class="isOpen ? 'mb-2' : ''">
-                    <h3 class="min-w-0 text-base font-semibold text-[#0e141b]">{{ project.title }}</h3>
+                    <h3 class="min-w-0 text-base font-semibold text-base_black">{{ project.title }}</h3>
                     <div v-if="!isOpen && hasActionLinks(project)" class="shrink-0 flex items-center gap-1.5">
                         <a v-if="project.cred_link?.github" :href="project.cred_link.github" target="_blank"
                             rel="noopener noreferrer"
-                            class="border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition"
+                            class="border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition"
                             aria-label="Open GitHub repository"
                             @click.stop
                             @keydown.enter.stop
@@ -37,7 +37,7 @@
                         </a>
                         <a v-if="project.cred_link?.website" :href="project.cred_link.website" target="_blank"
                             rel="noopener noreferrer"
-                            class="border border-[#01070d] text-[#000000] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition"
+                            class="border border-[#01070d] text-[#000000] dark:border-slate-400 dark:text-white w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition"
                             aria-label="Open project website"
                             @click.stop
                             @keydown.enter.stop
@@ -63,12 +63,12 @@
                             <div v-if="hasActionLinks(project)" class="ml-auto flex shrink-0 gap-1.5">
                                 <a v-if="project.cred_link?.github" :href="project.cred_link.github" target="_blank"
                                     rel="noopener noreferrer"
-                                    class="border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                    class="border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                     <v-icon size="16">mdi-github</v-icon>
                                 </a>
                                 <a v-if="project.cred_link?.website" :href="project.cred_link.website" target="_blank"
                                     rel="noopener noreferrer"
-                                    class="border border-[#01070d] text-[#000000] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition">
+                                    class="border border-[#01070d] text-[#000000] dark:border-slate-400 dark:text-white w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition">
                                     <v-icon size="16">mdi-web</v-icon>
                                 </a>
                             </div>

@@ -24,9 +24,9 @@
             <!-- Text Content -->
             <div class="flex flex-col gap-2 text-left">
               <h1
-                class="text-[#0e141b] !text-4xl font-black leading-tight tracking-[-0.033em] md:text-5xl md:font-black md:leading-tight md:tracking-[-0.033em]" v-html="heading"></h1>
+                class="text-base_black !text-4xl font-black leading-tight tracking-[-0.033em] md:text-5xl md:font-black md:leading-tight md:tracking-[-0.033em]" v-html="heading"></h1>
               <h2
-                class="hero-about content-justify text-[#0e141b] text-sm font-normal leading-normal md:text-base md:font-normal md:leading-normal">
+                class="hero-about content-justify text-base_black text-sm font-normal leading-normal md:text-base md:font-normal md:leading-normal">
                 <SmartLink :text="about" :type="'Institute'" />
               </h2>
             </div>
@@ -36,19 +36,19 @@
                  they wrap instead and only share a row from `sm` up. -->
             <div class="flex flex-row flex-wrap gap-3 w-full">
               <button
-                class="flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-[#1980e6] text-slate-50 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1565c0] transition-colors duration-200"
+                class="flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-[#1980e6] text-[#f8fafc] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1565c0] transition-colors duration-200"
                 @click="$router.push({ path: '/projects-publications', query: { tab: 'publications' } })">
                 <v-icon size="18">mdi-folder-network</v-icon>
                 <span class="truncate">See my work</span>
               </button>
               <button
-                class="get-in-touch-button flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-1 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-white text-[#000000] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1980e6] hover:text-white transition-all duration-200"
+                class="get-in-touch-button flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-1 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-white text-[#000000] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1980e6] hover:text-white transition-all duration-200"
                 @click="openGmailDraft">
                 <v-icon size="18">mdi-door</v-icon>
                 <span class="truncate px-1">Get In Touch</span>
               </button>
               <button
-                class="flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-1 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-black border-2 border-[#1980e6] text-[#ffffff] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1980e6] hover:text-white transition-all duration-200"
+                class="flex flex-1 basis-[calc(50%-0.375rem)] sm:basis-0 cursor-pointer items-center justify-center gap-1 overflow-hidden rounded-lg h-10 px-3 md:h-12 md:px-4 bg-black dark:!bg-slate-200 border-2 border-[#1980e6] text-[#ffffff] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#1980e6] hover:text-white transition-all duration-200"
                 @click="downloadCV">
                 <v-icon size="18">mdi-tray-arrow-down</v-icon>
                 <span class="truncate px-1">My CV</span>
@@ -58,18 +58,18 @@
             <!-- Social Media Icons -->
             <div class="flex items-center gap-6 pt-2">
               <a :href=linkedin target="_blank"
-                class="text-[#0e141b] hover:text-[#1980e6] transition-colors duration-200">
+                class="text-base_black hover:text-brand transition-colors duration-200">
                 <v-icon>mdi-linkedin</v-icon>
               </a>
               <a :href=github_personal target="_blank"
-                class="text-[#0e141b] hover:text-[#1980e6] transition-colors duration-200">
+                class="text-base_black hover:text-brand transition-colors duration-200">
                 <v-icon>mdi-github</v-icon>
               </a>
               <!-- Still links to the gmail address; the icon is the plain
                    mdi glyph, not the animated one. -->
               <a
                 :href="gmail_link"
-                class="text-[#0e141b] hover:text-[#1980e6] transition-colors duration-200"
+                class="text-base_black hover:text-brand transition-colors duration-200"
                 aria-label="Email"
               >
                 <v-icon>mdi-email</v-icon>
@@ -139,18 +139,18 @@ if (profile.heroImage) {
 
 <style scoped>
 .get-in-touch-button {
-  border: 2px solid #000000 !important;
+  border: 2px solid rgb(var(--ink-strong)) !important;
 }
 
 .hero-about :deep(a) {
-  color: #1980e6;
+  color: rgb(var(--brand));
   font-weight: 500;
   text-decoration: none;
   transition: color 160ms ease;
 }
 
 .hero-about :deep(a:hover) {
-  color: #1565c0;
+  color: rgb(var(--brand-deep));
   /* overrides SmartLink's own hover:underline utility class */
   text-decoration: none;
 }

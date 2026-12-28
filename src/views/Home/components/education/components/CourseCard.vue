@@ -9,10 +9,10 @@
       class="relative row-span-2 grid flex-1 grid-rows-subgrid gap-x-3 gap-y-0 px-3 py-2.5 rounded-md"
       :class="[
         course.credit ? 'grid-cols-[85fr_15fr]' : 'grid-cols-1',
-        section === 'transfered_credits' ? 'bg-white' : 'bg-[#f8fafc]',
+        section === 'transfered_credits' ? 'bg-white' : 'bg-slate-50',
         showRibbon ? 'pl-9' : ''
       ]"
-      :style="{ border: `1px solid ${isCC(course.type) ? '#bbf7d0' : '#bfdbfe'}` }"
+      :style="{ border: `1px solid ${isCC(course.type) ? 'var(--course-core)' : 'var(--course-other)'}` }"
     >
       <span
         v-if="showRibbon"
@@ -23,13 +23,13 @@
 
       <div class="row-span-2 grid min-w-0 grid-rows-subgrid gap-y-0">
         <div class="flex min-w-0 items-center gap-1.5 self-start">
-          <p class="min-w-0 text-[#0e141b] text-sm font-medium leading-snug">{{ course.course_name }}</p>
+          <p class="min-w-0 text-base_black text-sm font-medium leading-snug">{{ course.course_name }}</p>
           <v-tooltip v-if="issuerLabel" :text="issuerLabel" location="top">
             <template #activator="{ props: tooltipProps }">
               <v-icon
                 v-bind="tooltipProps"
                 size="14"
-                class="inline-flex shrink-0 cursor-help items-center self-center text-[#4e7397] transition-colors hover:text-[#1980e6]"
+                class="inline-flex shrink-0 cursor-help items-center self-center text-steel transition-colors hover:text-brand"
               >
                 mdi-office-building
               </v-icon>
@@ -38,12 +38,12 @@
           <DocumentViewer v-if="course.cred_link" :src="course.cred_link" :size="14" class="inline-flex shrink-0 items-center self-center" />
         </div>
         <div class="min-w-0">
-          <p v-if="hasCourseMeta(course)" class="text-[#4e7397] text-xs mt-0.5 font-mono">
+          <p v-if="hasCourseMeta(course)" class="text-steel text-xs mt-0.5 font-mono">
             <span v-if="course.type">{{ course.type }}</span>
             <v-icon v-if="course.type && course.course_code" size="6" class="mx-1">mdi-circle</v-icon>
             <span v-if="course.course_code">{{ formatCourseCode(course.course_code) }}</span>
           </p>
-          <p v-if="course.topic" class="text-[#4e7397] text-xs mt-1 flex items-start gap-1">
+          <p v-if="course.topic" class="text-steel text-xs mt-1 flex items-start gap-1">
             <v-icon size="12" class="mt-0.5 shrink-0">mdi-presentation</v-icon>
             <span class="min-w-0">
             <span class="font-semibold">Topic:</span>
@@ -53,19 +53,19 @@
           <!-- `project` names a project by its title in projects.yml, optionally
                with a `label` to show instead. It links to that card when a page
                shows it, and is plain text otherwise. -->
-          <p v-if="projectTitle" class="text-[#4e7397] text-xs mt-1 flex items-start gap-1">
+          <p v-if="projectTitle" class="text-steel text-xs mt-1 flex items-start gap-1">
             <v-icon size="12" class="mt-0.5 shrink-0">mdi-flask-outline</v-icon>
             <span class="min-w-0">
               <span class="font-semibold">Project:</span>{{ ' ' }}
-              <RouterLink v-if="projectLink" :to="projectLink" class="text-[#1980e6] hover:underline">{{ projectTitle }}</RouterLink>
+              <RouterLink v-if="projectLink" :to="projectLink" class="text-brand hover:underline">{{ projectTitle }}</RouterLink>
               <template v-else>{{ projectTitle }}</template>
             </span>
           </p>
-          <p v-if="courseTimePeriodLabel" class="text-[#4e7397] text-xs mt-0.5 flex items-center gap-1">
+          <p v-if="courseTimePeriodLabel" class="text-steel text-xs mt-0.5 flex items-center gap-1">
             <v-icon size="12" class="shrink-0">mdi-calendar</v-icon>
             <span>{{ courseTimePeriodLabel }}</span>
           </p>
-          <p v-if="facultyList.length" class="text-[#4e7397] text-xs mt-0.5 flex items-start gap-1">
+          <p v-if="facultyList.length" class="text-steel text-xs mt-0.5 flex items-start gap-1">
             <v-icon size="12" class="mt-0.5 shrink-0">mdi-account-tie</v-icon>
             <span class="min-w-0">
               <template v-for="(member, fi) in facultyList" :key="fi">
@@ -96,13 +96,13 @@
           </div>
         </div>
       </div>
-      <div v-if="course.credit" class="row-span-2 flex flex-col items-center justify-center border-l border-[#d0dbe7] pl-2">
-        <p class="text-[#0e141b] text-xl font-bold leading-none">{{ course.credit }}</p>
-        <p class="text-[#4e7397] text-[10px] font-semibold uppercase leading-tight mt-1">Credit</p>
+      <div v-if="course.credit" class="row-span-2 flex flex-col items-center justify-center border-l border-timeline pl-2">
+        <p class="text-base_black text-xl font-bold leading-none">{{ course.credit }}</p>
+        <p class="text-steel text-[10px] font-semibold uppercase leading-tight mt-1">Credit</p>
       </div>
     </div>
 
-    <div v-if="childCourses.length" class="mt-2 grid gap-2 pl-3 border-l border-[#d0dbe7]">
+    <div v-if="childCourses.length" class="mt-2 grid gap-2 pl-3 border-l border-timeline">
       <CourseCard
         v-for="(childCourse, idx) in childCourses"
         :key="idx"

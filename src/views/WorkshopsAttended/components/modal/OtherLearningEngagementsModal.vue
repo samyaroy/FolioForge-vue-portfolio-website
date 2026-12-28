@@ -12,10 +12,10 @@
         <div class="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg bg-slate-50 shadow-2xl">
           <header class="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-widest text-[#1980e6]">
+              <p class="text-xs font-semibold uppercase tracking-widest text-brand">
                 Conferences & Workshops
               </p>
-              <h2 id="other-learning-engagements-title" class="mt-1 text-2xl font-black text-[#0e141b]">
+              <h2 id="other-learning-engagements-title" class="mt-1 text-2xl font-black text-base_black">
                 Other Learning Engagements
               </h2>
             </div>
