@@ -27,6 +27,21 @@ export type CvCompiler = {
 
 export function compileResult(log: string, pdf: Uint8Array<ArrayBuffer> | null, passes: number, ms: number): CompileResult {
   const parsed = parseLog(log)
+  // A worker can return an earlier PDF when TeX wrote no output.
+  if (parsed.pages === 0 || !pdf?.byteLength) pdf = null
   const outcome = !pdf ? 'failed' : parsed.errors.length ? 'errors' : 'ok'
   return { outcome, pdf, log, parsed, passes, ms }
+}
+
+export function downloadablePdf(
+  { result, running, outdated, error }: {
+    result: CompileResult | null
+    running: boolean
+    outdated: boolean
+    error: string | null
+  },
+  canCompile: boolean,
+) {
+  if (!canCompile || running || outdated || error || result?.outcome !== 'ok') return null
+  return result.pdf
 }

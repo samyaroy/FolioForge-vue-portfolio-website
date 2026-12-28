@@ -7,8 +7,7 @@ import { ENGINE_BASE } from './enginePath.ts'
  * program under AGPL-3.0, reached only through the messages below.
  *
  * One engine is kept for the session. It holds the format and every TeX file it
- * has read, so only the first compile waits for the download, and the .aux of
- * the last compile usually saves hyperref its second pass.
+ * has read, so only the first compile waits for the download.
  */
 const COMPILE_TIMEOUT_MS = 30_000
 // The first compile also downloads about 8 MB, on whatever connection there is.
@@ -76,6 +75,8 @@ async function compile(tex: string, signal: AbortSignal) {
   const started = performance.now()
   try {
     const worker = await startEngine()
+    // Clear /work once per document. Keep /tex warm and preserve .aux between passes.
+    worker.postMessage({ cmd: 'flushcache' })
     worker.postMessage({ cmd: 'writefile', url: MAIN, src: tex })
     for (let passes = 1; ; passes++) {
       const { log, pdf } = await pass(worker)
@@ -87,12 +88,8 @@ async function compile(tex: string, signal: AbortSignal) {
         if (!signal.aborted && result.parsed.rerun && passes < MAX_PASSES) continue
         return result
       }
-      if (result.parsed.errors.length) warm = true
-      // No error to show means TeX never got going, as when its files did not
-      // arrive, so begin again next time.
+      if (result.parsed.errors.length || result.parsed.pages === 0) warm = true
       else stopEngine()
-      // A failed run can leave a broken .aux behind.
-      if (warm) worker.postMessage({ cmd: 'flushcache' })
       return result
     }
   } catch (error) {

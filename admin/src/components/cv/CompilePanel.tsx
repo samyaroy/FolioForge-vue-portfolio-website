@@ -5,6 +5,7 @@ import { BuildOutline } from '@/components/cv/BuildOutline'
 import { PdfPreview } from '@/components/cv/PdfPreview'
 import { Button, IconButton, SwitchField } from '@/components/form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { downloadablePdf } from '@/cv/compile/compiler'
 import type { BuildInput } from '@/cv/schema'
 import type { CompileMode, useCvCompile } from '@/hooks/useCvCompile'
 import { downloadBytes } from '@/lib/download'
@@ -29,6 +30,7 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
   const [tab, setTab] = useState('pdf')
   const { result, running, outdated, error, compiler } = compile
   const pdf = result?.pdf ?? null
+  const download = downloadablePdf(compile, canCompile)
   const problems = result ? result.parsed.errors.length : 0
   const notes = result ? result.parsed.warnings.length + result.parsed.boxes.length : 0
   const goTo = (line: number) => onGoToLine(line)
@@ -45,7 +47,7 @@ export function CompilePanel({ compile, mode, onModeChange, canCompile, filename
           <Button size="sm" disabled={!canCompile || (running && mode === 'auto')} onClick={compile.compile} title="Recompile (⌘/Ctrl+Enter)">
             {running ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Play aria-hidden="true" />}Recompile
           </Button>
-          <IconButton label="Download PDF" variant="outline" disabled={!pdf} onClick={() => pdf && downloadBytes(`${filename}.pdf`, pdf)}><Download /></IconButton>
+          <IconButton label="Download PDF" variant="outline" disabled={!download} onClick={() => download && downloadBytes(`${filename}.pdf`, download)}><Download /></IconButton>
         </div>
       </div>
 
