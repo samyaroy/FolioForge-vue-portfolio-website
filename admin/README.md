@@ -9,7 +9,7 @@ accent, white header, and pale page background. Admin theme values live in
 
 ## Local development
 
-Use Node 22.12+ (Node 24 recommended). From `admin/`:
+Use Node 22.19+ (Node 24 recommended). From `admin/`:
 
 ```sh
 npm ci
