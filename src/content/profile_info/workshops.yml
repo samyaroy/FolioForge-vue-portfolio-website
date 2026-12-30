@@ -59,6 +59,7 @@ attended_workshops:
     cred_link: "https://drive.google.com/file/d/1UgYPCm7I7Gxy8eYLRFLXHvMQHkVlp7zL/preview"
 
   - title: "Systems for LLMs"
+    enabled: false
     institution:
       - name: "Indian Institute of Technology Bombay"
         department: "Department of Computer Science"
