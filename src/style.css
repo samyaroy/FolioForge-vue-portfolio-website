@@ -200,17 +200,17 @@ button:focus-visible {
 }
 
 html.dark {
-  --surface: 19 28 39;
-  --ink: 230 237 245;
+  --surface: 24 25 28;
+  --ink: 236 238 241;
   --ink-strong: 255 255 255;
-  --steel: 147 176 204;
-  --brand: 90 169 245;
-  --brand-deep: 138 196 255;
-  --link: 151 157 255;
-  --link-hover: 205 208 255;
-  --hairline: 34 48 65;
-  --timeline: 53 70 90;
-  --panel: 11 17 24;
+  --steel: 169 180 192;
+  --brand: 108 176 245;
+  --brand-deep: 154 204 255;
+  --link: 165 180 252;
+  --link-hover: 213 220 255;
+  --hairline: 40 43 48;
+  --timeline: 64 69 77;
+  --panel: 15 16 18;
   --course-core: #23563a;
   --course-other: #27477a;
 

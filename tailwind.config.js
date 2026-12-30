@@ -8,16 +8,16 @@ import plugin from 'tailwindcss/plugin'
 // Neutrals flip end for end. 950 is left out: it is only used for scrims, which
 // stay dark in both themes.
 const DARK_NEUTRALS = {
-  50: '#0b1118',
-  100: '#1b2634',
-  200: '#263445',
-  300: '#35465a',
-  400: '#7d90a6',
-  500: '#93a5ba',
-  600: '#b0bfd0',
-  700: '#cbd5e1',
-  800: '#e2e8f0',
-  900: '#f1f5f9',
+  50: '#0f1012',
+  100: '#1f2125',
+  200: '#2b2e33',
+  300: '#3b3f46',
+  400: '#858b95',
+  500: '#9ba1ab',
+  600: '#b8bdc6',
+  700: '#d0d4da',
+  800: '#e4e6ea',
+  900: '#f3f4f6',
 }
 
 // Tinted chips: pale fills go deep, and the dark text on them goes pale. The

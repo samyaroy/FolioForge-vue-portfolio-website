@@ -33,11 +33,11 @@ const vuetify = createVuetify({
     themes: {
       dark: {
         colors: {
-          background: '#0b1118',
-          surface: '#131c27',
-          primary: '#5aa9f5',
-          'on-background': '#e6edf5',
-          'on-surface': '#e6edf5',
+          background: '#0f1012',
+          surface: '#18191c',
+          primary: '#6cb0f5',
+          'on-background': '#eceef1',
+          'on-surface': '#eceef1',
         },
       },
     },

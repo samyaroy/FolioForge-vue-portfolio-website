@@ -201,7 +201,7 @@
     <Transition name="gallery-zoom-fade">
       <div
         v-if="isZoomOpen"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 px-4 py-6"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 dark:bg-black/80 px-4 py-6"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="zoomTitleId"
