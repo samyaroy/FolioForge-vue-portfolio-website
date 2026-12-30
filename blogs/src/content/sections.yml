@@ -88,6 +88,8 @@ travel:
   backToTravel: "← Back to TravelBook"
   routeMapTitle: Travel route
   placeFactsTitle: About the place
+  galleryPrevious: Previous photo
+  galleryNext: Next photo
   routeMapAttribution: "* Map boundaries use india-maps-data GeoJSON; neighbouring land is from Natural Earth; coordinates are resolved with the Open-Meteo Geocoding API; road and walking routes use OSRM; rail routes use RailRadar; rendered with ECharts."
   cityMapTitle: City map
   cityMapAttribution: "* Map data © OpenStreetMap contributors; drawn with"
