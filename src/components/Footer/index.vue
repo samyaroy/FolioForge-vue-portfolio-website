@@ -86,37 +86,37 @@
 
             <li v-if="showOngoingProjectsLink">
               <router-link to="/ongoing-projects"
-                class="text-black-300 hover:text-black transition-colors duration-200">
+                class="text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 Ongoing Projects
               </router-link>
             </li>
             <li v-if="showAffiliationsLink">
               <router-link to="/affiliation-memberships"
-                class="text-black-300 hover:text-black transition-colors duration-200">
+                class="text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 {{ affiliationsLabel }}
               </router-link>
             </li>
             <li v-if="showInternshipCertificationsLink">
               <router-link to="/internships-certifications"
-                class="text-black-300 hover:text-black transition-colors duration-200">
+                class="text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 {{ internshipCertificationsLabel }}
               </router-link>
             </li>
             <li v-if="showWorkshopsAttendedLink">
               <router-link to="/workshops-bootcamps-attended"
-                class="text-black-300 hover:text-black transition-colors duration-200">
+                class="text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 Conferences, Workshops & Bootcamps attended
               </router-link>
             </li>
             <li v-if="showCocurricularLink">
               <router-link to="/cocurricular"
-                class="text-black-300 hover:text-black transition-colors duration-200">
+                class="text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 Volunteering and Co-curricular Activities
               </router-link>
             </li>
             <li v-if="showResourcesLink">
               <router-link to="/resources"
-                class="inline-flex items-baseline text-black-300 hover:text-black transition-colors duration-200">
+                class="inline-flex items-baseline text-black-300 hover:text-black dark:hover:text-white transition-colors duration-200">
                 <span class="resource-sparkle-wrap">
                   <v-icon size="13" class="resource-sparkle text-yellow-500">mdi-creation</v-icon>
                 </span>
