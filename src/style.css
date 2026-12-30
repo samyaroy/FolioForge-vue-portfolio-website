@@ -27,7 +27,7 @@ a {
   text-decoration: inherit;
 }
 a:hover {
-  color: #747bff;
+  color: rgb(var(--link-hover));
 }
 
 body {
@@ -191,6 +191,7 @@ button:focus-visible {
   --brand: 25 128 230;
   --brand-deep: 21 101 192;
   --link: 100 108 255;
+  --link-hover: 116 123 255;
   --hairline: 231 237 243;
   --timeline: 208 219 231;
   --panel: 238 243 248;
@@ -206,6 +207,7 @@ html.dark {
   --brand: 90 169 245;
   --brand-deep: 138 196 255;
   --link: 151 157 255;
+  --link-hover: 205 208 255;
   --hairline: 34 48 65;
   --timeline: 53 70 90;
   --panel: 11 17 24;
