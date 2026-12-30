@@ -155,7 +155,7 @@
             <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2"
               v-if="showOrcid">
               <div class="text-base_black flex items-center justify-center rounded-lg bg-hairline shrink-0 size-12">
-                <img :src="orcidIcon" alt="ORCID iD" class="w-6 h-6 object-contain" />
+                <FontAwesomeIcon :icon="faOrcid" class="text-[24px]" />
               </div>
               <div class="flex flex-col justify-center">
                 <p class="text-base_black text-base font-medium leading-normal line-clamp-1">ORCID iD</p>
@@ -178,9 +178,8 @@ import descriptions from '@/content/profile_info/description.yml'
 import { isFeatureEnabled, isPageDescriptionEnabled } from '@/config/featureFlags'
 import AnimatedIcon from '@/components/ui/AnimatedIcon.vue'
 import GitHubKoi from '@/components/GitHubKoi.vue'
-import { iconUrl } from '@/config/mediaAssets'
-
-const orcidIcon = iconUrl('Orchid')
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faOrcid } from '@fortawesome/free-brands-svg-icons'
 
 const gmailIcon = useTemplateRef('gmailIcon')
 
