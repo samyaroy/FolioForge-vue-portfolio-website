@@ -238,6 +238,8 @@ external:
     links:
       - label: "IHUB Data, IIIT Hyderabad"
         url: https://ihub-data.iiit.ac.in/
+      - label: "iHub Drishti Foundation, IIT Jodhpur"
+        url: https://ihub-drishti.ai/
       - label: "IDEAS-TIH, ISI Kolkata"
         ref: IDEAS-TIH
       - label: "iHub-AWaDH, IIT Ropar"
