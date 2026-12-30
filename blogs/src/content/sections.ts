@@ -77,6 +77,8 @@ interface SectionsContent {
     cityMapTool: string
     cityMapToolUrl: string
     placeFactsTitle: string
+    galleryPrevious: string
+    galleryNext: string
   }
   post: {
     backToBlogs: string
