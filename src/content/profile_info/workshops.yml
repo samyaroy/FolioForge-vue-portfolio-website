@@ -24,6 +24,17 @@ attended_fdps:
     cred_link: "https://drive.google.com/file/d/1V9mDic5EwtYRJNOQNbhTxuAstktAuAyN/preview"
 
 attended_workshops:
+  - title: "Workshop on Advanced Bayesian Computation (WABC-2027)"
+    enabled: false
+    institution:
+      - name: "Banaras Hindu University"
+        department: "Centre for Interdisciplinary Mathematical Sciences (CIMS)"
+        location: "Varanasi, UP"
+      - name: "Indian Bayesian Society"
+    date: "February 2027"
+    duration: "3 Days"
+    mode: "Offline"
+
   - title: "2nd Indo-French Workshop on Statistics and Artificial Intelligence for Data Science (SAIDS 2.0)"
     special: true
     institution:
@@ -49,6 +60,7 @@ attended_workshops:
     cred_link: "https://drive.google.com/file/d/1UgYPCm7I7Gxy8eYLRFLXHvMQHkVlp7zL/preview"
 
   - title: "Systems for LLMs"
+    enabled: false
     institution:
       - name: "Indian Institute of Technology Bombay"
         department: "Department of Computer Science"
@@ -126,6 +138,21 @@ attended_workshops:
     gallery: workshop-01
 
 attended_webinars_n_others:
+  - title: "Mini-Course on Robust Statistics (Satellite Event of RobStat Symposium 2027)"
+    enabled: false
+    type: "tutorial"
+    speaker: |-
+      Prof. Marc Hallin (Université Libre de Bruxelles)
+      Prof. Ayanendranath Basu (Indian Statistical Institute, Kolkata)
+      Prof. Claudio Agostinelli (University of Trento)
+    host:
+      - name: "Indian Statistical Institute, Kolkata"
+        department: "Interdisciplinary Statistical Research Unit (ISRU)"
+        location: "Kolkata, WB"
+    date: "4 February, 2027"
+    mode: "Offline"
+    link: https://sites.google.com/view/robstat27
+
   - title: "Learning machines"
     enabled: false
     type: "lecture"
