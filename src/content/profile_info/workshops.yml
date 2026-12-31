@@ -25,6 +25,7 @@ attended_fdps:
 
 attended_workshops:
   - title: "Workshop on Advanced Bayesian Computation (WABC-2027)"
+    enabled: false
     institution:
       - name: "Banaras Hindu University"
         department: "Centre for Interdisciplinary Mathematical Sciences (CIMS)"
@@ -138,6 +139,7 @@ attended_workshops:
 
 attended_webinars_n_others:
   - title: "Mini-Course on Robust Statistics (Satellite Event of RobStat Symposium 2027)"
+    enabled: false
     type: "tutorial"
     speaker: |-
       Prof. Marc Hallin (Université Libre de Bruxelles)
