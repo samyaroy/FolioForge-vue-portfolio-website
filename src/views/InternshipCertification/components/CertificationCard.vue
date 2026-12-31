@@ -49,7 +49,7 @@
         </div>
 
         <div v-if="certification.logo && certification.logo.length" class="mt-auto flex w-full justify-end pt-4 pr-3">
-          <div class="flex items-center justify-end gap-1 empty:hidden">
+          <div class="flex items-center justify-end gap-1 dark:mr-2 dark:gap-2.5 md:dark:mr-0 empty:hidden">
             <template v-for="(logo, index) in certification.logo" :key="logo">
               <LogoImage :logo="logo"
                 class="h-5 md:h-7 w-auto object-contain" @error="handleLogoError" />

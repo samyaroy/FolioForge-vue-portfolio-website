@@ -113,7 +113,7 @@
                     </div>
 
                     <div v-if="getLogos(project.logo).length"
-                        class="w-full md:w-[4%] flex flex-col items-start justify-start gap-1 md:items-center mr-3 mt-4 md:mt-0 md:overflow-visible">
+                        class="w-full md:w-[4%] flex flex-col items-start justify-start gap-1 dark:gap-3.5 md:items-center mr-3 mt-4 md:mt-0 md:overflow-visible">
                         <LogoImage v-for="logo in getLogos(project.logo)" :key="logo" :logo="logo" class="max-h-8 w-auto object-contain opacity-100 md:max-h-14 md:max-w-none" />
                     </div>
                 </div>
