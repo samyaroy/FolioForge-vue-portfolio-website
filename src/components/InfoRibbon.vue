@@ -20,6 +20,17 @@
                 <CaptionContent :text="currentEntry.message" />
               </span>
             </Transition>
+            <!-- Every message, unseen, in the same grid cell: the ribbon is
+                 always as tall as the longest one, so the page below does not
+                 shift as they rotate. -->
+            <span
+              v-for="(entry, index) in ribbonEntries"
+              :key="`sizer-${index}`"
+              class="info-ribbon-message-text info-ribbon-sizer"
+              aria-hidden="true"
+            >
+              <CaptionContent :text="entry.message" />
+            </span>
           </span>
           <span v-if="hasMultipleMessages" class="info-ribbon-controls" aria-label="Announcement controls">
             <button
@@ -157,8 +168,11 @@ function emitDismissed() {
 .info-ribbon-shell {
   position: relative;
   z-index: 1;
+  /* One row that animates between 1fr and 0fr, so the ribbon can open and close
+     at whatever height its messages need. */
+  display: grid;
+  grid-template-rows: 1fr;
   width: 100%;
-  max-height: 48px;
   padding: 0;
   overflow: hidden;
   background: transparent;
@@ -177,6 +191,7 @@ function emitDismissed() {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-height: 0;
   padding: 5px 16px;
   color: #ffffff;
   background:
@@ -217,6 +232,8 @@ function emitDismissed() {
 }
 
 .info-ribbon-message {
+  display: grid;
+  align-items: center;
   max-width: 980px;
   flex: 1 1 auto;
   font-size: 0.82rem;
@@ -228,6 +245,12 @@ function emitDismissed() {
 
 .info-ribbon-message-text {
   display: block;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.info-ribbon-sizer {
+  visibility: hidden;
 }
 
 /* Only the text swaps; the panel around it stays put between messages. */
@@ -363,31 +386,37 @@ function emitDismissed() {
 .info-ribbon-enter-active,
 .info-ribbon-leave-active {
   transition:
-    max-height 260ms ease,
+    grid-template-rows 260ms ease,
     opacity 220ms ease,
     transform 260ms ease;
 }
 
 .info-ribbon-enter-from,
 .info-ribbon-leave-to {
-  max-height: 0;
+  grid-template-rows: 0fr;
   opacity: 0;
   transform: translateY(-12px);
 }
 
+.info-ribbon-enter-active .info-ribbon-panel,
+.info-ribbon-leave-active .info-ribbon-panel {
+  transition: padding 260ms ease;
+}
+
+.info-ribbon-enter-from .info-ribbon-panel,
+.info-ribbon-leave-to .info-ribbon-panel {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .info-ribbon-enter-to,
 .info-ribbon-leave-from {
-  max-height: 48px;
+  grid-template-rows: 1fr;
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (max-width: 640px) {
-  .info-ribbon-shell {
-    max-height: 60px;
-    padding: 0;
-  }
-
   .info-ribbon-panel {
     padding: 5px 12px;
   }
@@ -421,10 +450,12 @@ function emitDismissed() {
     width: 24px;
     height: 24px;
   }
+}
 
-  .info-ribbon-enter-to,
-  .info-ribbon-leave-from {
-    max-height: 60px;
+/* On phones the text needs the width more than the decorative icon does. */
+@media (max-width: 480px) {
+  .info-ribbon-icon {
+    display: none;
   }
 }
 </style>
