@@ -5,18 +5,20 @@
 // mirrors it into Vuetify. The inline script in index.html sets the class
 // before the first paint, so a reload never flashes the wrong theme; this module
 // takes over from there. Keep STORAGE_KEY in step with that script.
+//
+// Light is the default for everyone, whatever their device is set to; dark is
+// only ever the visitor's own choice.
 import { readonly, ref } from 'vue'
 
 type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'theme'
 const root = document.documentElement
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
 const dark = ref(root.classList.contains('dark'))
 export const isDark = readonly(dark)
 
-/** The visitor's own choice, or null while they are following their system. */
+/** The visitor's own choice, or null if they have not made one. */
 function storedTheme(): Theme | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY)
@@ -44,14 +46,8 @@ export function toggleTheme(): void {
 }
 
 function syncTheme(): void {
-  const stored = storedTheme()
-  apply(stored ? stored === 'dark' : systemDark.matches)
+  apply(storedTheme() === 'dark')
 }
-
-// Follow the system only until the visitor chooses for themselves.
-systemDark.addEventListener('change', () => {
-  if (!storedTheme()) syncTheme()
-})
 
 // Keep other open tabs in step. `key` is null when storage is cleared.
 window.addEventListener('storage', (event) => {

@@ -54,7 +54,7 @@ Custom Tailwind colors (from [tailwind.config.js](tailwind.config.js)):
 
 `html.dark` switches the theme. The toggle is `ThemeToggle.vue`, last in the header at
 every width; the choice is kept in `localStorage` (`theme`), and until a visitor makes
-one the site follows their system. An inline script in `index.html` applies it before
+one the site is light, whatever their device is set to. An inline script in `index.html` applies it before
 the first paint.
 
 - `slate-*`, `gray-*`, `bg-white` and the pale chip tints change value in dark mode, so
