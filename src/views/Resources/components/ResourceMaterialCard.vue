@@ -12,7 +12,7 @@
           v-if="showImage"
           :src="logoSrc"
           :name="logoTitle"
-          class="size-5 object-contain"
+          class="size-5 object-contain [--logo-margin:3px]"
           loading="lazy"
           @error="imageFailed = true"
           @load="handleImageLoad"

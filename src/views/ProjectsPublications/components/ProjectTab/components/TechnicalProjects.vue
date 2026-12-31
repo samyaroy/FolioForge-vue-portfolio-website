@@ -45,7 +45,7 @@
                         <v-icon size="16">mdi-attachment</v-icon>
                     </div>
                     <div v-if="project.affiliation" class="min-w-0 flex-1 text-sm leading-5">{{ project.affiliation }}</div>
-                    <div v-if="project.logo" class="flex shrink-0 items-center gap-2">
+                    <div v-if="project.logo" class="flex shrink-0 items-center gap-2 dark:gap-3.5">
                         <LogoImage v-for="logo in project.logo" :key="logo" :logo="logo"
                             class="max-h-7" />
                     </div>

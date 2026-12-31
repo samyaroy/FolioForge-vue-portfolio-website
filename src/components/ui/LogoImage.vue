@@ -31,9 +31,13 @@ const label = computed(() => props.name || logoName(props.logo))
 
 <style scoped>
 /* Most institute logos are dark artwork on a transparent ground, so in dark mode
-   they keep the white they were drawn for. */
+   they keep the white they were drawn for. The margin around the artwork is a
+   shadow because that takes no layout space: padding would shrink the logo inside
+   the height each page gives it. Set --logo-margin where 5px does not suit, and
+   leave at least twice that between neighbouring logos. */
 :global(html.dark .logo-image) {
   border-radius: 4px;
   background: #ffffff;
+  box-shadow: 0 0 0 var(--logo-margin, 5px) #ffffff;
 }
 </style>

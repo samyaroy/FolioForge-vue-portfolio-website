@@ -83,13 +83,13 @@
           </p>
           <div
             v-if="course.logo"
-            class="flex items-center justify-end gap-0.5"
+            class="flex items-center justify-end gap-0.5 dark:gap-2"
             :class="hasCourseMeta(course) ? 'mt-2' : 'mt-1'"
           >
             <template v-for="(logo, li) in normalizedLogos(course.logo)" :key="logo">
               <LogoImage
                 :logo="logo"
-                class="h-6 w-auto object-contain opacity-95"
+                class="h-6 w-auto object-contain opacity-95 [--logo-margin:3px]"
                 @error="handleLogoError" />
               <span v-if="li < normalizedLogos(course.logo).length - 1" class="text-xs font-semibold">&bull;</span>
             </template>

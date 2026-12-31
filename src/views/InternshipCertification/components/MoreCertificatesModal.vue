@@ -48,7 +48,7 @@
 
             <!-- Issuer logo(s). A fixed 160px column ate half the width of the
                  dialog on a phone and left nothing for the title. -->
-            <div class="shrink-0 flex items-center justify-end gap-2 w-20 sm:w-40">
+            <div class="shrink-0 flex items-center justify-end gap-2 dark:gap-3.5 w-20 sm:w-40">
               <LogoImage v-for="logo in row.logos" :key="logo" :logo="logo"
                 class="h-10 sm:h-16 w-auto max-w-[40px] sm:max-w-[76px] object-contain" @error="handleLogoError" />
               <v-icon v-if="!row.logos.length" size="40" class="text-gray-300">
