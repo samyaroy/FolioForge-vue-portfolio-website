@@ -182,12 +182,12 @@
               </div>
             </div>
             <!-- The counter is a server-rendered image that gains a row for every
-                 3 new countries, up to 18 flags (maxflags) in 6 rows. The box is
+                 4 new countries, up to 24 flags (maxflags) in 6 rows. The box is
                  fixed so the footer keeps its size as flags are added, and the
                  image is scaled down if it is taller than the box. -->
-            <div class="mt-2 h-48 w-[200px]">
+            <div class="mt-2 h-48 w-60 max-w-full">
               <a href="https://info.flagcounter.com/Wh9G" target="_blank" rel="noopener noreferrer" class="block w-fit"><img
-                  src="https://s01.flagcounter.com/count2/Wh9G/bg_FFFFFF/txt_000000/border_CCCCCC/columns_3/maxflags_18/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
+                  src="https://s01.flagcounter.com/count2/Wh9G/bg_FFFFFF/txt_000000/border_CCCCCC/columns_4/maxflags_24/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
                   alt="Flag Counter" class="block max-h-48 max-w-full"></a>
             </div>
           </div>
