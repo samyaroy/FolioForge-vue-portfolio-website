@@ -4,7 +4,7 @@
          linked on it. The heading keeps its line; the link sits at its right
          and wraps under it on a narrow screen. -->
     <div class="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 class="text-2xl font-bold text-[#0e141b]">
+      <h2 class="text-2xl font-bold text-base_black">
         Projects Mentored
       </h2>
       <button v-if="showCreditRequest && projects.length" type="button"
@@ -22,7 +22,7 @@
         <!-- Semester Heading -->
         <div class="mb-4 flex items-start justify-between border-b pb-2 gap-4">
           <div class="min-w-0">
-            <h3 class="text-lg font-semibold text-[#0e141b]">
+            <h3 class="text-lg font-semibold text-base_black">
               {{ semesterBlock.semester }}
             </h3>
 
@@ -33,11 +33,11 @@
                  leads on the same line, a step up in size from the programme it
                  was held on, the two parted by a dot. -->
             <p v-if="semesterBlock.role || semesterBlock.programme" class="text-slate-600 text-sm mt-1 pl-3">
-              <span v-if="semesterBlock.role" class="text-[#0e141b] text-[15px] font-medium">{{ semesterBlock.role }}</span>
+              <span v-if="semesterBlock.role" class="text-base_black text-[15px] font-medium">{{ semesterBlock.role }}</span>
               <span v-if="semesterBlock.role && semesterBlock.programme" class="mx-1.5 text-slate-400">&middot;</span>
               <span v-if="semesterBlock.programme">{{ semesterBlock.programme }}</span>
             </p>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 mt-0.5 pl-3 text-sm text-[#4e7397]">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 mt-0.5 pl-3 text-sm text-steel">
               <span v-if="semesterBlock.institution?.name" class="flex items-center gap-1.5">
                 <v-icon size="15">mdi-domain</v-icon>
                 <SmartLink type="Institution" :text="semesterBlock.institution.name" />
@@ -61,7 +61,7 @@
             :aria-expanded="!isCollapsed(semesterBlock.semester)"
             :aria-label="isCollapsed(semesterBlock.semester) ? 'Expand semester' : 'Collapse semester'"
             @click="toggleSemester(semesterBlock.semester)">
-            <v-icon class="text-[#0e141b]">
+            <v-icon class="text-base_black">
               {{ isCollapsed(semesterBlock.semester) ? 'mdi-unfold-more-horizontal' : 'mdi-unfold-less-horizontal' }}
             </v-icon>
           </button>
@@ -82,12 +82,12 @@
               <div class="w-full md:w-[92%]">
                 <!-- Header -->
                 <div :class="isCollapsed(semesterBlock.semester) ? '' : 'mb-2'">
-                  <h4 class="text-md font-semibold text-[#0e141b]">
+                  <h4 class="text-md font-semibold text-base_black">
                     {{ project.title }}
                     <v-tooltip v-if="project.description" location="top">
                       <template #activator="{ props }">
                         <button v-bind="props" type="button"
-                          class="ml-1 inline-flex h-5 w-5 shrink-0 translate-y-[2px] items-center justify-center rounded-full text-[#1980e6] transition hover:bg-[#1980e6]/10 focus:outline-none"
+                          class="ml-1 inline-flex h-5 w-5 shrink-0 translate-y-[2px] items-center justify-center rounded-full text-brand transition hover:bg-[#1980e6]/10 focus:outline-none"
                           aria-label="Project description"
                           @click.stop="openDescription(project)">
                           <v-icon size="16">mdi-information-outline</v-icon>
@@ -109,13 +109,13 @@
                           <span v-if="student.email" class="ml-1">
                             <a :href="`mailto:${student.email}`" target="_blank" rel="noopener noreferrer"
                               aria-label="Email student" title="Email student">
-                            <v-icon size="16" class="text-[#1980e6]">mdi-email-outline</v-icon>
+                            <v-icon size="16" class="text-brand">mdi-email-outline</v-icon>
                             </a>
                           </span>
                           <span v-if="getStudentLinkedInUrl(student)" class="ml-1">
                             <a :href="getStudentLinkedInUrl(student)" target="_blank" rel="noopener noreferrer"
                               aria-label="Open student LinkedIn profile" title="Open student LinkedIn profile">
-                              <v-icon size="16" class="text-[#1980e6]">mdi-linkedin</v-icon>
+                              <v-icon size="16" class="text-brand">mdi-linkedin</v-icon>
                             </a>
                           </span>
                           <span
@@ -141,7 +141,7 @@
                   <template #activator="{ props }">
                     <a v-bind="props" :href="link.href" target="_blank"
                       rel="noopener noreferrer"
-                      class="flex h-8 w-8 items-center justify-center rounded-full border border-[#1980e6] text-[#1980e6] transition hover:bg-[#1980e6] hover:text-white"
+                      class="flex h-8 w-8 items-center justify-center rounded-full border border-[#1980e6] text-brand transition hover:bg-[#1980e6] hover:text-white"
                       :aria-label="link.ariaLabel">
                       <v-icon size="16">{{ link.icon }}</v-icon>
                     </a>
@@ -174,7 +174,7 @@
       <div v-if="hasMoreProjects" class="flex justify-end">
         <button
           type="button"
-          class="text-sm font-semibold text-[#1980e6] transition hover:text-[#0e64b8] focus:outline-none"
+          class="text-sm font-semibold text-brand transition hover:text-[#0e64b8] focus:outline-none"
           @click="showMoreProjects"
         >
           See more
@@ -434,6 +434,6 @@ const getAffiliationLocation = (project) => {
   border: 0;
   border-radius: 0;
   background: none;
-  color: #1980e6;
+  color: rgb(var(--brand));
 }
 </style>

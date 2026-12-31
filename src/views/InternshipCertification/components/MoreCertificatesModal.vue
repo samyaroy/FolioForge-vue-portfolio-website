@@ -2,7 +2,7 @@
   <v-dialog v-model="dialog" max-width="820" scrollable>
     <v-card class="rounded-lg">
       <v-card-title class="d-flex justify-space-between align-center">
-        <span class="text-lg font-bold text-[#0e141b]">More Certificates</span>
+        <span class="text-lg font-bold text-base_black">More Certificates</span>
         <v-btn icon variant="text" aria-label="Close" @click="dialog = false">
           <v-icon>mdi-close</v-icon>
         </v-btn>
@@ -17,7 +17,7 @@
             <div class="flex-1 min-w-0">
               <!-- Title, with the credential icon right beside it -->
               <div class="flex items-center gap-2 min-w-0">
-                <span class="font-semibold text-[#0e141b] truncate" :title="row.title">
+                <span class="font-semibold text-base_black truncate" :title="row.title">
                   {{ row.title }}
                 </span>
                 <DocumentViewer v-if="row.credLink" :src="row.credLink" :size="18" />
@@ -27,7 +27,7 @@
                    line (and the separator between them) only appears when
                    there is something to show. -->
               <p v-if="row.institution || row.platform"
-                class="flex items-center gap-2 text-sm text-[#4e7397] mt-0.5">
+                class="flex items-center gap-2 text-sm text-steel mt-0.5">
                 <v-icon size="14">mdi-school</v-icon>
                 <span class="truncate">
                   <SmartLink v-if="row.institution" :type="'Institute'" :text="row.institution" />
@@ -37,7 +37,7 @@
               </p>
 
               <!-- Issue date and tenure -->
-              <p v-if="row.date || row.duration" class="flex items-center gap-2 text-sm text-[#4e7397] mt-0.5">
+              <p v-if="row.date || row.duration" class="flex items-center gap-2 text-sm text-steel mt-0.5">
                 <v-icon size="14">mdi-calendar</v-icon>
                 <span>
                   {{ row.date }}

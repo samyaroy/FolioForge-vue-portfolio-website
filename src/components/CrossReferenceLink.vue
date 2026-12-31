@@ -9,10 +9,10 @@
     v-bind="reference.internal
       ? { to: reference.target }
       : { href: reference.target, target: '_blank', rel: 'noopener noreferrer' }"
-    class="float-right ml-4 flex items-center gap-1 text-[#1980e6] hover:text-[#0e141b] text-sm font-medium transition-colors duration-200"
+    class="float-right ml-4 flex items-center gap-1 text-brand hover:text-base_black text-sm font-medium transition-colors duration-200"
   >
     {{ reference.label }}
-    <v-icon size="16" class="arrow-jiggle text-[#1980e6]">mdi-arrow-right</v-icon>
+    <v-icon size="16" class="arrow-jiggle text-brand">mdi-arrow-right</v-icon>
   </component>
 </template>
 

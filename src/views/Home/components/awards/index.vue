@@ -2,7 +2,7 @@
   <div class="px-4 md:px-8 lg:px-20 py-4 bg-slate-50">
     <div class="max-w-[1200px] mx-auto">
       <div class="flex flex-wrap justify-between gap-3 p-4">
-        <h2 class="text-[#0e141b] tracking-light text-2xl sm:text-[32px] font-bold leading-tight min-w-0 sm:min-w-72">
+        <h2 class="text-base_black tracking-light text-2xl sm:text-[32px] font-bold leading-tight min-w-0 sm:min-w-72">
           {{ currentTitle }}
         </h2>
       </div>
@@ -130,7 +130,7 @@ onUnmounted(stopAutoSlide)
   outline: 0;
   border-radius: 0;
   background: transparent;
-  color: #1980e6;
+  color: rgb(var(--brand));
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -145,7 +145,7 @@ onUnmounted(stopAutoSlide)
   border: 0;
   outline: 0;
   background: transparent;
-  color: #0e141b;
+  color: rgb(var(--ink));
   box-shadow: none;
 }
 

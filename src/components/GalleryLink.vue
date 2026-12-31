@@ -9,7 +9,7 @@
     :aria-label="`See ${label} in the gallery`"
     :title="`In the gallery: ${label}`"
     :class="{ shadow: !shadowless }"
-    class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-[#1980e6] text-[#1980e6] transition hover:bg-[#1980e6] hover:text-white"
+    class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-[#1980e6] text-brand transition hover:bg-[#1980e6] hover:text-white"
   >
     <v-icon size="16">mdi-image-outline</v-icon>
   </RouterLink>

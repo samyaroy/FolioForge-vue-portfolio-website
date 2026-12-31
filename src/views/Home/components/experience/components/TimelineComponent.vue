@@ -19,32 +19,32 @@
       <!-- Role and dates sit on one line from `sm` up; on a phone the date drops
            below the title rather than squeezing it into a couple of words. -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <p class="text-[#0e141b] text-base font-medium leading-normal">
+        <p class="text-base_black text-base font-medium leading-normal">
           {{ title }}
           <span v-if="cred_link" class="inline-block ml-1 align-middle">
             <DocumentViewer :src="cred_link" />
           </span>
         </p>
-        <p class="text-[#4e7397] text-sm font-normal sm:shrink-0">{{ time }}</p>
+        <p class="text-steel text-sm font-normal sm:shrink-0">{{ time }}</p>
       </div>
 
       <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mt-1">
         <div class="flex min-w-0 flex-1 basis-full sm:basis-0 items-center gap-2">
-          <v-icon class="text-[#4e7397] shrink-0" size="16">mdi-domain</v-icon>
-          <p class="text-[#4e7397] text-sm">
+          <v-icon class="text-steel shrink-0" size="16">mdi-domain</v-icon>
+          <p class="text-steel text-sm">
             <SmartLink :text="organization" />
           </p>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <v-icon class="text-[#4e7397] shrink-0" size="16">mdi-map-marker</v-icon>
-            <p class="text-[#4e7397] text-sm">{{ location }}</p>
+            <v-icon class="text-steel shrink-0" size="16">mdi-map-marker</v-icon>
+            <p class="text-steel text-sm">{{ location }}</p>
           </div>
         </div>
       </div>
       <div v-if="supervisor" class="flex items-center gap-2 mt-1">
-        <v-icon class="text-[#4e7397]" size="16">mdi-account-tie</v-icon>
-        <p class="text-[#4e7397] text-sm">Supervisor:
+        <v-icon class="text-steel" size="16">mdi-account-tie</v-icon>
+        <p class="text-steel text-sm">Supervisor:
           <SmartLink v-if="supervisor.name" :type="'Person'" :text="supervisor.name" /><span v-if="supervisor.title">,
             {{ supervisor.title }}</span><span v-if="supervisor.department">, {{ supervisor.department }}</span><span
             v-if="supervisor.institution">, {{ supervisor.institution }}</span>
@@ -56,23 +56,23 @@
            only shares its row from `sm` up. -->
       <div v-if="projects" class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_auto_1fr] gap-x-2 mt-1 items-start">
         <!-- Icon -->
-        <v-icon class="text-[#4e7397] mt-[2px]" size="16">
+        <v-icon class="text-steel mt-[2px]" size="16">
           mdi-puzzle-outline
         </v-icon>
 
         <!-- Label -->
-        <span class="text-[#4e7397] text-sm font-medium whitespace-nowrap">
+        <span class="text-steel text-sm font-medium whitespace-nowrap">
           Projects:
         </span>
 
         <!-- Project list -->
-        <ul class="col-start-2 sm:col-start-3 grid gap-1 text-[#4e7397] text-sm">
+        <ul class="col-start-2 sm:col-start-3 grid gap-1 text-steel text-sm">
           <li v-for="(project, index) in projects" :key="index" class="leading-tight">
             <div>
               <span> &bull; </span><SmartLink :text="projectTitle(project)" />
             </div>
-            <div v-if="projectPrincipalInvestigator(project)" class="ml-4 mt-0.5 flex items-start gap-1 text-xs text-[#5f7f9d]">
-              <v-icon class="text-[#5f7f9d] mt-[1px] shrink-0" size="14">mdi-account-school</v-icon>
+            <div v-if="projectPrincipalInvestigator(project)" class="ml-4 mt-0.5 flex items-start gap-1 text-xs text-[#5f7f9d] dark:text-steel">
+              <v-icon class="text-[#5f7f9d] dark:text-steel mt-[1px] shrink-0" size="14">mdi-account-school</v-icon>
               <span>
                 PI: 
                 <SmartLink :type="'Person'" :text="projectPrincipalInvestigator(project)[0]"/>, 
@@ -83,9 +83,9 @@
         </ul>
       </div>
       <div v-if="department" class="flex items-center gap-2 mt-1">
-        <v-icon class="text-[#4e7397]" size="16">mdi-office-building-marker
+        <v-icon class="text-steel" size="16">mdi-office-building-marker
         </v-icon>
-        <p class="text-[#4e7397] text-sm">Department: {{ department }}</p>
+        <p class="text-steel text-sm">Department: {{ department }}</p>
       </div>
 
 
@@ -96,8 +96,8 @@
         <template v-for="(block, index) in descriptionBlocks" :key="index">
           <!-- flow-root so the cross-reference's float is contained by the
                line it belongs to instead of escaping the card. -->
-          <p v-if="block.kind === 'point'" class="content-justify text-[#0e141b] text-sm flow-root"><v-icon
-              class="text-[#4e7397]" size="16">mdi-circle-small</v-icon>
+          <p v-if="block.kind === 'point'" class="content-justify text-base_black text-sm flow-root"><v-icon
+              class="text-steel" size="16">mdi-circle-small</v-icon>
             <SmartLink :text="block.text" />
             <CrossReferenceLink v-if="block.reference" :reference="block.reference" />
           </p>
@@ -106,8 +106,8 @@
                one numbered list laid out in a row, wrapping when the row runs
                out. Delete this <ol> and the block model with it. -->
           <ol v-else class="pl-5 sm:pl-6 flex flex-wrap gap-x-7 gap-y-0.5">
-            <li v-for="(item, position) in block.items" :key="position" class="text-[#0e141b] text-sm">
-              <span class="text-[#4e7397] mr-1">{{ position + 1 }}.</span>
+            <li v-for="(item, position) in block.items" :key="position" class="text-base_black text-sm">
+              <span class="text-steel mr-1">{{ position + 1 }}.</span>
               <SmartLink :text="item.text" />
               <CrossReferenceLink v-if="item.reference" :reference="item.reference" />
             </li>
@@ -159,7 +159,7 @@ const props = defineProps({
   location: { type: String, required: true },
   description: { type: Array, default: null },
   icon: { type: String, default: 'mdi-school' },
-  iconColor: { type: String, default: 'text-[#1980e6]' },
+  iconColor: { type: String, default: 'text-brand' },
   // One URL, or a list of { label, url } documents shown as tabs in DocumentViewer.
   cred_link: { type: [String, Array, Object], default: '#' }
 })

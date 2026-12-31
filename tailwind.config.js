@@ -1,3 +1,52 @@
+import colors from 'tailwindcss/colors'
+import plugin from 'tailwindcss/plugin'
+
+// Dark mode swaps the values behind the utilities rather than asking every
+// template for a `dark:` twin, so `bg-slate-50` or `text-gray-600` in new code is
+// already themed. Light values are Tailwind's own.
+
+// Neutrals flip end for end. 950 is left out: it is only used for scrims, which
+// stay dark in both themes.
+const DARK_NEUTRALS = {
+  50: '#0f1012',
+  100: '#1f2125',
+  200: '#2b2e33',
+  300: '#3b3f46',
+  400: '#858b95',
+  500: '#9ba1ab',
+  600: '#b8bdc6',
+  700: '#d0d4da',
+  800: '#e4e6ea',
+  900: '#f3f4f6',
+}
+
+// Tinted chips: pale fills go deep, and the dark text on them goes pale. The
+// mid shades (borders, icons) read on either background and are not touched.
+const HUES = ['red', 'amber', 'green', 'emerald', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'pink', 'rose']
+const DARK_FILLS = { 50: 950, 100: 900 }
+const DARK_TEXT = { 600: 400, 700: 300, 800: 200 }
+
+const channels = (hex) => hex.match(/[0-9a-f]{2}/gi).map((part) => parseInt(part, 16)).join(' ')
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
+const scale = (name, shades) =>
+  Object.fromEntries(Object.keys(shades).map((shade) => [shade, token(`${name}-${shade}`)]))
+const hueScales = (shades) => Object.fromEntries(HUES.map((hue) => [hue, scale(hue, shades)]))
+
+const lightVars = {}
+const darkVars = {}
+for (const name of ['slate', 'gray']) {
+  for (const [shade, hex] of Object.entries(DARK_NEUTRALS)) {
+    lightVars[`--${name}-${shade}`] = channels(colors[name][shade])
+    darkVars[`--${name}-${shade}`] = channels(hex)
+  }
+}
+for (const hue of HUES) {
+  for (const [shade, darkShade] of Object.entries({ ...DARK_FILLS, ...DARK_TEXT })) {
+    lightVars[`--${hue}-${shade}`] = channels(colors[hue][shade])
+    darkVars[`--${hue}-${shade}`] = channels(colors[hue][darkShade])
+  }
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
@@ -16,8 +65,17 @@ export default {
       // values are authoritative here; `foreground` is kept so shadcn-vue
       // components that pair bg-primary with text-primary-foreground still work.
       colors: {
+        slate: scale('slate', DARK_NEUTRALS),
+        gray: scale('gray', DARK_NEUTRALS),
+        // Themed site colours; values are in src/style.css.
+        steel: token('steel'),
+        brand: token('brand'),
+        link: token('link'),
+        hairline: token('hairline'),
+        timeline: token('timeline'),
+        panel: token('panel'),
         base_black: {
-          DEFAULT: '#0e141b',
+          DEFAULT: token('ink'),
           700: '#1565c0',
         },
         primary: {
@@ -65,10 +123,23 @@ export default {
           5: 'hsl(var(--chart-5))',
         },
       },
+      // Per-property, so `text-white` on a blue button stays white while
+      // `bg-white` becomes the dark card surface.
+      backgroundColor: {
+        white: token('surface'),
+        ...hueScales(DARK_FILLS),
+      },
+      textColor: {
+        primary: { DEFAULT: token('brand') },
+        ...hueScales(DARK_TEXT),
+      },
       // No borderRadius override: the init remapped lg/md/sm to var(--radius),
       // which resized every rounded-md (18 uses) and rounded-sm (2) in the app.
       // shadcn-vue components fall back to Tailwind's defaults, which match.
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    plugin(({ addBase }) => addBase({ ':root': lightVars, 'html.dark': darkVars })),
+  ],
 }

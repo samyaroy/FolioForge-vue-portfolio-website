@@ -8,7 +8,7 @@
     @error="imageFailed = true"
     @load="handleImageLoad"
   />
-  <v-icon v-else size="16" class="mt-0.5 shrink-0 text-[#1980e6]">
+  <v-icon v-else size="16" class="mt-0.5 shrink-0 text-brand">
     {{ fallbackIcon }}
   </v-icon>
 </template>

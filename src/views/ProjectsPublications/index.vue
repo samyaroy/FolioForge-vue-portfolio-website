@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8">
       <!-- Page Header -->
       <div class="text-center mb-8">
-        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+        <h1 class="text-3xl sm:text-4xl font-black text-base_black tracking-[-0.033em]"
           :class="{ 'mb-4': showPageDescription }">
           Project & Publication
         </h1>

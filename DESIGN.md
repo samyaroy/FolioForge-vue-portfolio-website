@@ -50,6 +50,25 @@ Custom Tailwind colors (from [tailwind.config.js](tailwind.config.js)):
 | `secondary` | `#0e141b` | Same near-black as `base_black` |
 | `accent` | `#10b981` | Emerald accent (sparingly) |
 
+### Dark theme
+
+`html.dark` switches the theme. The toggle is `ThemeToggle.vue`, last in the header at
+every width; the choice is kept in `localStorage` (`theme`), and until a visitor makes
+one the site is light, whatever their device is set to. An inline script in `index.html` applies it before
+the first paint.
+
+- `slate-*`, `gray-*`, `bg-white` and the pale chip tints change value in dark mode, so
+  plain utilities are already themed. Don't add a `dark:` twin for them.
+- Use the site tokens instead of raw hex: `text-base_black`, `text-steel` (`#4e7397`),
+  `text-brand` (`#1980e6`), `text-link` (`#646cff`), `bg-hairline` (`#e7edf3`),
+  `bg-timeline` (`#d0dbe7`), `bg-panel` (`#eef3f8`). A raw hex stays the same in both
+  themes, which is right for brand fills such as `bg-[#1980e6]` with white text.
+- In scoped styles, use the variables: `color: rgb(var(--ink))`.
+- White that must stay white (controls over photos) is `bg-[#fff]`.
+
+Values live in `src/style.css` and `tailwind.config.js`; Vuetify's dark palette is in
+`src/main.ts` and must match them.
+
 Frequently used stock Tailwind colors (treat these as part of the palette):
 
 - **Page background:** `bg-slate-50` (`#f8fafc`).

@@ -10,7 +10,7 @@
       <section v-for="(group, groupIndex) in groups" :key="`${group.title}-${groupIndex}`">
         <h2
           v-if="group.title"
-          class="mb-4 text-sm font-bold text-[#0e141b]"
+          class="mb-4 text-sm font-bold text-base_black"
         >
           {{ group.title }}
         </h2>
@@ -26,7 +26,7 @@
                 class="min-w-0 flex-1 no-underline transition-colors"
               >
                 <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span class="min-w-0 max-w-full flex-auto break-words text-sm font-medium text-[#0e141b] group-hover:text-[#1980e6]">
+                  <span class="min-w-0 max-w-full flex-auto break-words text-sm font-medium text-base_black group-hover:text-brand">
                     {{ link.label }}
                   </span>
                   <span

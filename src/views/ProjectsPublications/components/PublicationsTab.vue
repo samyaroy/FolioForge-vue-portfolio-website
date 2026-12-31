@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white rounded-lg shadow-sm p-4 sm:p-8">
-    <h2 class="text-2xl font-bold text-[#0e141b] mb-6">Research Publications</h2>
+    <h2 class="text-2xl font-bold text-base_black mb-6">Research Publications</h2>
     <div v-if="publicationsByYear.length">
       <div v-for="yearGroup in publicationsByYear" :key="yearGroup.year" class="mb-12 last:mb-0">
         <div class="mb-6 flex items-center gap-4">
@@ -27,7 +27,7 @@
               </div>
 
               <div class="min-w-0 flex-1">
-                <h3 class="text-lg font-semibold text-[#0e141b] mb-2">{{ publication.title }}</h3>
+                <h3 class="text-lg font-semibold text-base_black mb-2">{{ publication.title }}</h3>
                 <div class="mb-3 flex flex-wrap gap-x-6 gap-y-2">
                   <p v-if="publication.authors"
                     class="flex w-full min-w-0 items-center gap-2 text-gray-600 md:w-max md:max-w-full md:min-w-[calc(50%_-_0.75rem)] md:flex-[1_1_auto]">
@@ -51,7 +51,7 @@
                       :href="getDoiUrl(publication.doi)"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="min-w-0 break-all text-[#1980e6] hover:underline"
+                      class="min-w-0 break-all text-brand hover:underline"
                       :title="getDoiLabel(publication.doi)"
                     >
                       {{ getDoiLabel(publication.doi) }}
@@ -66,7 +66,7 @@
                       :href="publication.link"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="min-w-0 break-all text-[#1980e6] hover:underline"
+                      class="min-w-0 break-all text-brand hover:underline"
                       :title="publication.link"
                     >
                       {{ getPublicationLinkLabel(publication.link) }}

@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-[#eef3f8] py-8">
+  <div class="min-h-screen bg-panel py-8">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <div class="mb-12">
-        <h1 class="text-3xl sm:text-4xl font-black text-[#0e141b] tracking-[-0.033em]"
+        <h1 class="text-3xl sm:text-4xl font-black text-base_black tracking-[-0.033em]"
           :class="{ 'mb-4': showPageDescription }">
           Did you know?
         </h1>
@@ -18,12 +18,12 @@
         <div
           v-for="(fact, index) in facts"
           :key="index"
-          class="flex flex-col rounded-xl bg-white p-6 shadow-sm ring-1 ring-[#e7edf3] transition-shadow duration-200 hover:shadow-md"
+          class="flex flex-col rounded-xl bg-white p-6 shadow-sm ring-1 ring-hairline transition-shadow duration-200 hover:shadow-md"
         >
-          <div class="mb-4 flex size-12 items-center justify-center rounded-full bg-[#e7f0fb] text-[#1980e6]">
+          <div class="mb-4 flex size-12 items-center justify-center rounded-full bg-[#e7f0fb] dark:bg-hairline text-brand">
             <v-icon size="24">{{ fact.icon || DEFAULT_FACT_ICON }}</v-icon>
           </div>
-          <h2 class="mb-2 text-lg font-bold text-[#0e141b]">{{ fact.title }}</h2>
+          <h2 class="mb-2 text-lg font-bold text-base_black">{{ fact.title }}</h2>
           <p class="text-slate-600">{{ fact.description }}</p>
         </div>
       </div>

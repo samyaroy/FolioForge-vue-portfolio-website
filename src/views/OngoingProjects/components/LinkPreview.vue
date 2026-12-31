@@ -45,7 +45,7 @@
          so the page's own description would repeat it and stretch the preview
          far past the project text. It stays available as the tooltip. -->
     <div class="flex flex-col gap-1 px-2.5 py-2">
-      <p class="line-clamp-2 break-words text-xs font-semibold leading-snug text-[#0e141b]">{{ heading }}</p>
+      <p class="line-clamp-2 break-words text-xs font-semibold leading-snug text-base_black">{{ heading }}</p>
       <span class="flex min-w-0 items-center gap-1 text-[11px] text-gray-500">
         <svg v-if="kind === 'kaggle'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="size-3 shrink-0" aria-hidden="true">
           <path fill="currentColor" :d="KAGGLE_PATH" />

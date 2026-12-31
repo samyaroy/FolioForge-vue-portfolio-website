@@ -14,7 +14,7 @@
       <div class="relative flex flex-col sm:flex-row flex-1 min-w-0">
         <div :class="mainColumnClass">
           <div>
-            <h3 class="text-md font-semibold text-[#0e141b]">
+            <h3 class="text-md font-semibold text-base_black">
               {{ other.title }}
               <span v-if="credentialLink" class="inline-block ml-1 align-middle">
                 <DocumentViewer :src="credentialLink" />

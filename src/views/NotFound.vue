@@ -3,10 +3,10 @@
     <div class="layout-container flex h-full grow flex-col">
       <div class="px-8 md:px-16 lg:px-20 flex flex-1 justify-center py-10">
         <div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1 items-center text-center">
-          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-[#4e7397]">
+          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-steel">
             Error 404
           </p>
-          <h1 class="mt-3 text-4xl font-black tracking-[-0.033em] text-[#0e141b]">
+          <h1 class="mt-3 text-4xl font-black tracking-[-0.033em] text-base_black">
             This page doesn't exist.
           </h1>
           <p class="mt-4 max-w-[560px] text-slate-600">

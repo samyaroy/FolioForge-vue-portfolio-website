@@ -1,11 +1,11 @@
 <template>
   <div class="bg-white rounded-lg shadow-sm p-4 sm:p-8">
-    <h2 class="text-2xl font-bold text-[#0e141b] mb-6">Posters</h2>
+    <h2 class="text-2xl font-bold text-base_black mb-6">Posters</h2>
 
     <div v-if="posters && posters.length > 0" class="space-y-6">
       <div v-for="poster in posters" :key="poster.id" class="border-l-4 border-[#1980e6] pl-4 sm:pl-6 py-4">
         <div class="flex items-start justify-between mb-3">
-          <h3 class="text-lg font-semibold text-[#0e141b] hover:text-[#1980e6] cursor-pointer">
+          <h3 class="text-lg font-semibold text-base_black hover:text-brand cursor-pointer">
             {{ poster.title }}
           </h3>
           <span class="text-sm text-gray-500">{{ poster.date }}</span>
@@ -14,12 +14,12 @@
         <p v-if="poster.authors" class="text-gray-600 mb-2"><v-icon size="20">mdi-account-group</v-icon><span class="px-3">{{ poster.authors }}</span></p>
         <p v-if="poster.description" class="content-justify text-gray-700 mb-3">{{ poster.description }}</p>
         <div v-if="poster.link" class="mb-3">
-          <a :href="poster.link" target="_blank" class="text-[#1980e6] hover:underline text-sm flex items-center">
+          <a :href="poster.link" target="_blank" class="text-brand hover:underline text-sm flex items-center">
             <v-img :src="posterIcon" alt="" width="18" height="18" class="mr-1 flex-grow-0" contain /> View Poster
           </a>
         </div>
         <div v-if="poster.cred_link" class="mb-3">
-          <a :href="poster.cred_link" target="_blank" class="text-[#1980e6] hover:underline text-sm flex items-center">
+          <a :href="poster.cred_link" target="_blank" class="text-brand hover:underline text-sm flex items-center">
             <v-icon size="20" class="mr-1">mdi-file-document-outline</v-icon> Credential Link
           </a>
         </div>

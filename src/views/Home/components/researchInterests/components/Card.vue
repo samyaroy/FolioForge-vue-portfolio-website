@@ -11,10 +11,10 @@
         ref="animatedIcon"
         :name="animatedName"
         :size="20"
-        class="text-[#1980e6] mb-2"
+        class="text-brand mb-2"
       />
-      <v-icon v-else class="text-[#1980e6] mb-2" size="20">{{ icon }}</v-icon>
-      <h3 class="text-[#0e141b] text-sm font-bold leading-tight">{{name}}</h3>
+      <v-icon v-else class="text-brand mb-2" size="20">{{ icon }}</v-icon>
+      <h3 class="text-base_black text-sm font-bold leading-tight">{{name}}</h3>
     </div>
   </div>
 </template>

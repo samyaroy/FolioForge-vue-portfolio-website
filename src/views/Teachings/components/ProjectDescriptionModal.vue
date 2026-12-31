@@ -5,8 +5,8 @@
       <div class="px-6 pt-5 pb-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[#0e141b] text-lg font-bold leading-tight">Project Description</p>
-            <p v-if="title" class="text-[#4e7397] text-sm mt-0.5">{{ title }}</p>
+            <p class="text-base_black text-lg font-bold leading-tight">Project Description</p>
+            <p v-if="title" class="text-steel text-sm mt-0.5">{{ title }}</p>
           </div>
           <v-btn icon variant="text" density="compact" @click="isOpen = false">
             <v-icon size="20">mdi-close</v-icon>
@@ -21,7 +21,7 @@
         <p class="content-justify text-sm text-slate-600 whitespace-pre-line">
           <template v-for="segment in segments" :key="segment.key">
             <a v-if="segment.href" :href="segment.href" target="_blank" rel="noopener noreferrer"
-              class="text-[#1980e6] hover:underline">{{ segment.text }}</a>
+              class="text-brand hover:underline">{{ segment.text }}</a>
             <SmartLink v-else-if="segment.smart" :text="segment.text" />
             <span v-else>{{ segment.text }}</span>
           </template>

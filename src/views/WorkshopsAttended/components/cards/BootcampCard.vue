@@ -10,7 +10,7 @@
 
         <!-- Header -->
         <div class="flex items-start gap-2">
-          <h3 class="text-md font-semibold text-[#0e141b]">
+          <h3 class="text-md font-semibold text-base_black">
             {{ bootcamp.title }}
             <span v-if="hasCurriculum" class="inline-block ml-1 align-middle">
               <v-tooltip text="View Curriculum" location="top">
@@ -21,7 +21,7 @@
                     variant="text"
                     density="compact"
                     size="x-small"
-                    class="text-[#4e7397] hover:text-[#1980e6]"
+                    class="text-steel hover:text-brand"
                     aria-label="View Curriculum"
                     @click="showCurriculumModal = true"
                   >
@@ -35,7 +35,7 @@
               :href="bootcamp.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="ml-1 inline-flex align-middle text-[#1980e6] transition-colors hover:text-[#0e141b]"
+              class="ml-1 inline-flex align-middle text-brand transition-colors hover:text-base_black"
               :aria-label="`Open ${bootcamp.title} link in a new tab`"
             >
               <AnimatedIcon name="external-link" :size="16" />

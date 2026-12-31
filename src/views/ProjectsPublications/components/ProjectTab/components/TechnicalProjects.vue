@@ -4,8 +4,8 @@
             class="w-full flex items-center justify-between text-left focus:outline-none mb-6"
             :aria-expanded="isOpen"
             @click="isOpen = !isOpen">
-            <h2 class="text-2xl font-bold text-[#0e141b]">Technical Projects</h2>
-            <v-icon class="text-[#0e141b]">
+            <h2 class="text-2xl font-bold text-base_black">Technical Projects</h2>
+            <v-icon class="text-base_black">
                 {{ isOpen ? 'mdi-unfold-less-horizontal' : 'mdi-unfold-more-horizontal' }}
             </v-icon>
         </button>
@@ -23,7 +23,7 @@
                 <div
                     class="grid gap-2"
                     :class="isOpen ? 'grid-cols-[minmax(0,1fr)_auto] items-start mb-3' : 'grid-cols-[minmax(0,1fr)_minmax(8rem,14rem)] items-start'">
-                    <h3 class="min-w-0 text-base sm:text-lg font-semibold text-[#0e141b]">{{ project.title }}</h3>
+                    <h3 class="min-w-0 text-base sm:text-lg font-semibold text-base_black">{{ project.title }}</h3>
                     <div class="min-w-0 text-right">
                         <span v-if="project.time_period" class="block text-sm text-gray-500">
                             {{ project.time_period }}
@@ -65,12 +65,12 @@
                     <div v-if="project.cred_link?.github || project.cred_link?.website" class="ml-auto flex shrink-0 gap-2">
                         <a v-if="project.cred_link?.github" :href="project.cred_link.github"
                             target="_blank"
-                            class="border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                            class="border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                             <v-icon size="16">mdi-github</v-icon>
                         </a>
                         <a v-if="project.cred_link?.website" :href="project.cred_link.website"
                             target="_blank"
-                            class="border border-[#01070d] text-[#000000] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition">
+                            class="border border-[#01070d] text-[#000000] dark:border-slate-400 dark:text-white w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#000000] hover:text-white transition">
                             <v-icon size="16">mdi-web</v-icon>
                         </a>
                     </div>
