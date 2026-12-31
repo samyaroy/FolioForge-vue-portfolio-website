@@ -181,13 +181,14 @@
                 <span>{{ location }}</span>
               </div>
             </div>
-            <!-- The counter is a server-rendered image, so its height comes from
-                 the row count: maxflags / columns. 24 flags over 3 columns = 8
-                 rows instead of the previous 5. -->
-            <div class="pt-2 pb-0">
-              <a href="https://info.flagcounter.com/Wh9G" target="_blank" rel="noopener noreferrer"><img
-                  src="https://s01.flagcounter.com/count2/Wh9G/bg_FFFFFF/txt_000000/border_CCCCCC/columns_3/maxflags_24/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
-                  alt="Flag Counter" border="0"></a>
+            <!-- The counter is a server-rendered image that gains a row for every
+                 4 new countries, up to 28 flags (maxflags) in 7 rows. The box is
+                 fixed so the footer keeps its size as flags are added, and the
+                 image is scaled down if it is taller than the box. -->
+            <div class="mt-2 h-48 w-60 max-w-full">
+              <a href="https://info.flagcounter.com/Wh9G" target="_blank" rel="noopener noreferrer" class="block w-fit"><img
+                  src="https://s01.flagcounter.com/count2/Wh9G/bg_FFFFFF/txt_000000/border_CCCCCC/columns_4/maxflags_28/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
+                  alt="Flag Counter" class="block max-h-48 max-w-full"></a>
             </div>
           </div>
         </div>
