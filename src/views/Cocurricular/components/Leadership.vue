@@ -1,7 +1,7 @@
 <template>
   <div :class="galleryIds.length ? 'pr-16' : 'pr-4'" class="relative border-l-4 border-[#1980e6] pl-4 sm:pl-6 py-4 rounded-md bg-slate-50">
     <div v-if="showEntryRole" class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between mb-2">
-      <h3 class="text-lg font-semibold text-[#0e141b]">
+      <h3 class="text-lg font-semibold text-base_black">
         {{ leadership.role }}
         <span v-if="leadership.cred_link" class="inline-block ml-2 align-middle">
           <DocumentViewer :src="leadership.cred_link" />
@@ -19,12 +19,12 @@
     <div class="grid grid-cols-[18px_minmax(0,1fr)] gap-x-2 mb-2">
       <template v-for="(affiliation, index) in affiliations" :key="index">
         <div class="flex flex-col items-center">
-          <div class="w-[1.5px] h-2" :class="showTimeline && index > 0 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+          <div class="w-[1.5px] h-2" :class="showTimeline && index > 0 ? 'bg-timeline' : 'bg-transparent'"></div>
           <div
             v-if="showTimeline"
             class="h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-[#1980e6] bg-white"
           ></div>
-          <div class="w-[1.5px] grow" :class="showTimeline && index < affiliations.length - 1 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+          <div class="w-[1.5px] grow" :class="showTimeline && index < affiliations.length - 1 ? 'bg-timeline' : 'bg-transparent'"></div>
         </div>
 
         <div class="pb-2 last:pb-0">
@@ -34,7 +34,7 @@
           <div v-if="affiliation.role" class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <!-- With the entry heading suppressed, these roles are the card's
                  headings, so they carry the heading's size. -->
-            <p class="text-lg font-semibold text-[#0e141b]">
+            <p class="text-lg font-semibold text-base_black">
               {{ affiliation.role }}
               <span v-if="affiliation.cred_link" class="inline-block ml-1.5 align-middle">
                 <DocumentViewer :src="affiliation.cred_link" />
@@ -48,14 +48,14 @@
 
           <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
             <div v-if="affiliation.name" class="flex items-center space-x-1">
-              <v-icon small class="text-[#1980e6]">mdi-office-building</v-icon>
+              <v-icon small class="text-brand">mdi-office-building</v-icon>
               <span class="text-gray-600">{{ affiliation.name }}</span>
               <a
                 v-if="affiliation.link"
                 :href="affiliation.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#1980e6] hover:underline text-sm"
+                class="text-brand hover:underline text-sm"
                 :aria-label="`Open ${affiliation.name} website`"
               >
                 <AnimatedIcon name="external-link" :size="16" class="text-gray-500" />
@@ -63,9 +63,9 @@
             </div>
 
             <div v-if="affiliation.host" class="flex items-center space-x-1">
-              <v-icon small class="text-[#1980e6]">mdi-domain</v-icon>
+              <v-icon small class="text-brand">mdi-domain</v-icon>
               <span v-if="affiliation.host.web_link" class="text-gray-700">
-                <a :href="affiliation.host.web_link" target="_blank" rel="noopener" class="text-[#1980e6] hover:underline text-sm">
+                <a :href="affiliation.host.web_link" target="_blank" rel="noopener" class="text-brand hover:underline text-sm">
                   {{ affiliation.host.name }}
                 </a>
               </span>
@@ -73,7 +73,7 @@
             </div>
 
             <div v-if="affiliation.institute" class="flex items-center space-x-1">
-              <v-icon small class="text-[#1980e6]">mdi-town-hall</v-icon>
+              <v-icon small class="text-brand">mdi-town-hall</v-icon>
               <span class="text-gray-700">
                 <SmartLink type="Institution" :text="affiliation.institute" />
               </span>

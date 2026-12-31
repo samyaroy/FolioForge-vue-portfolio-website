@@ -4,7 +4,7 @@
          instead of opening a dialog. -->
     <a v-if="url" :href="url" target="_blank" rel="noopener noreferrer"
         :aria-label="label" :title="label"
-        class="inline-flex no-underline text-[#646cff] hover:text-black transition-colors">
+        class="inline-flex no-underline text-link hover:text-black dark:hover:text-white transition-colors">
         <v-icon :size="size">mdi-link-variant</v-icon>
     </a>
 </template>

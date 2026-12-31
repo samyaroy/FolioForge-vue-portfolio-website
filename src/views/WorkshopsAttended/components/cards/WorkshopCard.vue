@@ -6,7 +6,7 @@
       <!-- LEFT (80%) -->
       <div class="w-full sm:w-[85%] min-w-0">
         <div>
-          <h3 class="text-md font-semibold text-[#0e141b]">
+          <h3 class="text-md font-semibold text-base_black">
             {{ workshop.title }}
             <span v-if="credentialLink" class="inline-block ml-1 align-middle">
               <DocumentViewer :src="credentialLink" />
@@ -132,7 +132,7 @@ const props = defineProps({
 
 // A workshop marked `special: true` gets navy; every other one gets steel.
 const borderClass = computed(() => (
-  props.accentClass || (props.workshop?.special === true ? 'border-blue-900' : 'border-[#4e7397]')
+  props.accentClass || (props.workshop?.special === true ? 'border-blue-900 dark:border-blue-400' : 'border-[#4e7397]')
 ))
 
 const metaColumnClass = [

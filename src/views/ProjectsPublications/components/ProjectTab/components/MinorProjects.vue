@@ -4,8 +4,8 @@
             class="w-full flex items-center justify-between text-left focus:outline-none mb-6"
             :aria-expanded="isOpen"
             @click="isOpen = !isOpen">
-            <h2 class="text-2xl font-bold text-[#0e141b]">Minor Projects</h2>
-            <v-icon class="text-[#0e141b]">
+            <h2 class="text-2xl font-bold text-base_black">Minor Projects</h2>
+            <v-icon class="text-base_black">
                 {{ isOpen ? 'mdi-unfold-less-horizontal' : 'mdi-unfold-more-horizontal' }}
             </v-icon>
         </button>
@@ -21,7 +21,7 @@
                 @keydown.enter="expandSection"
                 @keydown.space.prevent="expandSection">
                 <div class="flex items-start justify-between gap-4" :class="isOpen ? 'pb-4' : ''">
-                    <h3 class="text-lg font-semibold text-[#0e141b]">
+                    <h3 class="text-lg font-semibold text-base_black">
                         {{ project.title }}
                     </h3>
                     <div v-if="project.time_period" class="text-sm text-gray-600 flex items-center gap-1 shrink-0">
@@ -81,7 +81,7 @@
                                 <v-tooltip v-if="project.cred_link?.report" location="top">
                                     <template #activator="{ props }">
                                         <a v-bind="props" :href="project.cred_link.report" target="_blank" rel="noopener noreferrer"
-                                            class="mx-1 border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                            class="mx-1 border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                             <v-icon size="16">mdi-notebook</v-icon>
                                         </a>
                                     </template>
@@ -91,7 +91,7 @@
                                 <v-tooltip v-if="project.cred_link?.github" location="top">
                                     <template #activator="{ props }">
                                         <a v-bind="props" :href="project.cred_link.github" target="_blank" rel="noopener noreferrer"
-                                            class="border border-[#1980e6] text-[#1980e6] mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                            class="border border-[#1980e6] text-brand mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                             <v-icon size="16">mdi-github</v-icon>
                                         </a>
                                     </template>
@@ -102,7 +102,7 @@
                                     <template #activator="{ props }">
                                         <a v-bind="props" :href="project.cred_link.website" target="_blank"
                                             rel="noopener noreferrer"
-                                            class="border border-[#1980e6] text-[#1980e6] mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                            class="border border-[#1980e6] text-brand mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                             <v-icon size="16">mdi-web</v-icon>
                                         </a>
                                     </template>

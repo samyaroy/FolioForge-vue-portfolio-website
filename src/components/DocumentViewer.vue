@@ -5,7 +5,7 @@
             @click="open"
             @mouseenter="isHovered = true"
             @mouseleave="isHovered = false"
-            :color="isHovered ? '#000000' : '#646cff'">
+            :color="isHovered ? 'rgb(var(--ink-strong))' : 'rgb(var(--link))'">
             mdi-file-document-outline
         </v-icon>
 

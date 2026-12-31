@@ -55,7 +55,7 @@ const title = 'You are viewing the beta build of this site. Go to the stable sit
   /* slate-50, the background the Home hero inherits from its page wrapper. No
      border: the band is meant to disappear into the section beneath it and
      leave only the marker visible, not to draw a line under the header. */
-  background: #f8fafc;
+  background: rgb(var(--slate-50));
 }
 
 .beta-ribbon__content {

@@ -7,12 +7,12 @@
         </h3>
 
         <p v-if="affiliation.department" class="text-sm text-gray-600">
-          <v-icon size="16" class="text-[#4e7397] mr-1">mdi-domain</v-icon>
+          <v-icon size="16" class="text-steel mr-1">mdi-domain</v-icon>
           Department of {{ affiliation.department }}
         </p>
 
         <p v-if="affiliation.location" class="text-sm text-gray-500">
-          <v-icon size="16" class="text-[#4e7397] mr-2">mdi-map-marker</v-icon>
+          <v-icon size="16" class="text-steel mr-2">mdi-map-marker</v-icon>
           <span>{{ affiliation.location }}</span>
         </p>
       </div>
@@ -35,7 +35,7 @@
         :href="affiliation.link"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-[#1980e6] font-medium hover:underline"
+        class="text-brand font-medium hover:underline"
       >
         View details
       </a>

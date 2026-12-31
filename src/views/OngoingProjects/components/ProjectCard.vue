@@ -8,7 +8,7 @@
       <!-- Header -->
       <div class="flex items-start justify-between gap-4 mb-3">
         <div class="min-w-0 flex-1">
-          <h3 class="min-w-0 text-lg font-semibold text-[#0e141b]">
+          <h3 class="min-w-0 text-lg font-semibold text-base_black">
             {{ project.title }}
           </h3>
         </div>
@@ -41,8 +41,8 @@
 
         <!-- Affiliation -->
         <div v-if="project.affiliation" class="flex items-center gap-2">
-          <v-icon class="text-[#4e7397]" size="16">mdi-domain</v-icon>
-          <p class="text-[#4e7397] text-sm">
+          <v-icon class="text-steel" size="16">mdi-domain</v-icon>
+          <p class="text-steel text-sm">
             Affiliation: <SmartLink :text="project.affiliation" type="Organization" />
           </p>
         </div>

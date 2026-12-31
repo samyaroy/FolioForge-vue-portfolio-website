@@ -6,7 +6,7 @@
       <!-- LEFT (80%) -->
       <div class="w-full sm:w-[85%] min-w-0">
         <div>
-          <h3 class="text-md font-semibold text-[#0e141b]">
+          <h3 class="text-md font-semibold text-base_black">
             {{ event.title }}
             <span v-if="event.cred_link" class="inline-block ml-1 align-middle">
               <DocumentViewer :src="event.cred_link" />

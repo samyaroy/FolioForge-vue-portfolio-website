@@ -2,7 +2,7 @@
   <div class="px-4 md:px-8 lg:px-20 py-4 bg-white">
     <div class="max-w-[1200px] mx-auto">
       <div class="flex flex-wrap justify-between gap-3 p-4">
-        <h2 class="text-[#0e141b] tracking-light text-2xl sm:text-[32px] font-bold leading-tight min-w-0 sm:min-w-72">
+        <h2 class="text-base_black tracking-light text-2xl sm:text-[32px] font-bold leading-tight min-w-0 sm:min-w-72">
           Education
         </h2>
       </div>
@@ -33,10 +33,10 @@
       <div v-if="certifications && certifications.length" class="flex justify-end mt-6 mb-4">
         <router-link 
           to="/internships-certifications?tab=certifications" 
-          class="text-[#1980e6] hover:text-[#0e141b] text-sm font-medium transition-colors duration-200 flex items-center gap-1"
+          class="text-brand hover:text-base_black text-sm font-medium transition-colors duration-200 flex items-center gap-1"
         >
           See other certifications
-          <v-icon size="16" class="arrow-jiggle text-[#1980e6]">mdi-arrow-right</v-icon>
+          <v-icon size="16" class="arrow-jiggle text-brand">mdi-arrow-right</v-icon>
         </router-link>
       </div>
     </div>

@@ -15,7 +15,7 @@
               :rel="contact.kind === 'email' ? undefined : 'noopener noreferrer'"
               :aria-label="contact.label"
               :title="contact.label"
-              class="ml-1 inline-flex items-center align-[-0.15em] text-[#4e7397] transition-colors duration-200 hover:text-[#1980e6]"
+              class="ml-1 inline-flex items-center align-[-0.15em] text-steel transition-colors duration-200 hover:text-brand"
             ><img
                 v-if="contact.kind === 'orcid'"
                 :src="orcidIcon"

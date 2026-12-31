@@ -3,7 +3,7 @@
     <div v-if="showOtherHostedEventsLink" class="text-sm text-end">
       <a
         href="#other-hosted-events"
-        class="inline-flex items-center font-medium text-[#1980e6] hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-[#1980e6] focus:ring-offset-2"
+        class="inline-flex items-center font-medium text-brand hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-[#1980e6] focus:ring-offset-2"
         @click.prevent="isOtherHostedEventsModalOpen = true"
       >
         <span>Other Hosted Events</span>

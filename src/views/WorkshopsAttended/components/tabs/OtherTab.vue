@@ -19,11 +19,11 @@
       <div v-if="hasMoreOthers" class="flex justify-end">
         <a
           href="#"
-          class="text-[#1980e6] hover:text-[#1980e6] text-sm font-medium transition-colors duration-200 flex items-center gap-1"
+          class="text-brand hover:text-brand text-sm font-medium transition-colors duration-200 flex items-center gap-1"
           @click.prevent="loadMoreOthers"
         >
           Load more
-          <v-icon size="16" class="arrow-jiggle text-[#1980e6]">mdi-arrow-right</v-icon>
+          <v-icon size="16" class="arrow-jiggle text-brand">mdi-arrow-right</v-icon>
         </a>
       </div>
     </div>

@@ -22,7 +22,7 @@
         'relative z-[1] inline-flex items-center px-3 py-2 sm:px-6 sm:py-3 rounded-md text-sm font-medium transition-colors duration-200',
         modelValue === tab.id
           ? ['text-white', indicator ? '' : 'bg-[#1980e6] shadow-sm']
-          : 'text-gray-600 hover:text-[#1980e6] hover:bg-gray-50',
+          : 'text-gray-600 hover:text-brand hover:bg-gray-50',
         tab.highlight && modelValue !== tab.id ? 'tab-highlight-idle' : ''
       ]"
     >
@@ -132,11 +132,15 @@ onBeforeUnmount(() => {
   margin-right: 0.45rem;
   border-radius: 9999px;
   background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
-  box-shadow: 0 0 0 1.5px #fff, 0 2px 6px rgba(236, 72, 153, 0.35);
+  box-shadow: 0 0 0 1.5px rgb(var(--surface)), 0 2px 6px rgba(236, 72, 153, 0.35);
 }
 
 .tab-highlight-idle {
   background-image: linear-gradient(135deg, #fff7ed 0%, #fdf2f8 100%);
+}
+
+:global(html.dark .tab-highlight-idle) {
+  background-image: linear-gradient(135deg, #3a2a17 0%, #3a1c2e 100%);
 }
 
 .tab-highlight-idle .tab-highlight-badge {
@@ -145,12 +149,12 @@ onBeforeUnmount(() => {
 
 @keyframes tab-highlight-pulse {
   0% {
-    box-shadow: 0 0 0 1.5px #fff, 0 0 0 1.5px rgba(236, 72, 153, 0.55);
+    box-shadow: 0 0 0 1.5px rgb(var(--surface)), 0 0 0 1.5px rgba(236, 72, 153, 0.55);
   }
 
   70%,
   100% {
-    box-shadow: 0 0 0 1.5px #fff, 0 0 0 9px rgba(236, 72, 153, 0);
+    box-shadow: 0 0 0 1.5px rgb(var(--surface)), 0 0 0 9px rgba(236, 72, 153, 0);
   }
 }
 
@@ -159,7 +163,11 @@ onBeforeUnmount(() => {
     transition: none;
   }
 
-  .tab-highlight-idle .tab-highlight-badge {
+  :global(html.dark .tab-highlight-idle) {
+  background-image: linear-gradient(135deg, #3a2a17 0%, #3a1c2e 100%);
+}
+
+.tab-highlight-idle .tab-highlight-badge {
     animation: none;
   }
 }

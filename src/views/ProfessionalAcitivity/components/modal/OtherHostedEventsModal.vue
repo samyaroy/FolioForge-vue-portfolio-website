@@ -3,7 +3,7 @@
     <Transition name="modal-fade">
       <div
         v-if="modelValue"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 px-4 py-6"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 dark:bg-black/60 px-4 py-6"
         role="dialog"
         aria-modal="true"
         aria-labelledby="other-hosted-events-title"
@@ -12,10 +12,10 @@
         <div class="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg bg-slate-50 shadow-2xl">
           <header class="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-widest text-[#1980e6]">
+              <p class="text-xs font-semibold uppercase tracking-widest text-brand">
                 Professional Activities
               </p>
-              <h2 id="other-hosted-events-title" class="mt-1 text-2xl font-black text-[#0e141b]">
+              <h2 id="other-hosted-events-title" class="mt-1 text-2xl font-black text-base_black">
                 Other Hosted Events
               </h2>
             </div>

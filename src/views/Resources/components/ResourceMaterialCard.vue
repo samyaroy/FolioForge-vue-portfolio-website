@@ -7,7 +7,7 @@
     class="group flex flex-wrap items-stretch gap-x-4 gap-y-2 border-b border-slate-200 pb-4 no-underline last:border-b-0"
   >
     <div class="flex w-12 shrink-0 justify-center pt-1">
-      <div class="flex size-10 items-center justify-center overflow-hidden rounded-full bg-[#1980e6]/10 text-[#1980e6]">
+      <div class="flex size-10 items-center justify-center overflow-hidden rounded-full bg-[#1980e6]/10 text-brand">
         <LogoImage
           v-if="showImage"
           :src="logoSrc"
@@ -24,8 +24,8 @@
     <div class="min-w-0 flex-1 basis-40">
       <div class="flex items-start justify-between gap-3">
         <h3
-          class="font-semibold text-[#0e141b]"
-          :class="material.url ? 'group-hover:text-[#1980e6]' : ''"
+          class="font-semibold text-base_black"
+          :class="material.url ? 'group-hover:text-brand' : ''"
         >
           {{ material.title }}
         </h3>
@@ -56,7 +56,7 @@
         <v-icon size="20" aria-hidden="true">mdi-currency-inr</v-icon>
         <span class="sr-only">Paid, not available for free</span>
       </span>
-      <span v-else class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#1980e6]">
+      <span v-else class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-brand">
         Visit
         <v-icon size="16" class="arrow-jiggle">
           mdi-arrow-right

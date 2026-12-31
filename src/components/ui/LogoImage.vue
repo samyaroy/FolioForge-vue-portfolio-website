@@ -3,7 +3,7 @@
        after the cursor rests on the logo, and never in some embedded browsers. -->
   <v-tooltip :text="label" location="top" :disabled="!label" content-class="!text-[0.8125rem]">
     <template #activator="{ props: activator }">
-      <img v-bind="mergeProps($attrs, activator)" :src="src || logoUrl(logo)" :alt="label">
+      <img v-bind="mergeProps($attrs, activator)" :src="src || logoUrl(logo)" :alt="label" class="logo-image">
     </template>
   </v-tooltip>
 </template>
@@ -28,3 +28,12 @@ const props = defineProps({
 
 const label = computed(() => props.name || logoName(props.logo))
 </script>
+
+<style scoped>
+/* Most institute logos are dark artwork on a transparent ground, so in dark mode
+   they keep the white they were drawn for. */
+:global(html.dark .logo-image) {
+  border-radius: 4px;
+  background: #ffffff;
+}
+</style>

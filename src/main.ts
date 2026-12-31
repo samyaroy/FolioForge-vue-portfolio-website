@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
+import { createApp, watch } from 'vue'
 import './style.css'
 // Inter with its optical-size axis, so small text and headlines switch cuts the
 // way SF Pro Text and Display do. Used on non-Apple devices; see style.css.
@@ -9,6 +9,7 @@ import '@fontsource-variable/inter/opsz.css'
 import './bones/shell'
 import App from './App.vue'
 import router from './router'
+import { isDark } from './utils/theme'
 
 // Vuetify. Components and directives are resolved per-usage by
 // vite-plugin-vuetify (see vite.config.ts), which scans templates and imports
@@ -24,6 +25,24 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 library.add(faKaggle)
 
-const vuetify = createVuetify()
+// Light is Vuetify's stock theme. Dark uses the surfaces from style.css, so
+// dialogs, tables and the footer match the Tailwind-styled cards around them.
+const vuetify = createVuetify({
+  theme: {
+    defaultTheme: isDark.value ? 'dark' : 'light',
+    themes: {
+      dark: {
+        colors: {
+          background: '#0f1012',
+          surface: '#18191c',
+          primary: '#6cb0f5',
+          'on-background': '#eceef1',
+          'on-surface': '#eceef1',
+        },
+      },
+    },
+  },
+})
+watch(isDark, (dark) => vuetify.theme.change(dark ? 'dark' : 'light'))
 
 createApp(App).use(router).use(vuetify).component('font-awesome-icon', FontAwesomeIcon).mount('#app')

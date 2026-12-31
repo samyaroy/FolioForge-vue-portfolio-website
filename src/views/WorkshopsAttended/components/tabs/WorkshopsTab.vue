@@ -3,7 +3,7 @@
     <div v-if="showOtherLearningEngagements" class="text-sm text-end">
       <a
         href="#other-learning-engagements"
-        class="inline-flex items-center  font-medium text-[#1980e6] hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-[#1980e6] focus:ring-offset-2"
+        class="inline-flex items-center  font-medium text-brand hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-[#1980e6] focus:ring-offset-2"
         @click.prevent="isOtherLearningModalOpen = true"
       >
         <span>Other Learning Engagements</span>
@@ -34,11 +34,11 @@
       <div v-if="hasMoreWorkshops" class="flex justify-end">
         <a
           href="#"
-          class="text-[#1980e6] hover:text-[#1980e6] text-sm font-medium transition-colors duration-200 flex items-center gap-1"
+          class="text-brand hover:text-brand text-sm font-medium transition-colors duration-200 flex items-center gap-1"
           @click.prevent="loadMoreWorkshops"
         >
           Load more
-          <v-icon size="16" class="arrow-jiggle text-[#1980e6]">mdi-arrow-right</v-icon>
+          <v-icon size="16" class="arrow-jiggle text-brand">mdi-arrow-right</v-icon>
         </a>
       </div>
     </div>

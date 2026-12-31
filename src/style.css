@@ -11,9 +11,9 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: #213547;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,11 +23,11 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: rgb(var(--link));
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: rgb(var(--link-hover));
 }
 
 body {
@@ -152,7 +152,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: #f9f9f9;
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -177,17 +177,69 @@ button:focus-visible {
   padding: 0;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* Theme colours, as RGB channels so Tailwind can add opacity to them. The names
+   are exposed as utilities in tailwind.config.js (text-steel, bg-hairline, ...);
+   scoped styles use them directly: `color: rgb(var(--ink))`.
+
+   The slate, gray and tint scales (--slate-*, --blue-100, ...) are generated in
+   tailwind.config.js, with dark values under `html.dark`. */
+:root {
+  --surface: 255 255 255;
+  --ink: 14 20 27;
+  --ink-strong: 0 0 0;
+  --steel: 78 115 151;
+  --brand: 25 128 230;
+  --brand-deep: 21 101 192;
+  --link: 100 108 255;
+  --link-hover: 116 123 255;
+  --hairline: 231 237 243;
+  --timeline: 208 219 231;
+  --panel: 238 243 248;
+  --course-core: #bbf7d0;
+  --course-other: #bfdbfe;
+}
+
+html.dark {
+  --surface: 24 25 28;
+  --ink: 236 238 241;
+  --ink-strong: 255 255 255;
+  --steel: 169 180 192;
+  --brand: 108 176 245;
+  --brand-deep: 154 204 255;
+  --link: 165 180 252;
+  --link-hover: 213 220 255;
+  --hairline: 40 43 48;
+  --timeline: 64 69 77;
+  --panel: 15 16 18;
+  --course-core: #23563a;
+  --course-other: #27477a;
+
+  color-scheme: dark;
+  color: rgb(var(--ink));
+  background-color: rgb(var(--slate-50));
+}
+
+/* `:where` keeps this as weak as the plain `button` rule above, so background
+   utilities on a button still win. */
+:where(html.dark) button {
+  background-color: rgb(var(--slate-100));
+}
+
+/* Vuetify ships .bg-white, .text-black and .bg-primary as `!important`, which no
+   Tailwind token can override, so dark mode has to answer in kind. */
+html.dark .bg-white {
+  background-color: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+}
+
+html.dark .text-black {
+  color: rgb(var(--ink-strong)) !important;
+}
+
+/* The dark theme's primary is lightened for text; fills keep the brand blue so
+   the white label on them stays readable. */
+html.dark .bg-primary {
+  background-color: #1980e6 !important;
 }
 
 /* shadcn-vue theme tokens. These only feed the `background`/`card`/`muted`/etc.

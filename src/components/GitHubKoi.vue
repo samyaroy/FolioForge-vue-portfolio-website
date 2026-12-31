@@ -24,13 +24,13 @@
       <div class="flex min-w-0 max-w-[640px] flex-[0_1_640px] flex-col items-start gap-4 pt-4 sm:pt-6 text-left">
         <div class="flex flex-col items-start gap-2">
           <!-- The asterisk points to the source note at the bottom of the section. -->
-          <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1565c0]">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1565c0] dark:text-brand">
             Today's koi<sup class="ml-0.5 text-[10px]" aria-hidden="true">*</sup>
           </span>
           <!-- The note sits beside the heading, not inside it, so the section's
                accessible name stays "Meet my GitHub koi". -->
           <div class="flex flex-wrap items-baseline gap-x-2">
-            <h2 id="github-koi-heading" class="text-2xl font-extrabold tracking-[-0.02em] text-[#0e141b]">
+            <h2 id="github-koi-heading" class="text-2xl font-extrabold tracking-[-0.02em] text-base_black">
               Meet my GitHub koi
             </h2>
             <span class="text-xs text-slate-500">(Updated daily)</span>
@@ -45,13 +45,13 @@
     <!-- The asterisk's note. The koi is the last thing on the Contact page, so this
          lands just above the page quote, on the right. It hides with the koi. -->
     <p class="mt-5 self-end text-right text-xs text-slate-500">
-      <span class="text-[#1565c0]" aria-hidden="true">*</span>
+      <span class="text-[#1565c0] dark:text-brand" aria-hidden="true">*</span>
       Drawn with git-koi by Anthony Yalong · Source:
       <a
         href="https://github.com/yalongwastaken/git-koi"
         target="_blank"
         rel="noopener noreferrer"
-        class="underline transition-colors duration-200 hover:text-[#1980e6]"
+        class="underline transition-colors duration-200 hover:text-brand"
       >github.com/yalongwastaken/git-koi</a>
     </p>
   </section>

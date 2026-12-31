@@ -19,7 +19,7 @@
            title, since there is no narrow strip for it to fold into. -->
       <h2
         v-if="!collapsed || stacked"
-        class="text-lg font-bold text-[#0e141b]"
+        class="text-lg font-bold text-base_black"
         :class="{ 'lg:hidden': collapsed }"
       >
         {{ title }}
@@ -30,7 +30,7 @@
           <button
             v-bind="props"
             type="button"
-            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1980e6]/10 text-[#1980e6] outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1980e6]/10 text-brand outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none"
             :aria-expanded="!collapsed"
             :aria-label="toggleLabel"
             @click="collapsed = !collapsed"

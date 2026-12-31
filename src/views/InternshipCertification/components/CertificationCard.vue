@@ -7,8 +7,8 @@
          under the content instead of taking a 15% slice of a phone screen. -->
     <div class="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-6">
       <div class="w-full sm:w-[85%] min-w-0 ml-6">
-        <h3 class="text-xl font-bold text-[#0e141b] mb-2">{{ certification.title }}</h3>
-        <div class="flex items-center gap-2 text-[#4e7397] text-sm mb-1">
+        <h3 class="text-xl font-bold text-base_black mb-2">{{ certification.title }}</h3>
+        <div class="flex items-center gap-2 text-steel text-sm mb-1">
           <v-icon size="16">mdi-school</v-icon>
           <span>
             <SmartLink :type="'Institute'" :text="certification.issuer.institution" />
@@ -17,13 +17,13 @@
             <SmartLink :type="'Institute'" :text="certification.issuer.platform" />
           </span>
         </div>
-        <div v-if="certification.instructor" class="flex items-center gap-2 text-[#4e7397] text-sm mb-1">
+        <div v-if="certification.instructor" class="flex items-center gap-2 text-steel text-sm mb-1">
           <v-icon size="16">mdi-account</v-icon>
           <span>
             <SmartLink :type="'Person'" :text="certification.instructor" />
           </span>
         </div>
-        <div class="flex items-center gap-2 text-[#4e7397] text-sm mb-3">
+        <div class="flex items-center gap-2 text-steel text-sm mb-3">
           <v-icon size="16">mdi-calendar</v-icon>
           <span>{{ certification.date }} <span v-if="certification.duration">({{ certification.duration
               }})</span></span>
@@ -31,7 +31,7 @@
 
         <div v-if="certification.skills && certification.skills.length" class="flex flex-wrap gap-2 mt-4">
           <span v-for="skill in certification.skills" :key="skill"
-            class="px-3 py-1 text-xs font-medium bg-gray-100 text-[#4e7397] rounded-full">
+            class="px-3 py-1 text-xs font-medium bg-gray-100 text-steel rounded-full">
             {{ skill }}
           </span>
         </div>
@@ -43,7 +43,7 @@
         </div>
 
         <div v-if="certification.issuer.location"
-          class="mt-2 sm:mt-4 flex w-full justify-end gap-1 text-[#4e7397] text-sm pr-4">
+          class="mt-2 sm:mt-4 flex w-full justify-end gap-1 text-steel text-sm pr-4">
           <v-icon size="16">mdi-map-marker</v-icon>
           <span>{{ certification.issuer.location }}</span>
         </div>

@@ -40,7 +40,7 @@ const quote = computed(() => {
 <style scoped>
 .quote-div {
   padding: 2rem 1rem 2.25rem;
-  background: #f8fafc;
+  background: rgb(var(--slate-50));
 }
 
 .quote-div__inner {
@@ -49,10 +49,10 @@ const quote = computed(() => {
   margin: 0 auto;
   padding: 1.35rem 1.5rem 1.35rem 4.75rem;
   overflow: hidden;
-  border: 1px solid rgba(78, 115, 151, 0.18);
+  border: 1px solid rgb(var(--steel) / 0.18);
   border-left: 5px solid #4e7397;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--surface) / 0.9);
   box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
 }
 
@@ -60,7 +60,7 @@ const quote = computed(() => {
   position: absolute;
   top: 0.1rem;
   left: 1.2rem;
-  color: rgba(78, 115, 151, 0.2);
+  color: rgb(var(--steel) / 0.2);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 5rem;
   line-height: 1;
@@ -72,7 +72,7 @@ const quote = computed(() => {
 
 .quote-div__quote p {
   margin: 0;
-  color: #0f172a;
+  color: rgb(var(--slate-900));
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(0.9rem, 1.15vw, 1.05rem);
   font-style: italic;
@@ -85,7 +85,7 @@ const quote = computed(() => {
   align-items: baseline;
   gap: 0.5rem;
   margin-top: 0.65rem;
-  color: #4e7397;
+  color: rgb(var(--steel));
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -93,7 +93,7 @@ const quote = computed(() => {
 }
 
 .quote-div__source {
-  color: rgba(78, 115, 151, 0.7);
+  color: rgb(var(--steel) / 0.7);
   font-style: italic;
   font-weight: 600;
   letter-spacing: 0.08em;

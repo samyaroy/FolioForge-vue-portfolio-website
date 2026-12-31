@@ -5,19 +5,19 @@
     <div class="grid grid-cols-[18px_minmax(0,1fr)] gap-x-2">
       <template v-for="(entry, index) in roles" :key="index">
         <div class="flex flex-col items-center">
-          <div class="w-[1.5px] h-2" :class="showTimeline && index > 0 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+          <div class="w-[1.5px] h-2" :class="showTimeline && index > 0 ? 'bg-timeline' : 'bg-transparent'"></div>
           <div
             v-if="showTimeline"
             class="h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-green-500 bg-white"
           ></div>
-          <div class="w-[1.5px] grow" :class="showTimeline && index < roles.length - 1 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+          <div class="w-[1.5px] grow" :class="showTimeline && index < roles.length - 1 ? 'bg-timeline' : 'bg-transparent'"></div>
         </div>
 
         <div class="pb-2 last:pb-0">
           <!-- Role, its credential or link, and the period it ran for. A role
                carries one or the other; a credential wins if both are set. -->
           <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h3 class="text-lg font-semibold text-[#0e141b]">
+            <h3 class="text-lg font-semibold text-base_black">
               {{ entry.role }}
               <span v-if="entry.cred_link" class="inline-block ml-1.5 align-middle">
                 <DocumentViewer :src="entry.cred_link" />
@@ -32,7 +32,7 @@
           </div>
 
           <p v-if="entry.organization" class="text-gray-700 flex items-start gap-1.5">
-            <v-icon size="16" class="text-[#1980e6] mt-0.5">mdi-domain</v-icon>
+            <v-icon size="16" class="text-brand mt-0.5">mdi-domain</v-icon>
             <SmartLink :type="'Institution'" :text="entry.organization" />
           </p>
 
@@ -43,13 +43,13 @@
           <div v-if="entry.fields.length" class="mt-0.5 grid grid-cols-[18px_minmax(0,1fr)] gap-x-1.5">
             <template v-for="(field, fieldIndex) in entry.fields" :key="fieldIndex">
               <div class="flex flex-col items-center">
-                <div class="w-[1.5px] h-1.5" :class="entry.showFieldTimeline && fieldIndex > 0 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+                <div class="w-[1.5px] h-1.5" :class="entry.showFieldTimeline && fieldIndex > 0 ? 'bg-timeline' : 'bg-transparent'"></div>
                 <div
                   v-if="entry.showFieldTimeline"
                   class="h-2 w-2 shrink-0 rounded-full border-[1.5px] border-green-500 bg-white"
                 ></div>
                 <v-icon v-else size="14" class="text-gray-400">mdi-tag-outline</v-icon>
-                <div class="w-[1.5px] grow" :class="entry.showFieldTimeline && fieldIndex < entry.fields.length - 1 ? 'bg-[#d0dbe7]' : 'bg-transparent'"></div>
+                <div class="w-[1.5px] grow" :class="entry.showFieldTimeline && fieldIndex < entry.fields.length - 1 ? 'bg-timeline' : 'bg-transparent'"></div>
               </div>
 
               <div class="flex items-start justify-between gap-4 pb-0.5">

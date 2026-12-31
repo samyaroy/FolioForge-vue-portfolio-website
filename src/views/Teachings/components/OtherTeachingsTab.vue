@@ -1,6 +1,6 @@
 <template>
     <div class="bg-white rounded-lg shadow-sm p-4 sm:p-8">
-        <h2 class="text-2xl font-bold text-[#0e141b] mb-6">
+        <h2 class="text-2xl font-bold text-base_black mb-6">
             Other Teaching Activities
         </h2>
 
@@ -9,7 +9,7 @@
                 class="border-l-4 border-blue-500 bg-gray-50 pl-6 py-4 rounded-lg ">
                 <!-- Header -->
                 <div class="flex items-start justify-between mb-2">
-                    <h3 class="text-lg font-bold text-[#0e141b]">
+                    <h3 class="text-lg font-bold text-base_black">
                         {{ item.title }}
                     </h3>
 

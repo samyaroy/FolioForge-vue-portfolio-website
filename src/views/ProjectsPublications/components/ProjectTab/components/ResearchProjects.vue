@@ -1,7 +1,7 @@
 <template>
     <div class="bg-white rounded-lg shadow-sm p-4 sm:p-8">
         <div class="mb-6 flex items-center justify-between gap-4">
-            <h2 class="text-2xl font-bold text-[#0e141b]">
+            <h2 class="text-2xl font-bold text-base_black">
                 Research & Academic Projects
             </h2>
         </div>
@@ -12,7 +12,7 @@
 
                 <!-- TITLE -->
                 <div class="flex items-start justify-between gap-4 mb-4">
-                    <h3 class="text-lg font-semibold text-[#0e141b]">
+                    <h3 class="text-lg font-semibold text-base_black">
                         {{ project.title }}
                     </h3>
                     <p v-if="project.time_period"
@@ -77,7 +77,7 @@
                                     <template #activator="{ props }">
                                         <a v-bind="props" v-if="project.cred_link?.report" :href="project.cred_link.report"
                                             target="_blank"
-                                            class="mx-1 icon-wrapper border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                            class="mx-1 icon-wrapper border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                             <v-icon size="16">mdi-notebook</v-icon>
                                         </a>
                                     </template>
@@ -85,7 +85,7 @@
                                 </v-tooltip>
 
                                 <a v-if="project.cred_link?.researchgate" :href="project.cred_link.researchgate" target="_blank"
-                                    class="mx-1 icon-wrapper border border-[#1980e6] text-[#1980e6] w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                    class="mx-1 icon-wrapper border border-[#1980e6] text-brand w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                     <v-icon class="circle-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="icon-svg">
                                             <path
@@ -96,12 +96,12 @@
                                 </a>
 
                                 <a v-if="project.cred_link?.github" :href="project.cred_link.github" target="_blank"
-                                    class="border border-[#1980e6] text-[#1980e6] mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                    class="border border-[#1980e6] text-brand mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                     <v-icon size="16">mdi-github</v-icon>
                                 </a>
 
                                 <a v-if="project.cred_link?.kaggle" :href="project.cred_link.kaggle" target="_blank"
-                                    class="border border-[#1980e6] text-[#1980e6] mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
+                                    class="border border-[#1980e6] text-brand mx-1 w-8 h-8 rounded-full flex items-center justify-center shadow hover:bg-[#1980e6] hover:text-white transition">
                                     <v-icon size="16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                             <path fill="currentColor"
                                                 d="M464.2 565.5L318.4 384.3L458.2 249C460.8 246.3 459.9 238.5 452.9 238.5L383.7 238.5C380.2 238.5 376.7 240.3 373.2 243.8L240.9 377.5L240.9 71.5C240.9 66.5 238.4 64 233.4 64L181.5 64C176.5 64 174 66.5 174 71.5L174 568.5C174 573.5 176.5 576 181.5 576L233.4 576C238.4 576 240.9 573.5 240.9 568.5L240.9 459.5L271.7 430.2L382.2 570.8C385.2 574.3 388.7 576.1 392.7 576.1L459.6 576.1C463.1 576.1 465.1 575.1 465.6 573.1L464.2 565.5z" />
@@ -124,13 +124,13 @@
             <div v-if="showToggleButton" class="flex justify-end">
                 <a
                     href="#"
-                    class="text-[#1980e6] hover:text-[#1980e6] text-sm font-medium transition-colors duration-200 flex items-center gap-1"
+                    class="text-brand hover:text-brand text-sm font-medium transition-colors duration-200 flex items-center gap-1"
                     @click.prevent="showAllProjects = !showAllProjects"
                 >
                     {{ showAllProjects ? 'Hide all projects' : 'Load all projects' }}
                     <!-- Only the expand direction jiggles; the collapse state
                          points up, which a sideways nudge would read oddly on. -->
-                    <v-icon size="16" class="text-[#1980e6]" :class="{ 'arrow-jiggle': !showAllProjects }">
+                    <v-icon size="16" class="text-brand" :class="{ 'arrow-jiggle': !showAllProjects }">
                         {{ showAllProjects ? 'mdi-arrow-up' : 'mdi-arrow-right' }}
                     </v-icon>
                 </a>

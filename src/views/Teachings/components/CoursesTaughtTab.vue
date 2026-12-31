@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white  shadow-sm p-8">
-    <h2 class="text-2xl font-bold text-[#0e141b] mb-6">
+    <h2 class="text-2xl font-bold text-base_black mb-6">
       Courses Taught
     </h2>
 
@@ -8,7 +8,7 @@
       <!-- Semester Loop -->
       <div v-for="semesterBlock in courses" :key="semesterBlock.semester">
         <!-- Semester Heading -->
-        <h3 class="text-xl font-semibold text-[#0e141b] mb-4 border-b pb-2">
+        <h3 class="text-xl font-semibold text-base_black mb-4 border-b pb-2">
           {{ semesterBlock.semester }}
         </h3>
 
@@ -21,7 +21,7 @@
           >
             <!-- Header -->
             <div class="flex items-start justify-between mb-2">
-              <h4 class="text-lg font-semibold text-[#0e141b]">
+              <h4 class="text-lg font-semibold text-base_black">
                 {{ course.title }}
               </h4>
 

@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-start justify-between gap-y-2 mb-2">
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-4">
-          <h3 class="text-xl font-bold text-[#0e141b] mb-2">
+          <h3 class="text-xl font-bold text-base_black mb-2">
             {{ internship.role }}
             <span v-if="hasCurriculum" class="inline-block ml-2 align-middle">
               <v-tooltip text="View Curriculum" location="top">
@@ -11,7 +11,7 @@
                   <v-icon
                     v-bind="tooltipProps"
                     size="16"
-                    class="cursor-pointer text-[#4e7397] hover:text-[#1980e6] transition-colors"
+                    class="cursor-pointer text-steel hover:text-brand transition-colors"
                     @click="showCurriculumModal = true"
                   >
                     mdi-information-variant-circle-outline
@@ -30,20 +30,20 @@
         <DocumentViewer :src="internship.cred_link" />
       </div>
     </div>
-    <div class="flex items-start text-[#4e7397] text-sm mb-1">
+    <div class="flex items-start text-steel text-sm mb-1">
       <v-icon size="16">mdi-domain</v-icon>
       <span class="ml-2 inline-flex flex-wrap items-center gap-x-2 gap-y-1">
         <template v-for="(company, index) in companyList" :key="`${company}-${index}`">
           <SmartLink :type="'Institute'" :text="company" />
-          <span v-if="index < companyList.length - 1" class="text-xs font-semibold text-[#4e7397]">X</span>
+          <span v-if="index < companyList.length - 1" class="text-xs font-semibold text-steel">X</span>
         </template>
       </span>
     </div>
-    <div v-if="internship.department" class="flex items-start gap-2 text-[#4e7397] text-sm mb-1">
+    <div v-if="internship.department" class="flex items-start gap-2 text-steel text-sm mb-1">
       <v-icon size="16">mdi-office-building</v-icon>
       <span>{{ internship.department }}</span>
     </div>
-    <div v-if="internship.guide" class="flex items-start gap-1 text-[#4e7397] text-sm mb-1">
+    <div v-if="internship.guide" class="flex items-start gap-1 text-steel text-sm mb-1">
       <v-icon size="16">mdi-account-tie</v-icon>
       <span>Supervisor:</span>
       <span>
@@ -53,7 +53,7 @@
       </span>
     </div>
     <!-- Location and dates share a line, wrapping only when the card runs out of room. -->
-    <div class="flex flex-wrap items-start gap-x-4 gap-y-1 text-[#4e7397] text-sm mb-1">
+    <div class="flex flex-wrap items-start gap-x-4 gap-y-1 text-steel text-sm mb-1">
       <div v-if="internship.location" class="flex items-start gap-2">
         <v-icon size="16">mdi-map-marker</v-icon>
         <span>{{ internship.location }}</span>
@@ -67,7 +67,7 @@
     <!-- The nowrap label plus a 1fr list squeezes project titles to a couple of
          words on a phone, so the list drops beneath the label below `sm`. -->
     <div v-if="projectList.length"
-      class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_auto_1fr] gap-x-2 text-[#4e7397] text-sm mb-3 items-start">
+      class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_auto_1fr] gap-x-2 text-steel text-sm mb-3 items-start">
       <v-icon size="16" class="mt-[2px]">mdi-puzzle-outline</v-icon>
       <span class="font-medium whitespace-nowrap">Project(s):</span>
       <ul class="col-start-2 sm:col-start-3 grid">
@@ -78,7 +78,7 @@
                it is the richer destination. Anything else falls back to its own
                link, then to plain text rather than promising an empty page. -->
           <RouterLink v-if="isKnownProject(project.title)" :to="projectRoute(project.title)"
-            class="text-[#1980e6] hover:underline">{{ project.title }}</RouterLink>
+            class="text-brand hover:underline">{{ project.title }}</RouterLink>
           <a v-else-if="project.cred_link" :href="project.cred_link" target="_blank" rel="noopener">{{ project.title
             }}</a>
           <span v-else>{{ project.title }}</span>
@@ -88,15 +88,15 @@
 
     <!-- One bullet per line, drawn as Home's Experience timeline draws them. -->
     <div v-if="descriptionLines.length" class="mb-4">
-      <p v-for="(line, index) in descriptionLines" :key="index" class="content-justify text-[#0e141b] text-sm flow-root">
-        <v-icon class="text-[#4e7397]" size="16">mdi-circle-small</v-icon>
+      <p v-for="(line, index) in descriptionLines" :key="index" class="content-justify text-base_black text-sm flow-root">
+        <v-icon class="text-steel" size="16">mdi-circle-small</v-icon>
         <SmartLink :text="line.text" />
         <CrossReferenceLink v-if="line.reference" :reference="line.reference" />
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
       <span v-for="skill in internship.skills" :key="skill"
-        class="px-3 py-1 text-xs font-medium bg-gray-100 text-[#4e7397] rounded-full">
+        class="px-3 py-1 text-xs font-medium bg-gray-100 text-steel rounded-full">
         {{ skill }}
       </span>
     </div>
