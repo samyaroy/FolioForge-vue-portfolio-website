@@ -1,0 +1,2 @@
+# Vendored byte for byte and checked against MANIFEST.sha256.
+public/cv-engine/** -text -diff linguist-vendored

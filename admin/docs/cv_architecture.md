@@ -737,10 +737,17 @@ What the engine policy confines:
 -   `secureResponse()` picks the engine policy by path, and every other
     response keeps the page policy. The remaining security headers are
     unchanged.
--   A missing file returns **404**. Without that, the asset binding's
-    single-page-application fallback would answer with `index.html` and
-    status 200, and the engine would read the admin's HTML as a `.sty`
-    file.
+-   A missing file never returns the asset binding's single-page-application
+    fallback, `index.html` with status 200, which the engine would read as
+    a `.sty` file. A missing TeX file returns **301** without a Location:
+    that is the only answer the engine remembers as "no such file", and
+    after a 404 it would ask again on every pass. Anything else missing
+    returns 404.
+-   Each TeX file carries a `fileid` header, which the engine names its copy
+    after. With that and the 301 the released engine runs unmodified.
+-   The LaTeX format is stored gzipped and sent with `Content-Encoding:
+    gzip`: 6 MB rather than 22. It holds English hyphenation only, because
+    with every language it passes Cloudflare's 25 MiB limit per asset.
 -   HTML is never served from `/cv-engine/`, so the engine policy can
     never apply to a document.
 -   Files sit under a version path, so they can be cached privately
@@ -1206,7 +1213,9 @@ admin/src/cv/                         pure TypeScript; the Worker imports the sc
   templates/resume-v1/render.ts       one renderer per section kind (done)
   compile/engine.ts                   engine worker lifecycle, timeout, messages
   compile/parseLog.ts                 log → errors and warnings with line numbers (done)
-  compile/compiler.ts                 CvCompiler, and the vite dev pdflatex client (done)
+  compile/compiler.ts                 CvCompiler (done)
+  compile/browserEngine.ts            the vendored engine's wrapper (done)
+  compile/localPdflatex.ts            the vite dev pdflatex client (done)
   diff.ts                             BuildInput vs BuildInput
 admin/src/components/cv/              PresetEditor, TexSource + TexEditor, CompilePanel, PdfPreview, BuildLog (done)
 admin/src/services/cv.ts              /api/cv/* client
@@ -1279,9 +1288,12 @@ first.
         it with a stand-in XHR over local TeX Live. One script can then
         record the file set, build the format and compile all seven presets
         before anything is vendored.
-    -   Still open: whether the 2020 engine accepts TeX Live 2024's LaTeX.
-        Running the downloaded engine on the owner's machine was stopped by
-        the agent's safety check and waits for the owner's go-ahead.
+    -   Settled 2026-12-27: it does. Run in Chrome under the engine policy,
+        it built its format from TeX Live 2024 and compiled all seven presets
+        without errors. Each page rendered at 150 dpi was identical to
+        pdflatex's, and so was the extracted text.
+    -   The two-line patch is not needed: the Worker sends the header and
+        the status the engine expects (§8.3).
 3.  **Drive.** Publish the OAuth app to production, run
     `cv:drive-auth`, and with that token, by hand (curl), update
     `4_Consolidated/SamyabrataRoy_Resume_Consolidated.pdf` in place and
@@ -1322,9 +1334,9 @@ already useful without PDFs.
 
 ### Phase 2: compile and preview
 
--   The vendored engine and manifest; the `/cv-engine/` policy, 404 and
-    HTML rules.
--   The engine wrapper with timeout; the log parser (done); the build
+-   The vendored engine and manifest; the `/cv-engine/` policy, missing-file
+    and HTML rules (done).
+-   The engine wrapper with timeout (done); the log parser (done); the build
     console with jump-to-line (done).
 -   PDF.js preview with page navigation and zoom; Download PDF; On Compile
     and Auto Compile (done); Compile all and Download all.
@@ -1332,10 +1344,14 @@ already useful without PDFs.
     copy as in §7.1 (done).
 
 The builder compiles through `CvCompiler` (`src/cv/compile/compiler.ts`).
-Until the engine is vendored, its only implementation is `vite dev`'s
-`/__cv/compile`, which runs this machine's pdflatex with paranoid file
-access (`scripts/cvCompileDev.ts`); the deployed admin says compiling is
-not available yet and still offers the `.tex`, as §8.5 intends.
+The deployed admin uses the vendored engine (`browserEngine.ts`); `vite dev`
+uses `/__cv/compile`, which runs this machine's pdflatex with paranoid file
+access (`scripts/cvCompileDev.ts`). On a TeX error the engine returns the log
+and no PDF, where pdflatex returns the PDF it recovered.
+
+`npm run cv:engine` rebuilds the vendored folder. It is needed when a template
+starts using a package the folder lacks, which shows as a "File not found"
+error in the builder but not under `vite dev`.
 
 Exit: compiling works in the deployed admin in Chrome, Firefox and Safari;
 the page policy header is byte-identical to before; a failed compile shows

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { cvCompiler, type CompileResult } from '@/cv/compile/compiler'
+import { cvCompiler } from '@/cv/compile'
+import type { CompileResult } from '@/cv/compile/compiler'
 
 /** On Compile is the default; Auto Compile follows the source (cv_architecture.md §7.2). */
 export type CompileMode = 'manual' | 'auto'
@@ -26,7 +27,6 @@ export function useCvCompile(tex: string | null, mode: CompileMode) {
   const inFlight = useRef<AbortController | null>(null)
 
   const run = useCallback(async (source: string) => {
-    if (!cvCompiler) return
     inFlight.current?.abort()
     const controller = new AbortController()
     inFlight.current = controller
@@ -59,8 +59,7 @@ export function useCvCompile(tex: string | null, mode: CompileMode) {
   useEffect(() => () => inFlight.current?.abort(), [])
 
   return {
-    available: cvCompiler !== null,
-    label: cvCompiler?.label ?? null,
+    compiler: cvCompiler,
     ...state,
     outdated: state.result !== null && tex !== null && tex !== state.compiledTex,
     compile: useCallback(() => { if (tex !== null) void run(tex) }, [tex, run]),

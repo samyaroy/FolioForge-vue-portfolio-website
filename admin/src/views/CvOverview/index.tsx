@@ -62,7 +62,7 @@ function NewPresetDialog({ presets, saving, onClose, onCreate }: { presets: read
   )
 }
 
-/** Every CV preset, whether it builds, and its .tex one click away. */
+/** Every CV preset, whether its LaTeX generates, and its .tex one click away. */
 export function CvOverviewPage() {
   const { content } = useCvContent()
   const navigate = useNavigate()
@@ -132,7 +132,7 @@ export function CvOverviewPage() {
                   <small>{preset.filename} · {templates[preset.template]?.name ?? preset.template} · {preset.sections.length} sections{preset.pages ? ` · ${preset.pages}-page budget` : ''}{preset.prefer.length ? ` · prefers ${preset.prefer.join(', ')}` : ''}</small>
                 </span>
                 {tex
-                  ? <span className="collection-meta"><CheckCircle2 aria-hidden="true" />Builds</span>
+                  ? <span className="collection-meta"><CheckCircle2 aria-hidden="true" />LaTeX ready</span>
                   : <span className="collection-meta cv-meta-problem"><AlertTriangle aria-hidden="true" />{problems.length} {problems.length === 1 ? 'problem' : 'problems'}</span>}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
@@ -145,7 +145,7 @@ export function CvOverviewPage() {
           ))}
         </div>
       </section>
-      <LocalNotice>PDFs build in the browser once compilation lands. Until then, <code>npm run cv:build -- --pdf</code> in <code>admin/</code> builds every preset.</LocalNotice>
+      <LocalNotice>“LaTeX ready” means the .tex could be generated, not that a PDF was made. Open a CV in the builder to compile and download its PDF.</LocalNotice>
       {adding && content && <NewPresetDialog presets={content.presets} saving={saving} onClose={() => setAdding(false)} onCreate={preset => void create(preset)} />}
     </>
   )

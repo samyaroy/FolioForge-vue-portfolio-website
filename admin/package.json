@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "preview": "vite preview --host 127.0.0.1",
     "cv:build": "node scripts/cv-build.mjs",
+    "cv:engine": "node scripts/cv-engine-vendor.mjs",
     "cv:drive-auth": "node scripts/cv-drive-auth.mjs",
     "cv:publish": "node scripts/cv-publish.mjs"
   },
