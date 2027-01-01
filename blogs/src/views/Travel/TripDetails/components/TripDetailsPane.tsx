@@ -1,3 +1,4 @@
+import { TRAVEL_SECTION } from '../../../../content/sections'
 import type { Trip } from '../../../../content/travel/trips'
 import { formatDate } from '../../../../lib/format'
 
@@ -17,6 +18,7 @@ export function TripDetailsPane({
   statsLoading = false,
 }: TripDetailsPaneProps) {
   const formattedDate = formatDate(trip.date)
+  const writtenDate = formatDate(trip.writtenOn)
   const paragraphs = trip.narrative?.length
     ? trip.narrative
     : trip.summary
@@ -64,6 +66,13 @@ export function TripDetailsPane({
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+
+        {writtenDate && (
+          <p className="mt-4 text-right text-xs leading-normal text-faint">
+            {TRAVEL_SECTION.writtenOnLabel}{' '}
+            <time dateTime={trip.writtenOn}>{writtenDate}</time>
+          </p>
+        )}
       </div>
 
       {stats.length > 0 && (

@@ -86,6 +86,7 @@ travel:
   mapAttribution: "* Map boundaries use india-maps-data GeoJSON; neighbouring countries are from Natural Earth; city coordinates are resolved with the Open-Meteo Geocoding API and rendered with ECharts."
   detailsLabel: "See details ->"
   backToTravel: "← Back to TravelBook"
+  writtenOnLabel: Written on
   routeMapTitle: Travel route
   placeFactsTitle: About the place
   galleryPrevious: Previous photo

@@ -7,6 +7,8 @@
 #   id            — unique slug for the trip (also the details page URL)
 #   title         — headline for the trip
 #   date          — YYYY-MM-DD
+#   writtenOn     — YYYY-MM-DD, when the story was written; shown below it on
+#                   the details page, omit to hide
 #   location      — where the trip went, shown as a chip next to the date
 #                   (e.g. "Hyderabad, Telangana")
 #   places        — stops on the trip, in travel order (see below)
@@ -105,6 +107,7 @@ trips:
   - id: mahabalipuram-2026
     title: Never miss a trip to Mamallapuram specially if you made new friends in Chennai
     date: 2026-06-28
+    writtenOn: 2026-11-09
     location: Mamallapuram, Tamil Nadu
     places:
       - Chennai
@@ -398,19 +401,30 @@ trips:
 
   - id: hyderabad-solo-2023
     title: First solo trip to Hyderabad
-    date: 2023-03
+    date: 2023-02-04
+    writtenOn: 2027-01-02
     location: Hyderabad, Telangana
-    summary: MNO
+    summary: ""
     places:
       - Kolkata
       - { name: Hyderabad, mode: train, train: 18045 }
     mapView: city
     cityMap: { place: Hyderabad, region: Telangana, lat: 17.4065, lng: 78.4772, radius: 7 }
     coverImage: https://media.samyabrata.codeium.xyz/blog-travel/hyderabad-solo-2023-01.webp
-    tags: [Dummy, Test]
     narrative:
-      - MNO
-      - MNO
+      - "A one-day workshop was all the excuse I needed for my first solo trip."
+      - "Ever since I enrolled in the IIT Madras BS Degree, I had been looking for an excuse to get out of Kolkata and explore other cities. The degree had given me a lot of exposure, but mostly through a screen. I wanted to take it a little beyond that."
+      - "So when I came across a one-day offline NPTEL workshop on Social Computing at IIIT Hyderabad, I knew I had to go. The difficult part, ofc, was convincing my parents to let me travel alone. Somehow managed that and hopped onto a second-class railway compartment."
+      - "There is something about long train journeys in India, especially when you've been allotted a side upper berth in a non-AC compartment. You wake up in the middle of the night to respond to nature's call only to discover that the passage has turned into an extended sleeping arrangement. Now, you either wake people up while desperately holding your pee or take a leap of faith and hope you don't miss the landing spot and break someone's leg."
+      - "And this time, I didn't even have anyone to keep an eye on my luggage while I was away. Things get particularly interesting when you're a slightly scared nineteen-year-old trying to wake a complete stranger up in the middle of the night. You suddenly realise that your vocal cords aren't quite vocal cording."
+      - "Nevertheless, it was a lovely journey. And the best part was having absolutely no one to tell me when to eat, when to sleep or what to do. A rather unfamiliar but pleasant sense of independence."
+      - "Spent the first day attending the workshop and exploring the beautiful campus of IIIT Hyderabad at Gachibowli. There was a genuine sense of achievement in simply being there."
+      - "Spent another three days exploring Hyderabad and discovering, among other things, that there are cities in India where practically all the city buses are government-run. Quite a revelation for someone from Kolkata, where a casual wave of the hand is all it takes to stop a bus, irrespective of any room inside."
+      - "The whole experience felt like jailbreaking my dopamine receptors. Except, perhaps, the part where I had to roam around the streets of Nampally looking for a chemist so that my acidity would let me have a lil sleep."
+      - "Hearing a different language being spoken around me, wandering through unfamiliar streets and exploring centuries-old monuments all by myself was an experience I had craved for a long time. An entire day spent exploring Golconda Fort and a whole evening trying to find my way out of the Chakravyuh that is IKEA will always be reasons enough for me to revisit the city."
+      - "Went with a Faustian curiosity and returned with a hell lot of Sting, memories and the realisation that even the mundane business of getting from one place to another could feel like part of the adventure."
+      - "Quite an efficient use of a one-day workshop, I'd say."
+      - "Little did my parents know how many more such workshops were to follow."
     stats:
       - { label: Days, value: '5' }
       - { label: Cities covered, value: 2 }

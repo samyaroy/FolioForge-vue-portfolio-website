@@ -70,6 +70,7 @@ interface SectionsContent {
     mapAttribution: string
     detailsLabel: string
     backToTravel: string
+    writtenOnLabel: string
     routeMapTitle: string
     routeMapAttribution: string
     cityMapTitle: string

@@ -18,14 +18,13 @@ The file marks itself: `# Dummy entries below — replace with real trips.` (lin
 - [ ] `darjeeling-2024` — `UVW` (lines 251, 254–256)
 - [ ] `chennai-001-iitmadras` — `MNO` (lines 277, 279–281)
 - [ ] `delhi-001-iitdelhi` — `MNO` (lines 295, 301–303)
-- [ ] `hyderabad-solo-2023` — `MNO` (lines 324, 330–332)
+- [x] `hyderabad-solo-2023` — story written
 
 ### Other leftovers in trips.yml
 
-- [ ] Remove visible `[Dummy, Test]` tag chips on 3 trips:
+- [ ] Remove visible `[Dummy, Test]` tag chips on 2 trips:
   - `chennai-001-iitmadras` (line 278)
   - `delhi-001-iitdelhi` (line 300)
-  - `hyderabad-solo-2023` (line 329)
 - [ ] Stats copied from the example block — `uttarakhand-devbhumi-2025` has the exact
   `Places stayed: 14 villages / Distance: 320 km` from the file's example (lines 100–101)
 - [ ] `darjeeling-2024` claims `Places stayed: 14 villages` for a weekend trip (line 258)
